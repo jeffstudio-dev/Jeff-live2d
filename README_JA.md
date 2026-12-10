@@ -5,7 +5,7 @@
 # Jeff Live 2d
 
 **素の TypeScript で構築したゼロ SDK・WebGL2 立ち絵アニメーションエンジン。**<br>
-PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー構成の SSR 立ち絵をブラウザ上で 60 FPS リアルタイム駆動し、Pin ＆ ウェイトペイント、プロシージャル GPU シェーダー、60fps シームレス動画出力、さらに再利用可能な Antigravity Skill まで同梱しています。
+PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。41 レイヤー構成の透過 SSR 立ち絵をブラウザ上で 60 FPS リアルタイム駆動し、C∞ 滑らかシルク流場変形、精密まばたき、ミニマル・ズームビューポート、背景切替対応 60fps シームレス動画出力、さらに 14 の品質チェック指針＆5 ゲート自動監査付き Antigravity Skill まで同梱しています。
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E4%BD%9C%E8%80%85%E3%82%92%E5%BF%9C%E6%8F%B4-d9f45f?style=for-the-badge" alt="☕ 作者を応援" height="32"></a>
 
@@ -22,7 +22,7 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー
 <br>
 
 <a href="https://jeffstudio-dev.github.io/Jeff-live2d/">
-  <img src="./docs/preview.png" alt="Jeff Live 2d ライブプレビュー — 星律大聖堂 SSR 立ち絵" width="100%">
+  <img src="./docs/preview.png" alt="Jeff Live 2d ライブプレビュー — 蒼穹の槍騎士 41層透過 SSR 立ち絵" width="100%">
 </a>
 
 </div>
@@ -35,20 +35,23 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー
 
 👉 **[https://jeffstudio-dev.github.io/Jeff-live2d/](https://jeffstudio-dev.github.io/Jeff-live2d/)**
 
-- 初期表示は **English**。左上のツールバーから **`EN` | `中文` | `日本語`** をいつでも即座に切り替え可能です（`?lang=ja` で日本語直リンクも可能）。
-- キャンバス上の **オレンジ色の Pin** をドラッグして揺れの支点を調整、`W` キーでウェイトペイント、`M` キーで 2D Spine 三角メッシュ表示、**レイヤー分解** で 20 枚の透過パーツ構成を確認できます。
+- ブラウザ言語を自動検出し、左上の **`EN` | `中文` | `日本語`** からいつでも即座に切り替え可能です（`?lang=ja` で日本語直リンクも可能）。
+- 左上のキャラクター切替ドロップダウンから 2 体の完成品 SSR キャラクターを体験できます：
+  - **⚡ 蒼穹の槍騎士 (`azure-valkyrie`, 41 層透過)** — 継ぎ目ゼロの一体ツインテール＆リボン、槍と腕の連動スイング、曲げ脚の自然なスイング、魔導ルーン脈動発光を備えた背景透過 SSR。
+  - **✨ 星律大聖堂 (`astral-cantor-v2`, 20 層フルシーン)** — 大聖堂背景・透過ベール・多層前髪・天球儀の杖を備えた SSR。
+- マウスホイールでカーソル中心に **50%〜400% ズーム**、拡大時ドラッグ移動、**`F`** キーで没入フルスクリーン表示、背景（透過/海空/夕暮れ/ダーク/白/カスタム画像）の即時切替、**レイヤー分解** によるパーツ確認が可能です。
 
 ## 主な機能
 
 | 機能 | 概要 |
 |---|---|
 | **ゼロ SDK WebGL2 メッシュエンジン** | 依存関係なしの TypeScript + WebGL2 実装（約 25 kB gzip）。各レイヤーに三角メッシュを自動生成し 60 FPS で滑らかに変形。 |
-| **Pin ギズモ ＆ ウェイトペイント** | ビューポート上で支点・方向ピンを直感的にドラッグ編集。`W` キーで緑色ヒートマップ表示のウェイトブラシを起動し、揺れ幅を自在に塗分け。 |
-| **3 種類の物理変形モード** | **髪束ウェーブ (`strand_flow`)** 伸縮を防ぐ法線方向ウェーブ＋弧長補正、**リニア布地 (`linear`)** リボン・スカート揺れ、**剛体ピボット (`rigid`)** 顔・頭部の無変形固定。 |
-| **精密まばたき ＆ 胸部ローカル呼吸** | 両目のみを局所パッチで分離し、眉や頬の歪みゼロで自然なまばたきを実現。2D ガウス関数による胸部呼吸・弾性揺れは胸元リボンと同期。 |
-| **4 層プロシージャル GPU エフェクト** | 大聖堂ゴッドレイ、暖色ゴールドボケ、浮遊する星屑、杖グレア掃光に加え、ガチャ風の **SSR 登場演出** を内蔵。 |
-| **60fps シームレス出力 ＆ 品質検証** | 整数周期設計による完全ループ 6 秒 `.webm` 動画録画、高解像度 PNG 保存、`project.json` 入出力、**レイヤー分解**・**静止比較 (`C`)**・**白背景アルファ確認** を完備。 |
-| **再利用可能な Antigravity Skill** | `.agents/skills/jeff-live2d-skill/` を同梱。1 枚の静止イラストからパーツ分解・品質チェック・`project.json` 生成まで自動化できます。 |
+| **C∞ 滑らかシルク流場** | 単一支点アンカーの大域的滑らか変形により、ツインテールや U 字カーブのリボンでもメッシュ反転・ギザギザ破綻ゼロ（`total_flips = 0`）を実現。 |
+| **マルチ物理変形モード** | **スプライン流場 (`spline_flow`)**、**髪束ウェーブ (`strand_flow`)**、**リニア布地 (`linear`)**、**剛体ピボット (`rigid`)** を組み合わせ、顔・武器・四肢を破綻なく連動。 |
+| **精密まばたき ＆ 隔離胸部呼吸** | 両目のみを局所パッチで分離し眉や頬の歪みゼロを実現。胸部呼吸の 2D ガウス核を肩から完全隔離（肩変位 `0.0000px`）し、風力・速度・呼吸幅をリアルタイム調整可能。 |
+| **プロシージャル GPU エフェクト ＆ 脈動発光** | ゴッドレイ、ボケ、浮遊星屑、武器色適応グレア掃光（氷青／暖金）に加え、ルーン・宝石・瞳ハイライトの脈動発光レイヤーを搭載。 |
+| **ミニマルビューポート ＆ 見たまま出力** | 50%〜400% ホイールズーム＆パン、没入モード（`F`）、背景自由切替、表示中の背景（または透過）そのままの 60fps `.webm` ループ録画・高解像度 PNG 保存に対応。 |
+| **再利用可能な Antigravity Skill ＋ 5 ゲート監査** | `.agents/skills/jeff-live2d-skill/` を同梱。**14 項目の失敗回避ガイド** と **5 ゲート自動モーション監査 (`qa_motion_auditor.py`)** により、1 枚の静止イラストから高品質な立ち絵プロジェクトを生成できます。 |
 
 ## クイックスタート
 
@@ -69,19 +72,25 @@ npm run build
 
 相対パス設定（`base: './'`）で `dist/` に出力されるため、GitHub Pages・Vercel・Cloudflare Pages などの静的ホスティングへそのまま配置できます。`main` ブランチへのプッシュ時は [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) により GitHub Pages へ自動公開されます。
 
-## キーボードショートカット
+## ショートカット ＆ ビューポート操作
 
-| キー | 操作 |
+| 操作 / キー | 機能 |
 |---|---|
 | `Space` | 再生 / 一時停止 |
 | `C 長押し` | 元の静止画イラスト（`00_master.png`）と比較 |
-| `G` | Pin ギズモ表示切替 |
-| `M` | 2D Spine 三角メッシュワイヤーフレーム表示切替 |
-| `W` | ウェイトペイントブラシ切替（左ドラッグ塗る / 右ドラッグ消去） |
+| `マウスホイール` | カーソル中心で拡大・縮小（`50%〜400%`） |
+| `ドラッグ` *(拡大時)* | 拡大ビューをパン移動 |
+| `ダブルクリック` | ズームを `100%` にリセット |
+| `F` / `Esc` | 没入プレビューモード切替 / 終了 |
 
 ## 同梱 Antigravity Skill について
 
-Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Skill をそのまま利用できます。静止画イラストを Antigravity に渡して `jeff-live2d-skill` を実行すると、`public/projects/<slug>/` 配下に新しいプロジェクトを自動生成し、`?project=<slug>` で即座にプレビューできます。
+Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Skill をそのまま利用できます：
+- レイヤー分解プロンプト＆透過処理パイプライン（`layer_pipeline.py`）
+- **[14 項目のビジュアル QA チェックリスト](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)**（U 字反転防止、3 層交差四肢深度、白ゴースト除去、肩の呼吸ひび割れ防止など）
+- **5 ゲート自動モーション監査スクリプト**（[`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py)）
+
+静止画イラストを Antigravity に渡して `jeff-live2d-skill` を実行すると、`public/projects/<slug>/` 配下に新しいプロジェクトを自動生成し、`?project=<slug>` で即座にプレビューできます。
 
 ## 動作要件
 
@@ -89,21 +98,20 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 |---|---|
 | WebGL2 対応のモダンブラウザ | ライブスタジオ表示 ＆ 60fps `.webm` 書き出し |
 | Node.js 20 以上 | ローカル開発 ＆ ビルド |
-| Python 3 + Pillow / NumPy *(任意)* | 新規イラスト向けに Skill の透過処理パイプラインを実行する場合のみ |
+| Python 3 + OpenCV / Pillow / NumPy *(任意)* | 新規イラスト向けに Skill の透過処理＆5 ゲート QA パイプラインを実行する場合のみ |
 
 <details>
 <summary><b>リポジトリ構成</b></summary>
 
 | パス | 内容 |
 |---|---|
-| `src/engine/webglEngine.ts` | ゼロ SDK WebGL2 レンダラー（メッシュ変形、胸部呼吸、まばたき、GPU シェーダー FX） |
-| `src/engine/presets.ts` | 部位別リグプリセット（髪・スカート・リボン・胴体・頭部・武器・背景） |
-| `src/ui/overlay.ts` | Pin ギズモ ＆ ウェイトブラシ用オーバーレイ |
-| `src/ui/exporter.ts` | 60fps シームレス `.webm` 録画・PNG スナップショット・JSON 書き出し |
-| `src/i18n.ts` | `EN` / `中文` / `日本語` 3 言語ローカライズ定義 |
-| `src/main.ts` | スタジオ UI コントローラー、インスペクター、レイヤー分解デモ |
+| `src/engine/webglEngine.ts` | ゼロ SDK WebGL2 レンダラー（C∞ スプライン流場、メッシュ変形、隔離胸部呼吸、まばたき、脈動発光、4 層 GPU シェーダー FX） |
+| `src/ui/exporter.ts` | 60fps 見たまま `.webm` 録画・高解像度 PNG スナップショット（透過／背景合成対応）・JSON 書き出し |
+| `src/i18n.ts` | `EN` / `中文` / `日本語` 3 言語ローカライズ定義（ブラウザ言語自動検出） |
+| `src/main.ts` | ミニマル UI コントローラー、キャラクター切替、ズーム＆パン、レイヤー分解デモ |
+| `public/projects/azure-valkyrie/` | 完成品 41 レイヤー透過 SSR プロジェクト（*蒼穹の槍騎士 · クリスタルランス*） |
 | `public/projects/astral-cantor-v2/` | 完成品 20 レイヤー SSR デモプロジェクト（*星律大聖堂 · 銀髪の星詠み*） |
-| `.agents/skills/jeff-live2d-skill/` | 再利用可能な Antigravity Skill・プロンプト集・QA チェックリスト・Python 処理スクリプト |
+| `.agents/skills/jeff-live2d-skill/` | 再利用可能な Antigravity Skill・プロンプト集・14 項目 QA チェックリスト・Python 処理＆監査スクリプト |
 | `.github/workflows/deploy-pages.yml` | GitHub Pages 自動ビルド ＆ デプロイワークフロー |
 
 </details>
@@ -143,7 +151,7 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 | WeChat · Jeff Studio ベータグループ | QQ グループ · Jeff Live 2d |
 |---|---|
 | WeChat で下の QR コードをスキャンして参加。 | 下の QR コードをスキャンするか、QQ で **`1129352023`** を検索してください。 |
-| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, 1129352023" width="280"></a> |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, group 1129352023" width="280"></a> |
 
 WeChat の QR コードは **2026-12-16** まで有効です（WeChat の表示に準じます）。期限切れの場合は QQ グループ（**`1129352023`**）から最新の案内をご確認ください。
 

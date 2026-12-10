@@ -99,3 +99,61 @@ This checklist documents every real-world failure mode discovered during live pr
   - Use localized 2D Gaussian `chestBounce` centered strictly on the bust (`rx/ry` isolated from shoulders, arms, and corset waist), synced to any chest bow/ornament layer.
   - Set **`breathSwell: 0.0` by default**, keeping only clean vertical breath rise (`breathLift ~ 0.0075`) and soft phase-lagged elastic vertical bounce (`jiggleAmp ~ 0.0055`).
 - **QA Gate**: Confirm `胸腔膨胀度` displays `0%` by default and shoulders/arms show 0px movement during breathing.
+
+---
+
+## Pitfall 10: Mesh Folding / Jagged Shattering on Curved Hair & Ribbons (Piecewise Polyline Discontinuity)
+- **Symptom**: Curved twin-tails or U-turn ribbons tear into jagged staircase teeth or fold back over themselves during peak sway.
+- **Root Cause**: Projecting mesh vertices onto the nearest segment of a curved polyline (`projectOntoSplineAspect`) creates a **Voronoi jump discontinuity** inside U-turns: adjacent vertices 5px apart snap to opposite segments with opposite normals and fold triangles inside-out (`signedArea < 0`).
+- **Mandatory Fix**:
+  - NEVER use nearest-segment polyline projection on U-turns or loops.
+  - Use a **$C^\infty$ globally smooth cantilever wave field** (`smooth_flow`) based solely on smooth distance from a single root anchor `(x0, y0)` with gentle bounded spatial gradient ($A \cdot 2\pi \cdot f < 0.30$).
+- **QA Gate (Mathematical + Visual)**:
+  - Run `qa_motion_auditor.py` across 12 full animation phases and assert **0 flipped triangles (`minSignedArea > 0`)** and **max edge stretch ratio `< 1.35×`** across EVERY layer!
+
+---
+
+## Pitfall 11: Shoulder / Hip Seam Cracks & Hairclip Ghosting During Limb/Jacket Motion
+- **Symptom**: Dark or semi-transparent crack lines appear across bare shoulders or upper thighs during animation; or crystal hairclips show double ghosted outlines when twin-tails sway.
+- **Root Cause**:
+  1. Cutting between static torso and moving jacket/leg directly across **bare skin** instead of along opaque clothing borders; or adding `floatAmpY` translation to a hip-pivoted leg (pulling it out of the hip socket!).
+  2. Leaving a 2–5px halo of a foreground accessory (star hairclip) on the underlying hair/ribbon layer, which then separates into a ghost copy during sway.
+- **Mandatory Fix**:
+  - **Never cut across bare skin**: keep bare shoulders & collarbones unbroken on `torso`; cut jacket flaps strictly along fabric boundaries (excluding skin); cut swinging legs strictly along the **opaque dark swimsuit leg-hole trim** and extend warm thigh skin `+28px` behind the swimsuit with **pure hip rotation (`floatEnabled: false`)**.
+  - **Zero accessory ghosting**: dilate foreground hairclip exclusion masks by `+4px` on all underlying hair/ribbon layers and fill behind clips strictly with clean interior hair color (zero blue clip pixels).
+- **QA Gate (Live Animated 2.5× Crop Inspection)**:
+  - Render actual deformed frames at **peak motion phases (`0.25` and `0.75`)** over **checkerboard AND pure white BG**; inspect **2.5× magnified crops** of (1) Left Twin-tail + Clip, (2) Right Twin-tail + Clip + Upper Ribbon, (3) Both Shoulders, (4) Left Jacket + Ribbon, (5) Both Hips + Bent Leg, (6) Face + Blink, PLUS a **Clip-Hidden Ghosting Audit** (`01f`/`02g` hidden -> zero blue clip residue!).
+
+---
+
+## Pitfall 12: Overlapping-Limb Z-Order Inversion & Underlap "Skin Shard" Protrusion
+- **Symptom**: When a foreground bent leg swings over a background standing leg, a jagged skin shard protrudes past the knee outline or a double outline slices across the knee.
+- **Root Cause**:
+  1. Merging a **background limb** (standing calf) with a **foreground occluder** (swimsuit torso) onto one layer forces a **middle swinging limb** (bent leg) to sit *behind* the background calf!
+  2. Calling `extend_strictly_under` blindly across ALL adjacent occluders causes the swinging knee to grow an artificial `+30px` skin ear into the background calf's pixels.
+- **Mandatory Fix**:
+  - **Strict 3-Layer Sandwich Z-Order**: Separate `Back Limb (z=-0.04)` < `Middle Swinging Limb (z=-0.01)` < `Foreground Clothing/Torso (z=0.00)`.
+  - Extend the **Back Limb** cleanly behind the swinging knee, keep the **Swinging Knee's outer silhouette 100% razor-crisp (ZERO downward/sideways underlap)**, and extend the swinging limb **ONLY upward into its hidden hip socket** behind opaque clothing!
+- **QA Gate**: Inspect a 2.5× close-up crop of the overlapping knees at both opposite swing extremes (`phase = 0.25` and `0.75`) over dark checkerboard — zero protruding skin shards, zero double outlines.
+
+---
+
+## Pitfall 13: Static Duplicate "White Ghosting" Behind Moving Sleeves, Chest & Ribbons
+- **Symptom**: White double-edges or horizontal ghost bands appear next to a rotating sleeve, under a breathing bust, or beside a swaying ribbon.
+- **Root Cause**:
+  1. A catch-all background/lining layer (e.g. `jacket_back_inner`) forgot to exclude foreground moving parts (chest, sleeves, ribbons), leaving a **static full duplicate copy** behind them that peeks out as white ghosting whenever the foreground part moves!
+  2. Extending a static jacket/collar layer into a moving sleeve's silhouette leaves frozen white sleeve outlines right behind the rotating sleeve.
+- **Mandatory Fix**:
+  - Restrict inner lining layers strictly to their **small genuinely visible interior regions** — NEVER allow them to cover areas behind the breathing chest, rotating sleeves, or swaying ribbons.
+  - Strictly enforce **zero duplicate silhouette**: when a moving sleeve or ribbon shifts away from rest, NOTHING of its original outline may remain on any layer beneath it!
+- **QA Gate**: Run a **Layer-Hidden Ghost Audit** (hide moving sleeve, chest, and ribbons one by one and confirm zero duplicate outlines remain behind them) + inspect 2.5× deformed crops at `phase = 0.25` and `0.75`.
+
+---
+
+## Pitfall 14: Chest Breathing Pulling Bare Shoulders Down & Opening Collar Cracks
+- **Symptom**: At the lowest exhale trough of the breathing cycle (`sin = -1`), a thin dark crack opens across the character's bare shoulder where it meets the jacket collar.
+- **Root Cause**: Setting `chestBounce` Gaussian radii too wide (e.g. `ry = 0.060` → `2.5 × ry` extends `113px` upward!) leaks downward breathing displacement all the way up into the bare shoulders and collarbones, pulling them away from the static collar.
+- **Mandatory Fix**:
+  - Keep `chestBounce` Gaussian radii tightly confined to the bust (`rx <= 0.040`, `ry <= 0.038`), mathematically guaranteeing `< 0.15px` displacement at the bare shoulders and collarbones.
+  - Always audit `chestBounce` at the **exact exhale bottom (`phase = 0.75`)**, not just rest or inhale!
+- **QA Gate**: Assert `max_shoulder_disp_px < 0.20` in `qa_motion_auditor.py` AND visually inspect a 2.5× crop of both bare shoulders + bust at `phase = 0.75`!

@@ -5,7 +5,7 @@
 # Jeff Live 2d
 
 **Zero-SDK WebGL2 anime Live2D still engine in plain TypeScript.**<br>
-No PSD, no Live2D Cubism, no closed-source runtime. Animate 20-layer SSR illustrations live in the browser with Spine-style triangle mesh deformation, interactive Pin & Weight Painting, procedural GPU shaders, and 60fps seamless video export — bundled with a reusable Antigravity Skill.
+No PSD, no Live2D Cubism, no closed-source runtime. Animate 41-layer transparent SSR illustrations live in the browser at 60 FPS with C∞ smooth silk-flow mesh deformation, surgical eye blink, isolated chest breath, procedural GPU shaders, minimalist zoomable viewport, and 60fps WYSIWYG seamless video export — bundled with a reusable Antigravity Skill & 5-Gate QA pipeline.
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20Support%20the%20author-d9f45f?style=for-the-badge" alt="☕ Support the author" height="32"></a>
 
@@ -22,7 +22,7 @@ No PSD, no Live2D Cubism, no closed-source runtime. Animate 20-layer SSR illustr
 <br>
 
 <a href="https://jeffstudio-dev.github.io/Jeff-live2d/">
-  <img src="./docs/preview.png" alt="Jeff Live 2d Studio — Astral Cathedral SSR Live Preview" width="100%">
+  <img src="./docs/preview.png" alt="Jeff Live 2d Studio — Azure Sky Valkyrie 41-Layer Live Preview" width="100%">
 </a>
 
 </div>
@@ -35,20 +35,23 @@ Open the interactive WebGL2 showcase directly in any modern browser — no insta
 
 👉 **[https://jeffstudio-dev.github.io/Jeff-live2d/](https://jeffstudio-dev.github.io/Jeff-live2d/)**
 
-- Defaults to **English**, with instant **`EN` | `中文` | `日本語`** switching in the top-left toolbar (also supports `?lang=en|zh|ja`).
-- Drag the **orange Pin handles** directly on canvas, paint custom weights with **`W`**, toggle the **2D Spine triangle mesh** with **`M`**, inspect all 20 transparent layers via **Layer Peel**, or play the **✨ SSR Entrance** sequence.
+- Auto-detects browser language with instant **`EN` | `中文` | `日本語`** switching in the top-left bar (also supports `?lang=en|zh|ja`).
+- Switch between two completed showcase characters from the top-left dropdown:
+  - **⚡ Sky Valkyrie (`azure-valkyrie`, 41 layers)** — transparent-background crystal lance SSR with zero-seam unbroken twin-tails, flowing ribbons, coupled lance+arm swing, bent-leg hip swing, and pulsing arcane runes.
+  - **✨ Astral Cantatrix (`astral-cantor-v2`, 20 layers)** — full-scene cathedral SSR with starry veil, multi-layered bangs, and golden astrolabe staff.
+- Scroll with the mouse wheel to zoom **50%–400%** toward your cursor, drag to pan when zoomed, press **`F`** for Immersive Focus, switch transparent/ocean/sunset/dark/white/custom backdrops anytime, or inspect every single layer with **Layer Peel**.
 
 ## Core Features
 
 | Capability | What it does |
 |---|---|
-| **Zero-SDK WebGL2 Spine Mesh** | Pure TypeScript + WebGL2 renderer (~25 kB gzip, zero runtime dependencies) with per-layer subdivided triangle meshes running at 60 FPS. |
-| **Pin Gizmo & Weight Painting** | Drag root/tip Pin anchors directly on the viewport or press `W` to paint/erase per-vertex deformation weights with a live green heat overlay. |
-| **3 Physics Deformation Modes** | **Strand Flow** (inextensible normal-axis hair waves with arc-length preservation & phase staggering), **Linear Cloth** (ribbons & layered skirts), and **Rigid Pivot** (distortion-free head/face lock). |
-| **Surgical Eye Blink & Chest Breath** | Isolated dual-eye blink patching with zero brow/cheek distortion, plus localized 2D Gaussian chest breath & elastic jiggle synced with foreground ribbons. |
-| **4 Procedural GPU Shader FX** | Cathedral godrays, warm depth-of-field bokeh, floating stardust particles, sweeping specular weapon glint, plus a gacha **SSR Entrance** light burst. |
-| **60fps Loop Export & QA Tools** | Integer loop-period math guarantees seamless 6s WebM video recording, HD PNG snapshots, `project.json` save/load, **Layer Peel**, **Hold Compare (`C`)**, and **White BG Alpha QA**. |
-| **Reusable Antigravity Skill** | Ships with `.agents/skills/jeff-live2d-skill/` — turn any single static anime illustration into a layered, QA-verified Live2D still project automatically. |
+| **Zero-SDK WebGL2 Spine Mesh** | Pure TypeScript + WebGL2 renderer (~25 kB gzip, zero runtime dependencies) with per-layer subdivided triangle meshes running smoothly at 60 FPS. |
+| **C∞ Smooth Silk Flow Field** | Globally smooth cantilever deformation anchored at a single root — eliminates U-turn triangle folding and jagged sawtooth artifacts on long twin-tails and curved ribbons (`total_flips = 0`). |
+| **Multi-Mode Physics Engine** | Combines **Spline Flow** (unbroken S-curve twin-tails & ribbons), **Strand Flow** (inextensible normal-axis bangs), **Linear Cloth** (sleeves, coat hems, waist bows), and **Rigid Pivot** (distortion-free head, limbs & coupled weapon/hand). |
+| **Surgical Blink & Isolated Chest Breath** | Zero-drift elliptical eye-only blink patching, plus tightly isolated 2D Gaussian chest breathing (`0.0000px` shoulder pull) with real-time Wind, Speed, and Chest Breath multipliers. |
+| **Procedural GPU FX & Pulse Glow** | Dynamic godrays, depth-of-field bokeh, floating stardust, weapon-tinted specular glint (icy sapphire for crystal lances, warm gold for staffs), plus per-layer additive pulse glow for arcane runes, gems, and eye sparkle. |
+| **Minimalist Viewport & WYSIWYG Export** | Cursor-anchored 50%–400% zoom & drag-pan, Immersive Focus (`F`), instant transparent/preset/custom backdrop switching, seamless 60fps `.webm` loop recording, HD `.png` snapshot (with alpha or active backdrop), **Layer Peel**, and **Hold Compare (`C`)**. |
+| **Reusable Antigravity Skill + 5-Gate QA** | Ships with `.agents/skills/jeff-live2d-skill/` containing the complete AI-native pipeline, **14 documented pitfalls**, and an automated **5-Gate Motion Auditor (`qa_motion_auditor.py`)** checking mesh Jacobian flips, clip ghosting, alpha cracks, and shoulder breath isolation. |
 
 ## Quick Start
 
@@ -69,21 +72,27 @@ npm run build
 
 The production bundle is written to `dist/` with relative asset paths (`base: './'`), ready for GitHub Pages, Vercel, Cloudflare Pages, or any static host. Pushing to `main` automatically builds and publishes to GitHub Pages via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
-## Keyboard Shortcuts
+## Keyboard & Viewport Shortcuts
 
-| Key | Action |
+| Control | Action |
 |---|---|
 | `Space` | Play / Pause loop |
 | `Hold C` | Compare with original static illustration (`00_master.png`) |
-| `G` | Toggle Pin Gizmo overlay |
-| `M` | Toggle 2D Spine triangle mesh wireframe |
-| `W` | Toggle Weight Painting brush (Left-drag paint / Right-drag erase) |
+| `Mouse Wheel` | Zoom viewport (`50%–400%`, cursor-anchored) |
+| `Drag` *(zoomed)* | Pan zoomed canvas |
+| `Double-click` | Reset viewport to `100%` |
+| `F` / `Esc` | Toggle / Exit Immersive Focus mode |
 
 ## Built-in Antigravity Skill
 
 Want to animate your own static anime character without Photoshop or Live2D Cubism?
 
-This repository includes the full **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Agent Skill (layer-splitting prompts, chroma-key & translucent veil recovery pipeline, 9-point visual QA checklist, and `project.json` generator). Drop a static illustration into Antigravity and invoke `jeff-live2d-skill` to generate a new playable project under `public/projects/<your-slug>/`, then open `?project=<your-slug>`.
+This repository includes the full **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Agent Skill:
+- Layer-splitting strategy & chroma-key / translucent recovery pipeline (`layer_pipeline.py`)
+- **[14-Pitfall Visual QA Checklist](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)** covering U-turn mesh folding, alpha-dip seams, 3-layer overlapping limb Z-order, static ghosting prevention, and chest-breath shoulder isolation
+- **5-Gate Automated Motion Auditor** ([`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py))
+
+Drop a static illustration into Antigravity and invoke `jeff-live2d-skill` to generate a new playable project under `public/projects/<your-slug>/`, then open `?project=<your-slug>`.
 
 ## Requirements
 
@@ -91,21 +100,20 @@ This repository includes the full **[`jeff-live2d-skill`](.agents/skills/jeff-li
 |---|---|
 | A modern browser with WebGL2 | Live 60fps studio & 60fps `.webm` recording |
 | Node.js 20+ | Local development & production builds |
-| Python 3 + Pillow / NumPy *(optional)* | Only when running the Skill's image-processing pipeline for new artworks |
+| Python 3 + OpenCV / Pillow / NumPy *(optional)* | Only when running the Skill's image-processing & 5-Gate QA scripts for new artworks |
 
 <details>
 <summary><b>Repository structure</b></summary>
 
 | Path | What it is |
 |---|---|
-| `src/engine/webglEngine.ts` | Zero-SDK WebGL2 renderer: mesh deformation (`strand_flow`, `linear`, `rigid`), localized chest breath, blink, and 4 GPU shader FX passes |
-| `src/engine/presets.ts` | Built-in rigging presets (hair, skirt, ribbons, torso, head, weapon, static background) |
-| `src/ui/overlay.ts` | Interactive Pin Gizmo & Weight Brush 2D canvas overlay |
-| `src/ui/exporter.ts` | 60fps seamless `.webm` video recorder, PNG snapshot & JSON export |
-| `src/i18n.ts` | Built-in `EN` / `中文` / `日本語` studio localization |
-| `src/main.ts` | Studio controller, inspector UI, Layer Peel demo & shortcuts |
-| `public/projects/astral-cantor-v2/` | Final 20-layer SSR demo project (*Astral Cathedral · Silver Cantatrix*) |
-| `.agents/skills/jeff-live2d-skill/` | Reusable Antigravity Skill, prompt templates, QA checklist & Python alpha/seam pipeline |
+| `src/engine/webglEngine.ts` | Zero-SDK WebGL2 renderer: C∞ smooth spline flow, strand/linear/rigid mesh deformation, isolated chest breath, blink, pulse glow, and 4 GPU shader FX passes |
+| `src/ui/exporter.ts` | 60fps WYSIWYG seamless `.webm` video recorder, HD `.png` snapshot (transparent or composited backdrop) & `project.json` export |
+| `src/i18n.ts` | Built-in `EN` / `中文` / `日本語` studio localization with browser auto-detection |
+| `src/main.ts` | Minimalist studio controller, character dropdown, zoom/pan viewport, Layer Peel & live parameter sliders |
+| `public/projects/azure-valkyrie/` | 41-layer transparent SSR showcase (*Azure Sky Valkyrie · Crystal Lance*) |
+| `public/projects/astral-cantor-v2/` | 20-layer full-scene SSR showcase (*Astral Cathedral · Silver Cantatrix*) |
+| `.agents/skills/jeff-live2d-skill/` | Reusable Antigravity Skill, prompt templates, 14-pitfall QA checklist & Python alpha/QA pipeline |
 | `.github/workflows/deploy-pages.yml` | Automatic GitHub Pages build & deployment workflow |
 
 </details>

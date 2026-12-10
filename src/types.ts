@@ -22,12 +22,14 @@ export interface PinLine {
   y1: number;
 }
 
-export type SwayMode = 'linear' | 'strand_flow' | 'rigid';
+export type SwayMode = 'linear' | 'strand_flow' | 'spline_flow' | 'rigid';
 
 export interface SpineSwayConfig {
   enabled: boolean;
-  /** 'linear' for vertical cloth/ribbons, 'strand_flow' for inextensible radial-perpendicular hair, 'rigid' for head/blink lock */
+  /** 'linear' for vertical cloth/ribbons, 'strand_flow' for radial hair, 'spline_flow' for curved multi-bone hair/ribbon splines, 'rigid' for locked pivot */
   mode?: SwayMode;
+  /** Optional normalized [[x,y], ...] polyline tracing a curved hair/ribbon bone chain from root (0) to tip (1) */
+  spline?: Array<[number, number]>;
   /** Displacement amplitude in normalized canvas height units (e.g. 0.015 = 1.5% height) */
   amplitude: number;
   /** Spatial wave frequency along distance from Pin */
@@ -98,6 +100,18 @@ export interface ChestBounceConfig {
   periodMult: number;
 }
 
+export interface PulseGlowConfig {
+  enabled: boolean;
+  /** Minimum opacity multiplier [0..1] */
+  minOpacity: number;
+  /** Maximum opacity multiplier [0..1] */
+  maxOpacity: number;
+  /** Integer loop cycles (1, 2, 3) */
+  periodMult: number;
+  /** Optional phase offset [0..1] */
+  phaseOffset?: number;
+}
+
 export interface LayerConfig {
   id: string;
   label: string;
@@ -118,6 +132,7 @@ export interface LayerConfig {
   motion: BreathFloatConfig;
   blink?: BlinkConfig;
   chestBounce?: ChestBounceConfig;
+  pulse?: PulseGlowConfig;
   /** Optional custom painted weight map flattened to (meshDivY+1)*(meshDivX+1) values in [0..1] */
   customWeights?: number[] | null;
 }

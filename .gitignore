@@ -1,7 +1,13 @@
 node_modules/
 dist/
+.env
+.env.local
 assets/
+candidates/
 covers/
+/scripts/
+__pycache__/
+*.pyc
 *.mp4
 *__frame.png
 .DS_Store

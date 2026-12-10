@@ -51,7 +51,9 @@ void main() {
     float band = exp(-pow((diag - sweep) * 14.0, 2.0));
     float luma = dot(col, vec3(0.299, 0.587, 0.114));
     float hi = smoothstep(0.45, 0.92, luma);
-    col += vec3(1.0, 0.93, 0.72) * band * hi * uGlintStrength * 1.35;
+    float coolRatio = smoothstep(-0.04, 0.14, col.b - col.r);
+    vec3 glintTint = mix(vec3(1.0, 0.93, 0.72), vec3(0.76, 0.97, 1.0), coolRatio);
+    col += glintTint * band * hi * uGlintStrength * 1.35;
   }
 
   // Optional Weight Painting green overlay (LuminaSpine style)
@@ -342,6 +344,10 @@ export class LuminaStillEngine {
   public mouseParallax = { x: 0, y: 0 };
   private smoothParallax = { x: 0, y: 0 };
   public parallaxInteractive = false;
+  /** Global real-time wind sway multiplier (0.0 .. 2.0) */
+  public windScale = 1.0;
+  /** Global real-time chest breathing multiplier (0.0 .. 2.0) */
+  public chestScale = 1.0;
 
   // Entrance playback state
   public entranceElapsed: number | null = null;
@@ -660,7 +666,9 @@ export class LuminaStillEngine {
     const perpY = Math.cos(dirRad);
 
     const swayTime = (phase * Math.max(1, Math.round(sway.periodMult)) + sway.phaseOffset) * TAU;
-    const pendRad = ((sway.pendulumDeg * Math.PI) / 180) * Math.sin(swayTime);
+    const effWind = mode === 'rigid' ? 1.0 : this.windScale;
+    const effAmp = sway.amplitude * effWind;
+    const pendRad = ((sway.pendulumDeg * effWind * Math.PI) / 180) * Math.sin(swayTime);
 
     // Optional parent rigid pivot (e.g. front hair inheriting exact head tilt around neck)
     const pp = sway.parentPivot;
@@ -681,6 +689,15 @@ export class LuminaStillEngine {
     const pivotX = pp ? pp.x : pin.x0;
     const pivotY = pp ? pp.y : pin.y0;
     const strandSpread = sway.strandSpread ?? 1.35;
+
+    // Precompute smooth global bone axis from Pin root -> tip for C-infinity 'spline_flow' silk field
+    const bAx = (pin.x1 - pin.x0) * aspect;
+    const bAy = pin.y1 - pin.y0;
+    const bLen = Math.max(1e-4, Math.hypot(bAx, bAy));
+    const boneAxisX = bAx / bLen;
+    const boneAxisY = bAy / bLen;
+    const boneNormX = -boneAxisY;
+    const boneNormY = boneAxisX;
 
     // Optional localized anatomical chest breathing + elastic bounce
     const cb = layer.chestBounce;
@@ -706,7 +723,26 @@ export class LuminaStillEngine {
       let y = v;
 
       // 1. Local Spine Wave Deformation (computed in rest space before rigid head/breath transform)
-      if (sway.enabled && mode === 'strand_flow' && sway.amplitude > 1e-5 && w > 1e-4) {
+      if (sway.enabled && mode === 'spline_flow' && effAmp > 1e-5) {
+        // C-infinity Globally Smooth 2D Silk Flow Field (ZERO Voronoi segment jumps, ZERO mesh folding on U-turns!):
+        // Strictly smooth Euclidean distance from single root anchor (pin.x0, pin.y0) + gentle bounded traveling S-wave
+        const rx = (u - pin.x0) * aspect;
+        const ry = v - pin.y0;
+        const dist = Math.hypot(rx, ry);
+        const ramp = smoothstep(sway.fixedRadius, sway.fixedRadius + Math.max(0.06, sway.influenceRadius), dist);
+        const flex = ramp * ramp;
+        if (flex > 1e-4) {
+          const across = rx * boneNormX + ry * boneNormY;
+          const spreadFactor = Math.min(0.85, sway.strandSpread ?? 0.45);
+          const theta = swayTime - dist * sway.waveFreq * TAU + across * spreadFactor * 1.4;
+          const waveN = Math.sin(theta) + sway.irregularity * 0.30 * Math.sin(2.0 * theta + 1.1);
+          const waveT = Math.cos(theta - 0.65) * 0.24 + sway.irregularity * 0.12 * Math.sin(2.0 * theta - 0.5);
+          const dispN = waveN * effAmp * flex;
+          const dispT = waveT * effAmp * flex;
+          x += (boneNormX * dispN + boneAxisX * dispT) / aspect;
+          y += boneNormY * dispN + boneAxisY * dispT;
+        }
+      } else if (sway.enabled && mode === 'strand_flow' && effAmp > 1e-5 && w > 1e-4) {
         // Inextensible radial-perpendicular hair strand physics:
         // Strands bend PERPENDICULAR to their root->tip vector with quadratic tip flex & arc-length preservation
         const seg = closestPointOnSegmentAspect(u, v, pin.x0, pin.y0, pin.x1, pin.y1, aspect);
@@ -723,22 +759,24 @@ export class LuminaStillEngine {
           const primary = Math.sin(theta);
           const sec = sway.irregularity * 0.36 * Math.sin(2.0 * theta + 1.15);
           const ter = sway.irregularity * 0.16 * Math.cos(3.0 * theta - 0.7);
-          const disp = (primary + sec + ter) * sway.amplitude * flex;
+          const disp = (primary + sec + ter) * effAmp * flex;
           // Arc-length compensation pulls tip gently inward along -rHat as it bends
           const arcPull = (0.45 * disp * disp) / Math.max(seg.dist, 0.08);
           x += (tHatX * disp - rHatX * arcPull) / aspect;
           y += tHatY * disp - rHatY * arcPull;
         }
-      } else if (sway.enabled && mode === 'linear' && sway.amplitude > 1e-5 && w > 1e-4) {
+      } else if (sway.enabled && mode === 'linear' && effAmp > 1e-5 && w > 1e-4) {
         const d = distToSegmentAspect(u, v, pin.x0, pin.y0, pin.x1, pin.y1, aspect);
         const flex = Math.pow(w, 1.35);
-        const theta = swayTime - d * sway.waveFreq * TAU;
+        // Optional explicit strandSpread adds smooth lateral phase staggering (e.g. unified bangs)
+        const lateralPhase = sway.strandSpread ? (u - pin.x0) * aspect * sway.strandSpread * 14.0 : 0.0;
+        const theta = swayTime - d * sway.waveFreq * TAU + lateralPhase;
         const primary = Math.sin(theta);
         const sec = sway.irregularity * 0.40 * Math.sin(2.0 * theta + 1.37 + u * 2.5);
         const ter = sway.irregularity * 0.20 * Math.cos(3.0 * theta - 0.8 + v * 2.2);
         const wave = primary + sec + ter;
-        const disp = wave * sway.amplitude * flex;
-        const ripple = Math.cos(theta) * sway.amplitude * 0.16 * flex;
+        const disp = wave * effAmp * flex;
+        const ripple = Math.cos(theta) * effAmp * 0.16 * flex;
         x += dirX * disp + perpX * ripple;
         y += dirY * disp + perpY * ripple;
       }
@@ -773,12 +811,12 @@ export class LuminaStillEngine {
       }
 
       // 4.5 Localized anatomical chest breathing & elastic bounce (zero movement on shoulders/arms/waist!)
-      if (cbActive && cb) {
+      if (cbActive && cb && this.chestScale > 1e-4) {
         const dxN = (u - cb.cx) / Math.max(0.01, cb.rx);
         const dyN = (v - cb.cy) / Math.max(0.01, cb.ry);
         const r2 = dxN * dxN + dyN * dyN;
         if (r2 < 6.5) {
-          const g = Math.exp(-0.5 * r2);
+          const g = Math.exp(-0.5 * r2) * this.chestScale;
           // Breath lifts & swells bust outward; elastic jiggle adds soft vertical bounce + volume-preserving squash
           const liftY = (-cb.breathLift * cbBreath + cb.jiggleAmp * cbJiggle) * g;
           const swellX = (u - cb.cx) * (cb.breathSwell * cbBreath - cb.jiggleAmp * 2.2 * cbJiggle) * g;
@@ -894,6 +932,13 @@ export class LuminaStillEngine {
       let effectiveOpacity = layer.opacity;
       if (layer.role === 'blink') {
         effectiveOpacity *= this.computeBlinkAlpha(layer, phase, project.loopDuration);
+        if (effectiveOpacity < 0.005) continue;
+      }
+      if (layer.pulse && layer.pulse.enabled) {
+        const pMult = Math.max(1, Math.round(layer.pulse.periodMult));
+        const pTheta = (phase * pMult + (layer.pulse.phaseOffset ?? 0)) * TAU;
+        const pWave = 0.5 + 0.5 * Math.sin(pTheta);
+        effectiveOpacity *= layer.pulse.minOpacity + (layer.pulse.maxOpacity - layer.pulse.minOpacity) * pWave;
         if (effectiveOpacity < 0.005) continue;
       }
 

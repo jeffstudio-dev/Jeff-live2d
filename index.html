@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jeff Live 2d — Zero-SDK WebGL2 Anime Live2D Still Engine</title>
+    <title>Jeff Live 2d — Minimalist WebGL2 Anime Live2D Studio</title>
   </head>
   <body>
     <div id="app">
-      <!-- Top Transport & Toolbar -->
+      <!-- Ultra-Minimalist Top Bar -->
       <header class="topbar">
         <div class="brand">
           <span class="brand-dot"></span>
@@ -20,23 +21,10 @@
           <span id="fps-badge" class="fps-badge">60 FPS</span>
         </div>
 
-        <div class="transport">
-          <button id="btn-play" class="btn btn-icon btn-primary" title="Play / Pause (Space)">⏸</button>
-          <div class="scrubber-wrap">
-            <input id="phase-slider" type="range" min="0" max="1000" value="0" />
-            <div id="phase-readout" class="phase-readout">Phase 0.0% · F 0/360 · 6.0s</div>
-          </div>
-        </div>
-
         <div class="toolbar-actions">
           <button id="btn-compare" class="btn btn-ghost" title="Hold to compare with original static artwork (Hold C)">Hold Compare</button>
           <button id="btn-peel" class="btn btn-ghost" title="Sequentially peel layers to inspect transparent separation">Layer Peel</button>
-          <button id="btn-entrance" class="btn btn-accent" title="Play Gacha SSR Entrance Animation">✨ SSR Entrance</button>
-          <span class="divider"></span>
-          <button id="btn-gizmo" class="btn btn-toggle" title="Toggle Pin Gizmo Overlay (G)">Gizmo</button>
-          <button id="btn-mesh" class="btn btn-toggle" title="Toggle 2D Spine Triangle Mesh (M)">Mesh</button>
-          <button id="btn-parallax" class="btn btn-toggle" title="Toggle Mouse 2.5D Parallax">Parallax</button>
-          <button id="btn-reset-params" class="btn btn-ghost" title="Reset all sliders, Pin anchors, and painted weights to defaults">↺ Reset</button>
+          <button id="btn-reset-params" class="btn btn-ghost" title="Reset all parameters & zoom to defaults">↺ Reset</button>
           <button id="btn-export-quick" class="btn btn-export">Export Video</button>
           <span class="divider"></span>
           <div class="social-nav">
@@ -49,7 +37,7 @@
               title="GitHub Repository"
               aria-label="GitHub Repository"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
               </svg>
             </a>
@@ -62,7 +50,7 @@
               title="Watch Demo on Bilibili"
               aria-label="Watch Demo on Bilibili"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                 <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z" />
               </svg>
             </a>
@@ -70,65 +58,56 @@
         </div>
       </header>
 
-      <!-- Main 3-Column Studio Workspace -->
+      <!-- Minimalist 3-Column Workspace -->
       <main class="workspace">
-        <!-- Left Sidebar: Character, Layer & FX Stack -->
+        <!-- Left Sidebar: Character Dropdown + Clean Layers + Backdrop -->
         <aside class="sidebar sidebar-left">
           <div class="character-switcher">
-            <div class="panel-header compact-header">
-              <span id="char-switcher-label">Character Showcase</span>
-            </div>
-            <div class="char-btn-row" id="char-switch">
-              <button class="char-btn active" data-project="summer-siren">Azure Siren (44L)</button>
-              <button class="char-btn" data-project="astral-cantor-v2">Cantatrix (20L)</button>
+            <label for="char-select" class="char-select-label" id="char-switcher-label">Character</label>
+            <div class="select-wrap">
+              <select id="char-select" class="char-select" aria-label="Character Selector">
+                <option value="azure-valkyrie">Sky Valkyrie (41L)</option>
+                <option value="astral-cantor-v2">Astral Cantatrix (20L)</option>
+              </select>
             </div>
           </div>
 
           <div class="panel-header">
-            <span><span id="layer-stack-label">Layers</span> <small id="layer-count">(44)</small></span>
+            <span><span id="layer-stack-label">Layers</span> <small id="layer-count">(41)</small></span>
             <label id="lbl-add-png" class="btn btn-mini btn-ghost upload-label" title="Import a transparent PNG layer">
-              <span id="add-png-text">+ Add PNG</span>
+              <span id="add-png-text">+ PNG</span>
               <input id="input-add-png" type="file" accept="image/png,image/webp" hidden />
             </label>
           </div>
           <div id="layer-list" class="layer-list"></div>
 
-          <div class="panel-header sub-header">
-            <span id="gpu-fx-title">Procedural GPU FX</span>
-          </div>
-          <div id="fx-quick-list" class="fx-quick-list"></div>
-
           <div class="sidebar-bottom-bar">
-            <div class="bg-bar-title" id="bg-bar-title">Backdrop (Transparent Ready)</div>
+            <div class="bg-bar-title" id="bg-bar-title">Backdrop</div>
             <div class="bg-grid" id="bg-switch">
-              <button class="bg-chip active" data-bg="checker">Checker</button>
+              <button class="bg-chip active" data-bg="checker">Transparent</button>
               <button class="bg-chip" data-bg="ocean">Ocean</button>
               <button class="bg-chip" data-bg="sunset">Sunset</button>
               <button class="bg-chip" data-bg="dark">Dark</button>
               <button class="bg-chip" data-bg="white">White</button>
               <label class="bg-chip bg-upload" id="lbl-custom-bg" title="Upload custom background image">
-                <span id="bg-custom-text">+ BG</span>
+                <span id="bg-custom-text">+ Image</span>
                 <input id="input-custom-bg" type="file" accept="image/*" hidden />
               </label>
             </div>
           </div>
         </aside>
 
-        <!-- Center Stage: WebGL2 Canvas + Interactive Gizmo/Weight Overlay -->
+        <!-- Center Stage: Zoomable/Pannable WebGL2 Viewport + Bottom Timeline & Zoom Dock -->
         <section class="stage-wrap" id="stage-wrap">
-          <div class="stage-inner" id="stage-inner">
-            <canvas id="gl-canvas"></canvas>
-            <canvas id="overlay-canvas"></canvas>
-
-            <!-- HUD Banners -->
-            <div id="weight-banner" class="stage-banner hidden">
-              <span class="pulse-green"></span>
-              <span id="weight-banner-text">Weight Painting · Left-drag to Paint (More Sway) / Right-drag to Erase (Pin)</span>
-              <button id="btn-exit-weight" class="btn btn-mini btn-primary">Done</button>
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-inner" id="stage-inner">
+              <canvas id="gl-canvas"></canvas>
             </div>
+
+            <!-- Minimal Status HUDs (pinned to viewport, never clipped when zoomed!) -->
             <div id="peel-hud" class="peel-hud hidden">
-              <div id="peel-step" class="peel-step">STEP · LAYER PEEL INSPECTION</div>
-              <div id="peel-counter" class="peel-counter">LAYERS 20 / 20</div>
+              <div id="peel-step" class="peel-step">LAYER PEEL</div>
+              <div id="peel-counter" class="peel-counter">LAYERS 56 / 56</div>
               <div id="peel-current" class="peel-current">All layers visible</div>
             </div>
             <div id="compare-hud" class="compare-hud hidden">Original Static Artwork (00_master.png)</div>
@@ -138,22 +117,55 @@
             </div>
           </div>
 
-          <div class="stage-footer">
-            <span id="stage-footer-text">Tips: Drag the <b>Orange Pin</b> to adjust sway root &amp; direction · <b>Hold C</b> Static Compare · <b>Space</b> Play/Pause · <b>W</b> Weight Brush</span>
+          <!-- Bottom Center Transport & Zoom Dock -->
+          <div class="stage-dock">
+            <div class="dock-transport">
+              <button id="btn-play" class="btn btn-icon btn-primary" title="Play / Pause (Space)">⏸</button>
+              <div class="scrubber-wrap">
+                <input id="phase-slider" type="range" min="0" max="1000" value="0" />
+              </div>
+              <div id="phase-readout" class="phase-readout">0.0s / 6.0s</div>
+            </div>
+
+            <div class="dock-zoom" id="zoom-controls" title="Scroll wheel to zoom · Drag when zoomed to pan">
+              <button id="btn-zoom-out" class="zoom-btn" title="Zoom Out (−)" aria-label="Zoom Out">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </button>
+              <button id="btn-zoom-reset" class="zoom-readout" title="Reset Zoom (100%)">100%</button>
+              <button id="btn-zoom-in" class="zoom-btn" title="Zoom In (+)" aria-label="Zoom In">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </button>
+              <span class="zoom-sep"></span>
+              <button id="btn-immersive" class="zoom-btn" title="Immersive Focus (F)" aria-label="Immersive Focus">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
 
-        <!-- Right Sidebar: Inspector -->
+        <!-- Right Sidebar: Ultra-Minimalist 2-Tab Control Panel (Only Live Effective Controls!) -->
         <aside class="sidebar sidebar-right">
-          <div class="tabs">
-            <button id="tab-btn-rig" class="tab-btn active" data-tab="rig">Rig</button>
-            <button id="tab-btn-fx" class="tab-btn" data-tab="fx">FX &amp; Cam</button>
-            <button id="tab-btn-project" class="tab-btn" data-tab="project">Export</button>
+          <div class="tabs tabs-2">
+            <button id="tab-btn-controls" class="tab-btn active" data-tab="controls">Controls</button>
+            <button id="tab-btn-export" class="tab-btn" data-tab="export">Export</button>
           </div>
 
-          <div id="tab-rig" class="tab-pane active"></div>
-          <div id="tab-fx" class="tab-pane"></div>
-          <div id="tab-project" class="tab-pane"></div>
+          <div id="tab-controls" class="tab-pane active"></div>
+          <div id="tab-export" class="tab-pane"></div>
         </aside>
       </main>
     </div>
