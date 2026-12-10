@@ -22,6 +22,8 @@ export interface Translations {
   resetDoneBtn: string;
   resetTitle: string;
   exportQuickBtn: string;
+  githubNavTitle: string;
+  bilibiliNavTitle: string;
   langSwitchTitle: string;
   // Left Sidebar
   layerStackTitle: string;
@@ -172,6 +174,8 @@ const EN: Translations = {
   resetDoneBtn: '✓ Reset',
   resetTitle: 'Reset all sliders, Pin anchors, and painted weights to defaults',
   exportQuickBtn: 'Export Video',
+  githubNavTitle: 'Open GitHub Repository',
+  bilibiliNavTitle: 'Watch Demo Video on Bilibili',
   langSwitchTitle: 'Switch UI Language (EN / 中文 / 日本語)',
   layerStackTitle: 'Layers',
   addPngBtn: '+ Add PNG',
@@ -344,6 +348,8 @@ const ZH: Translations = {
   resetDoneBtn: '✓ 已重置',
   resetTitle: '将所有滑块、Pin 锚点与手绘权重恢复默认值',
   exportQuickBtn: '导出视频',
+  githubNavTitle: '打开 GitHub 开源仓库',
+  bilibiliNavTitle: '前往 B 站观看演示视频',
   langSwitchTitle: '切换界面语言 (EN / 中文 / 日本語)',
   layerStackTitle: '图层栈',
   addPngBtn: '+ 添加PNG',
@@ -516,6 +522,8 @@ const JA: Translations = {
   resetDoneBtn: '✓ リセット完了',
   resetTitle: 'すべてのスライダー・Pin・手描きウェイトを初期値に戻す',
   exportQuickBtn: '動画出力',
+  githubNavTitle: 'GitHub リポジトリを開く',
+  bilibiliNavTitle: 'Bilibili でデモ動画を見る',
   langSwitchTitle: '表示言語切替 (EN / 中文 / 日本語)',
   layerStackTitle: 'レイヤー',
   addPngBtn: '+ PNG追加',

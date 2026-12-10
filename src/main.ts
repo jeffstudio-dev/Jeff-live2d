@@ -110,6 +110,17 @@ function applyStaticTranslations(): void {
   btnResetParams.title = tr.resetTitle;
   btnExportQuick.textContent = tr.exportQuickBtn;
 
+  const linkGitHub = document.getElementById('link-github');
+  if (linkGitHub) {
+    linkGitHub.title = tr.githubNavTitle;
+    linkGitHub.setAttribute('aria-label', tr.githubNavTitle);
+  }
+  const linkBilibili = document.getElementById('link-bilibili');
+  if (linkBilibili) {
+    linkBilibili.title = tr.bilibiliNavTitle;
+    linkBilibili.setAttribute('aria-label', tr.bilibiliNavTitle);
+  }
+
   const elLayerStackLbl = document.getElementById('layer-stack-label');
   if (elLayerStackLbl) elLayerStackLbl.textContent = tr.layerStackTitle;
   const lblAddPng = document.getElementById('lbl-add-png');
@@ -962,6 +973,8 @@ btnExportQuick.onclick = () => startExport(true);
 btnResetParams.onclick = async () => {
   setWeightPaintMode(false);
   setCompare(false);
+  overlay.showGizmo = false;
+  btnGizmo.classList.remove('active');
   engine.showMesh = false;
   btnMesh.classList.remove('active');
   engine.parallaxInteractive = false;

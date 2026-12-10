@@ -14,7 +14,7 @@ export class StudioOverlay {
   private paintMode: 'paint' | 'erase' = 'paint';
   private pointer = { x: -1, y: -1, inside: false };
 
-  public showGizmo = true;
+  public showGizmo = false;
   public brush: WeightBrushState = {
     active: false,
     mode: 'paint',

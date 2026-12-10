@@ -11,7 +11,7 @@ No PSD, no Live2D Cubism, no closed-source runtime. Animate 20-layer SSR illustr
 
 **English** | [简体中文](README_CN.md) | [日本語](README_JA.md)
 
-[![Live Showcase](https://img.shields.io/badge/Live%20Studio-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20group-1129352023-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 1129352023" height="20"></a>
+[![Live Showcase](https://img.shields.io/badge/Live%20Studio-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) [![Bilibili Demo](https://img.shields.io/badge/Bilibili-Demo%20Video-FB7299?logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1EMCLzNEXu/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20group-1129352023-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 1129352023" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-live2d)](https://github.com/jeffstudio-dev/Jeff-live2d/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)

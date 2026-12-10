@@ -163,6 +163,40 @@ html, body, #app {
   margin: 0 2px;
 }
 
+.social-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #edf1f9;
+  color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+.nav-icon-btn:hover {
+  background: #ffffff;
+  color: #030712;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 164, 255, 0.45);
+}
+
+.nav-icon-bili:hover {
+  color: #fb7299;
+  box-shadow: 0 4px 12px rgba(251, 114, 153, 0.48);
+}
+
 /* Buttons */
 .btn {
   border: 1px solid var(--border);
