@@ -54,9 +54,12 @@ const btnMesh = document.getElementById('btn-mesh') as HTMLButtonElement;
 const btnParallax = document.getElementById('btn-parallax') as HTMLButtonElement;
 const btnResetParams = document.getElementById('btn-reset-params') as HTMLButtonElement;
 const btnExportQuick = document.getElementById('btn-export-quick') as HTMLButtonElement;
-const btnWhiteBg = document.getElementById('btn-white-bg') as HTMLButtonElement;
 const btnExitWeight = document.getElementById('btn-exit-weight') as HTMLButtonElement;
 const stageInner = document.getElementById('stage-inner') as HTMLElement;
+
+type BackdropMode = 'checker' | 'ocean' | 'sunset' | 'dark' | 'white' | 'custom';
+let currentBackdrop: BackdropMode = 'checker';
+let customBackdropUrl: string | null = null;
 
 const getSelectedLayer = (): LayerConfig | null => {
   if (!project || !selectedLayerId) return null;
@@ -130,8 +133,34 @@ function applyStaticTranslations(): void {
   const gpuFxTitle = document.getElementById('gpu-fx-title');
   if (gpuFxTitle) gpuFxTitle.textContent = tr.gpuFxTitle;
 
-  btnWhiteBg.textContent = engine.whiteBackground ? tr.whiteBgRestore : tr.whiteBgEnable;
-  btnWhiteBg.title = tr.whiteBgTitle;
+  const charSwitcherLbl = document.getElementById('char-switcher-label');
+  if (charSwitcherLbl) charSwitcherLbl.textContent = tr.charSwitcherLabel;
+  document.querySelectorAll<HTMLButtonElement>('#char-switch .char-btn').forEach((btn) => {
+    const slug = btn.dataset.project;
+    if (slug === 'summer-siren') btn.textContent = tr.charSummerBtn;
+    else if (slug === 'astral-cantor-v2') btn.textContent = tr.charCantatrixBtn;
+    btn.classList.toggle('active', slug === currentProjectSlug);
+  });
+
+  const hasBuiltInBg = !!project?.layers.some((l) => l.role === 'background');
+  const bgTitle = document.getElementById('bg-bar-title');
+  if (bgTitle) bgTitle.textContent = tr.bgBarTitle;
+  document.querySelectorAll<HTMLButtonElement>('#bg-switch .bg-chip[data-bg]').forEach((btn) => {
+    const bg = btn.dataset.bg as BackdropMode;
+    if (bg === 'checker') btn.textContent = hasBuiltInBg ? tr.bgScene : tr.bgChecker;
+    else if (bg === 'ocean') btn.textContent = tr.bgOcean;
+    else if (bg === 'sunset') btn.textContent = tr.bgSunset;
+    else if (bg === 'dark') btn.textContent = tr.bgDark;
+    else if (bg === 'white') btn.textContent = tr.bgWhite;
+    btn.classList.toggle('active', bg === currentBackdrop);
+  });
+  const lblCustomBg = document.getElementById('lbl-custom-bg');
+  if (lblCustomBg) {
+    lblCustomBg.title = tr.bgCustomTitle;
+    lblCustomBg.classList.toggle('active', currentBackdrop === 'custom');
+  }
+  const bgCustomText = document.getElementById('bg-custom-text');
+  if (bgCustomText) bgCustomText.textContent = tr.bgCustom;
 
   const weightBannerText = document.getElementById('weight-banner-text');
   if (weightBannerText) weightBannerText.textContent = tr.weightBannerText;
@@ -950,22 +979,67 @@ btnParallax.onclick = () => {
   btnParallax.classList.toggle('active', engine.parallaxInteractive);
 };
 
-btnWhiteBg.onclick = () => {
-  engine.whiteBackground = !engine.whiteBackground;
-  const on = engine.whiteBackground;
-  const tr = t();
-  btnWhiteBg.classList.toggle('active', on);
-  btnWhiteBg.textContent = on ? tr.whiteBgRestore : tr.whiteBgEnable;
-  stageInner.style.background = on ? '#ffffff' : '#05070c';
-  if (project) {
+function applyBackdrop(mode: BackdropMode, customUrl?: string): void {
+  currentBackdrop = mode;
+  if (customUrl) {
+    if (customBackdropUrl) URL.revokeObjectURL(customBackdropUrl);
+    customBackdropUrl = customUrl;
+  }
+
+  const hasBuiltInBg = !!project?.layers.some((l) => l.role === 'background');
+  stageInner.classList.remove('bg-checker', 'bg-ocean', 'bg-sunset', 'bg-dark', 'bg-white', 'bg-custom');
+  stageInner.style.backgroundImage = '';
+
+  if (mode === 'custom' && customBackdropUrl) {
+    stageInner.classList.add('bg-custom');
+    stageInner.style.backgroundImage = `url("${customBackdropUrl}")`;
+  } else {
+    stageInner.classList.add(`bg-${mode === 'custom' ? 'checker' : mode}`);
+  }
+
+  // If the project has a built-in scene background layer (e.g. Cathedral), show it in 'checker'/'Scene' mode
+  // and hide it whenever user picks Ocean / Sunset / Dark / White / Custom image.
+  const showBuiltInScene = hasBuiltInBg && mode === 'checker';
+  engine.whiteBackground = mode === 'white';
+  engine.transparentCanvas = !showBuiltInScene && mode !== 'white';
+
+  if (project && hasBuiltInBg) {
     for (const layer of project.layers) {
       if (layer.role === 'background') {
-        layer.visible = !on;
+        layer.visible = showBuiltInScene;
       }
     }
     renderLayerList();
   }
+  applyStaticTranslations();
+}
+
+document.querySelectorAll<HTMLButtonElement>('#bg-switch .bg-chip[data-bg]').forEach((btn) => {
+  btn.onclick = () => {
+    const mode = btn.dataset.bg as BackdropMode | undefined;
+    if (mode) applyBackdrop(mode);
+  };
+});
+
+const inpCustomBg = document.getElementById('input-custom-bg') as HTMLInputElement;
+inpCustomBg.onchange = () => {
+  const file = inpCustomBg.files?.[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  applyBackdrop('custom', url);
+  inpCustomBg.value = '';
 };
+
+document.querySelectorAll<HTMLButtonElement>('#char-switch .char-btn').forEach((btn) => {
+  btn.onclick = () => {
+    const slug = btn.dataset.project;
+    if (slug && slug !== currentProjectSlug) {
+      if (peelTimer !== null) toggleLayerPeelDemo();
+      setWeightPaintMode(false);
+      loadProjectBySlug(slug).catch((err) => alert(t().errLoadFailed(err.message)));
+    }
+  };
+});
 
 btnExitWeight.onclick = () => setWeightPaintMode(false);
 btnExportQuick.onclick = () => startExport(true);
@@ -1087,7 +1161,7 @@ function tick(now: number): void {
   requestAnimationFrame(tick);
 }
 
-const DEFAULT_PROJECT_SLUG = 'astral-cantor-v2';
+const DEFAULT_PROJECT_SLUG = 'summer-siren';
 let currentProjectSlug = DEFAULT_PROJECT_SLUG;
 let currentBasePath = `./projects/${DEFAULT_PROJECT_SLUG}`;
 
@@ -1099,13 +1173,15 @@ async function loadProjectBySlug(slug: string): Promise<void> {
     throw new Error(t().errProjectNotFound(currentBasePath));
   }
   const proj = (await res.json()) as StillProject;
-  // Preserve white-background toggle cleanly across reloads
-  if (engine.whiteBackground) {
-    for (const l of proj.layers) {
-      if (l.role === 'background') l.visible = false;
-    }
-  }
   await loadStillProject(proj, currentBasePath);
+
+  // Enable smooth interactive 3D depth parallax by default for transparent 3D summer showcase
+  const defaultParallax = slug === 'summer-siren';
+  engine.parallaxInteractive = defaultParallax;
+  btnParallax.classList.toggle('active', defaultParallax);
+
+  // Default backdrop: transparent checkerboard for transparent-BG characters, or built-in Scene for Cathedral
+  applyBackdrop('checker');
 }
 
 // Boot SSR project (supports ?project=<slug> and ?lang=en|zh|ja, defaults to EN + astral-cantor-v2)

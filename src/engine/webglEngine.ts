@@ -338,7 +338,9 @@ export class LuminaStillEngine {
   public showWeightForLayerId: string | null = null;
   public compareStatic = false;
   public whiteBackground = false;
+  public transparentCanvas = true;
   public mouseParallax = { x: 0, y: 0 };
+  private smoothParallax = { x: 0, y: 0 };
   public parallaxInteractive = false;
 
   // Entrance playback state
@@ -346,7 +348,7 @@ export class LuminaStillEngine {
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
       antialias: true,
       premultipliedAlpha: false,
       preserveDrawingBuffer: true,
@@ -811,7 +813,9 @@ export class LuminaStillEngine {
     const aspect = w / h;
 
     gl.viewport(0, 0, w, h);
-    if (this.whiteBackground) {
+    if (this.transparentCanvas) {
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+    } else if (this.whiteBackground) {
       gl.clearColor(1.0, 1.0, 1.0, 1.0);
     } else {
       gl.clearColor(0.035, 0.045, 0.075, 1.0);
@@ -820,7 +824,8 @@ export class LuminaStillEngine {
 
     // Hold-to-compare static master image
     if (this.compareStatic && this.masterTexture) {
-      gl.disable(gl.BLEND);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(this.layerProg);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.masterTexture);
@@ -860,8 +865,12 @@ export class LuminaStillEngine {
       }
     }
 
-    const mx = this.parallaxInteractive ? this.mouseParallax.x * 0.018 * cam.parallax : 0;
-    const my = this.parallaxInteractive ? this.mouseParallax.y * 0.014 * cam.parallax : 0;
+    const targetMx = this.parallaxInteractive ? this.mouseParallax.x : 0;
+    const targetMy = this.parallaxInteractive ? this.mouseParallax.y : 0;
+    this.smoothParallax.x += (targetMx - this.smoothParallax.x) * 0.14;
+    this.smoothParallax.y += (targetMy - this.smoothParallax.y) * 0.14;
+    const mx = this.smoothParallax.x * 0.024 * cam.parallax;
+    const my = this.smoothParallax.y * 0.017 * cam.parallax;
 
     gl.enable(gl.BLEND);
 
@@ -878,7 +887,7 @@ export class LuminaStillEngine {
 
     for (const layer of project.layers) {
       if (!layer.visible) continue;
-      if (this.whiteBackground && layer.role === 'background') continue;
+      if ((this.whiteBackground || this.transparentCanvas) && layer.role === 'background') continue;
       const gpu = this.gpuLayers.get(layer.id);
       if (!gpu) continue;
 
@@ -989,7 +998,11 @@ export class LuminaStillEngine {
     rgb: [number, number, number]
   ): void {
     const gl = this.gl;
-    gl.blendFunc(gl.ONE, gl.ONE); // Clean additive glow
+    if (this.transparentCanvas) {
+      gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    } else {
+      gl.blendFunc(gl.ONE, gl.ONE); // Clean additive glow
+    }
     gl.useProgram(this.fxProg);
     gl.uniform1f(gl.getUniformLocation(this.fxProg, 'uPhase'), phase);
     gl.uniform1f(gl.getUniformLocation(this.fxProg, 'uAspect'), aspect);

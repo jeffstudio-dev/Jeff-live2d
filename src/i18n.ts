@@ -45,6 +45,18 @@ export interface Translations {
   whiteBgEnable: string;
   whiteBgRestore: string;
   whiteBgTitle: string;
+  charSwitcherLabel: string;
+  charSummerBtn: string;
+  charCantatrixBtn: string;
+  bgBarTitle: string;
+  bgChecker: string;
+  bgScene: string;
+  bgOcean: string;
+  bgSunset: string;
+  bgDark: string;
+  bgWhite: string;
+  bgCustom: string;
+  bgCustomTitle: string;
   // Stage HUDs & Footer
   weightBannerText: string;
   weightBannerDone: string;
@@ -196,6 +208,18 @@ const EN: Translations = {
   whiteBgEnable: '⬜ White BG Check (Hide Scene)',
   whiteBgRestore: '🌙 Restore Scene Background',
   whiteBgTitle: 'Replace background with pure white for edge alpha QA',
+  charSwitcherLabel: 'Character Showcase',
+  charSummerBtn: 'Azure Siren (44L)',
+  charCantatrixBtn: 'Cantatrix (20L)',
+  bgBarTitle: 'Backdrop (Switch Anytime)',
+  bgChecker: 'Transparent',
+  bgScene: 'Scene BG',
+  bgOcean: 'Ocean',
+  bgSunset: 'Sunset',
+  bgDark: 'Dark',
+  bgWhite: 'White',
+  bgCustom: '+ Image',
+  bgCustomTitle: 'Upload any image as live backdrop',
   weightBannerText: 'Weight Painting · Left-drag to Paint (More Sway) / Right-drag to Erase (Pin)',
   weightBannerDone: 'Done',
   peelStepTitle: 'STEP · LAYER PEEL INSPECTION',
@@ -302,8 +326,9 @@ const EN: Translations = {
     weapon_float: 'Weapon / Staff Float',
     static_bg: 'Static BG (Parallax)',
   },
-  demoProjectName: 'Astral Cathedral · Silver Cantatrix (SSR)',
+  demoProjectName: 'Astral Cathedral · Silver Cantatrix (20L)',
   layerLabels: {
+    // Astral Cathedral (20L)
     '01_bg_cathedral': '01 Cathedral Rose Window BG',
     '02_veil_back': '02 Starry Veil Cloak',
     '03a_hair_back_core': '03a Back Hair · Core Base',
@@ -324,6 +349,50 @@ const EN: Translations = {
     '10_staff_hands': '10 Astrolabe Staff & Hands',
     '11_arms_over_staff': '11 Right Forearm & Cuff (Over Staff)',
     '09_bow_ribbons': '12 Chest Bow & Ribbons (Foreground)',
+    // Azure Tide Siren (44L)
+    '01a_parasol_canopy': '01a Lace Parasol · Canopy & Ribs',
+    '01b_parasol_frill_left': '01b Lace Parasol · Left Frill',
+    '01c_parasol_frill_right': '01c Lace Parasol · Right Frill',
+    '01d_parasol_handle': '01d Lace Parasol · Golden Handle',
+    '02a_shawl_back_bridge': '02a Chiffon Shawl · Back Drape',
+    '02b_shawl_left_tail': '02b Chiffon Shawl · Left Wing',
+    '02c_shawl_right_tail': '02c Chiffon Shawl · Right Wing',
+    '03e_hair_back_mid_curls': '03b Back Hair · Lower Center Curls',
+    '03d_hair_back_left_low': '03c Back Hair · Lower Left Tips',
+    '03c_hair_back_left_mid': '03d Back Hair · Mid Left Waves',
+    '03b_hair_back_left_top': '03e Back Hair · Upper Left Wing',
+    '03f_hair_back_right': '03f Back Hair · Right Flowing Locks',
+    '04a_legs_thigh_chain': '04a Legs & Golden Thigh Chain',
+    '04b_skirt_core': '04b Swimsuit Skirt · Core Waist',
+    '04c_skirt_left_wing': '04c Swimsuit Skirt · Left Frill',
+    '04d_skirt_right_hem': '04d Swimsuit Skirt · Right Frill',
+    '04e_waist_gold_ribbon': '04e Waist Golden Bow & Ribbons',
+    '05a_torso_swimsuit': '05a Torso & Bikini (Chest Breath)',
+    '05b_chest_bow_knot': '05b Coral Chest Bow · Knot',
+    '05c_chest_bow_tails': '05c Coral Chest Bow · Tails',
+    '06a_left_arm_hand': '06a Left Forearm & Hand (Over Rod)',
+    '06b_shawl_arm_wraps': '06b Chiffon Shawl · Left Arm Wrap',
+    '07a_head_face': '07a Head & Face',
+    '07b_blink_closed': '07b Closed-Eye Blink Patch',
+    '08a_hair_crown': '08a Front Hair · Scalp Crown',
+    '08f_side_lock_left': '08b Left Cheek Side Lock',
+    '08g_side_lock_right': '08c Right Cheek Side Lock',
+    '08b_bang_left': '08d1 Forehead · Left Bang',
+    '08c_bang_mid_l': '08d2 Forehead · Mid-Left Bang',
+    '08d_bang_mid_r': '08d3 Forehead · Mid-Right Bang',
+    '08e_bang_right': '08d4 Forehead · Right Bang',
+    '08h_hibiscus_hairpiece': '08e Hibiscus & Pearl Hairpiece',
+    '08i_starfish_pin': '08f Golden Starfish Hairpin',
+    '09a_right_arm_hand': '09a 3D Foreground Right Arm & Hand',
+    '09b_right_wrist_bangles': '09b Right Wrist Gold & Pearl Bangles',
+    '09c_shawl_right_arm_front': '09c Chiffon Shawl · Right Arm Drape',
+    '10a_water_left_arc': '10a FG Sparkling Water Arc (Left)',
+    '10b_water_bottom_splash': '10b FG Water Splashes (Bottom)',
+    '10c_ribbon_left_fg': '10c FG Coral Satin Ribbon (Left)',
+    '10d_ribbon_right_fg': '10d FG Coral Satin Ribbon (Right)',
+    '10e_fg_hibiscus_flower': '10e FG Coral Hibiscus Blossom',
+    '10f_floating_petals': '10f FG Floating Hibiscus Petals',
+    '10g_iridescent_bubbles': '10g FG Iridescent Soap Bubbles',
   },
 };
 
@@ -370,6 +439,18 @@ const ZH: Translations = {
   whiteBgEnable: '⬜ 切换纯白背景（隐藏原背景）',
   whiteBgRestore: '🌙 恢复原场景背景',
   whiteBgTitle: '隐藏原背景并替换为纯白背景，方便检查边缘透明度',
+  charSwitcherLabel: '角色成品切换',
+  charSummerBtn: '蔚蓝汐影 (44层)',
+  charCantatrixBtn: '星律圣堂 (20层)',
+  bgBarTitle: '自由切换背景（透明底）',
+  bgChecker: '透明棋盘',
+  bgScene: '原场景',
+  bgOcean: '夏日海天',
+  bgSunset: '海滨日落',
+  bgDark: '深空暗场',
+  bgWhite: '纯白质检',
+  bgCustom: '+ 自定义',
+  bgCustomTitle: '上传任意本地图片作为实时背景',
   weightBannerText: '权重涂抹中 · 左键涂绿(增大摆动) / 右键擦除(固定)',
   weightBannerDone: '完成涂抹',
   peelStepTitle: 'STEP · LAYER PEEL 逐层拆件实测',
@@ -476,7 +557,7 @@ const ZH: Translations = {
     weapon_float: '法杖 / 武器微浮游',
     static_bg: '静止背景（仅视差）',
   },
-  demoProjectName: '星律圣堂 · 银发星律使 (SSR)',
+  demoProjectName: '星律圣堂 · 银发星律使 (20层)',
   layerLabels: {
     '01_bg_cathedral': '01 教堂玫瑰窗背景',
     '02_veil_back': '02 星空薄纱披风',
@@ -498,6 +579,50 @@ const ZH: Translations = {
     '10_staff_hands': '10 星盘法杖与双手',
     '11_arms_over_staff': '11 右手臂与袖口 (压武器)',
     '09_bow_ribbons': '12 胸前蝴蝶结与飘带 (前景)',
+    // 蔚蓝汐影 (44层)
+    '01a_parasol_canopy': '01a 蕾丝阳伞·主伞面与伞骨',
+    '01b_parasol_frill_left': '01b 蕾丝阳伞·左翼荷叶边',
+    '01c_parasol_frill_right': '01c 蕾丝阳伞·右翼荷叶边',
+    '01d_parasol_handle': '01d 蕾丝阳伞·金色弯柄',
+    '02a_shawl_back_bridge': '02a 防晒薄纱·腰后连通纱',
+    '02b_shawl_left_tail': '02b 防晒薄纱·左侧飘翼',
+    '02c_shawl_right_tail': '02c 防晒薄纱·右侧飘翼',
+    '03e_hair_back_mid_curls': '03b 后发·中下垂落卷发',
+    '03d_hair_back_left_low': '03c 后发·左下飘逸发尾',
+    '03c_hair_back_left_mid': '03d 后发·左中大波浪发束',
+    '03b_hair_back_left_top': '03e 后发·左上飞扬金发翼',
+    '03f_hair_back_right': '03f 后发·右侧披肩金发束',
+    '04a_legs_thigh_chain': '04a 双腿与金色大腿链',
+    '04b_skirt_core': '04b 泳裙·核心腰带与裙身',
+    '04c_skirt_left_wing': '04c 泳裙·左翼荷叶边',
+    '04d_skirt_right_hem': '04d 泳裙·右翼荷叶边',
+    '04e_waist_gold_ribbon': '04e 腰侧金色蝴蝶结与飘带',
+    '05a_torso_swimsuit': '05a 躯干与比基尼 (胸部呼吸)',
+    '05b_chest_bow_knot': '05b 胸前珊瑚红蝴蝶结',
+    '05c_chest_bow_tails': '05c 胸前红蝴蝶结飘尾',
+    '06a_left_arm_hand': '06a 左臂与握伞玉手 (压伞柄)',
+    '06b_shawl_arm_wraps': '06b 防晒薄纱·左臂搭纱',
+    '07a_head_face': '07a 头部与甜美面容',
+    '07b_blink_closed': '07b 手术级双眸眨眼层',
+    '08a_hair_crown': '08a 前发·头顶发冠基底',
+    '08f_side_lock_left': '08b 左侧垂落长鬓角',
+    '08g_side_lock_right': '08c 右侧垂落长鬓角',
+    '08b_bang_left': '08d1 前额·左侧刘海束',
+    '08c_bang_mid_l': '08d2 前额·中左主刘海束',
+    '08d_bang_mid_r': '08d3 前额·中右主刘海束',
+    '08e_bang_right': '08d4 前额·右侧刘海束',
+    '08h_hibiscus_hairpiece': '08e 双朵扶桑花与珍珠发饰',
+    '08i_starfish_pin': '08f 金色海星发夹',
+    '09a_right_arm_hand': '09a 前景3D透视右手与五指',
+    '09b_right_wrist_bangles': '09b 右腕金镯与珍珠手链',
+    '09c_shawl_right_arm_front': '09c 防晒薄纱·右臂前景搭纱',
+    '10a_water_left_arc': '10a 极前景·指尖水花弧线',
+    '10b_water_bottom_splash': '10b 极前景·底部飞溅水浪',
+    '10c_ribbon_left_fg': '10c 极前景·左侧珊瑚红丝带',
+    '10d_ribbon_right_fg': '10d 极前景·右侧珊瑚红丝带',
+    '10e_fg_hibiscus_flower': '10e 极前景·大朵珊瑚扶桑花',
+    '10f_floating_petals': '10f 极前景·飘落扶桑花瓣群',
+    '10g_iridescent_bubbles': '10g 极前景·晶莹彩虹泡泡群',
   },
 };
 
@@ -544,6 +669,18 @@ const JA: Translations = {
   whiteBgEnable: '⬜ 白背景チェック（背景非表示）',
   whiteBgRestore: '🌙 元の背景に戻す',
   whiteBgTitle: '境界アルファ確認のため背景を白に切り替え',
+  charSwitcherLabel: 'キャラクター切替',
+  charSummerBtn: '蒼穹の汐姫 (44層)',
+  charCantatrixBtn: '星律大聖堂 (20層)',
+  bgBarTitle: '背景切替（透過対応）',
+  bgChecker: '透過',
+  bgScene: '元背景',
+  bgOcean: 'サマー海',
+  bgSunset: 'サンセット',
+  bgDark: 'ダーク',
+  bgWhite: '白背景',
+  bgCustom: '+ 画像',
+  bgCustomTitle: '任意の画像を背景として読み込み',
   weightBannerText: 'ウェイト塗抹中 · 左ドラッグで加算(揺れ増) / 右ドラッグで消去(固定)',
   weightBannerDone: '完了',
   peelStepTitle: 'STEP · LAYER PEEL レイヤー分解確認',
@@ -650,7 +787,7 @@ const JA: Translations = {
     weapon_float: '杖・武器の微浮遊',
     static_bg: '静止背景（視差のみ）',
   },
-  demoProjectName: '星律大聖堂 · 銀髪の星詠み (SSR)',
+  demoProjectName: '星律大聖堂 · 銀髪の星詠み (20層)',
   layerLabels: {
     '01_bg_cathedral': '01 大聖堂ローズウィンドウ背景',
     '02_veil_back': '02 星空ベールマント',
@@ -672,6 +809,50 @@ const JA: Translations = {
     '10_staff_hands': '10 天球儀の杖＆両手',
     '11_arms_over_staff': '11 右前腕＆袖口（杖より前面）',
     '09_bow_ribbons': '12 胸元リボン＆帯（最前面）',
+    // 蒼穹の汐姫 (44層)
+    '01a_parasol_canopy': '01a レース日傘・傘面＆骨',
+    '01b_parasol_frill_left': '01b レース日傘・左フリル',
+    '01c_parasol_frill_right': '01c レース日傘・右フリル',
+    '01d_parasol_handle': '01d レース日傘・ゴールド柄',
+    '02a_shawl_back_bridge': '02a 透過ショール・背面',
+    '02b_shawl_left_tail': '02b 透過ショール・左なびき',
+    '02c_shawl_right_tail': '02c 透過ショール・右なびき',
+    '03e_hair_back_mid_curls': '03b 後ろ髪・中央下カール',
+    '03d_hair_back_left_low': '03c 後ろ髪・左下毛先',
+    '03c_hair_back_left_mid': '03d 後ろ髪・左中ウェーブ',
+    '03b_hair_back_left_top': '03e 後ろ髪・左上ウィング',
+    '03f_hair_back_right': '03f 後ろ髪・右なびき束',
+    '04a_legs_thigh_chain': '04a 脚＆ゴールドチェーン',
+    '04b_skirt_core': '04b 水着スカート・コア',
+    '04c_skirt_left_wing': '04c 水着スカート・左フリル',
+    '04d_skirt_right_hem': '04d 水着スカート・右フリル',
+    '04e_waist_gold_ribbon': '04e 腰ゴールドリボン＆紐',
+    '05a_torso_swimsuit': '05a 胴体＆ビキニ（胸部呼吸）',
+    '05b_chest_bow_knot': '05b 胸元コーラルリボン結び目',
+    '05c_chest_bow_tails': '05c 胸元コーラルリボン垂れ',
+    '06a_left_arm_hand': '06a 左腕＆日傘を持つ手',
+    '06b_shawl_arm_wraps': '06b 透過ショール・左腕掛け',
+    '07a_head_face': '07a 頭部＆笑顔の顔',
+    '07b_blink_closed': '07b 精密まばたき差分',
+    '08a_hair_crown': '08a 前髪・頭頂ベース',
+    '08f_side_lock_left': '08b 左サイド髪',
+    '08g_side_lock_right': '08c 右サイド髪',
+    '08b_bang_left': '08d1 前髪・左束',
+    '08c_bang_mid_l': '08d2 前髪・中央左メイン',
+    '08d_bang_mid_r': '08d3 前髪・中央右メイン',
+    '08e_bang_right': '08d4 前髪・右束',
+    '08h_hibiscus_hairpiece': '08e ハイビスカス＆真珠髪飾り',
+    '08i_starfish_pin': '08f ゴールドヒトデ髪留め',
+    '09a_right_arm_hand': '09a 手前3Dパース右腕＆手',
+    '09b_right_wrist_bangles': '09b 右手首ゴールド＆真珠ブレス',
+    '09c_shawl_right_arm_front': '09c 透過ショール・右腕前面',
+    '10a_water_left_arc': '10a 前景・左水しぶきアーク',
+    '10b_water_bottom_splash': '10b 前景・下部水しぶき',
+    '10c_ribbon_left_fg': '10c 前景・左コーラルリボン',
+    '10d_ribbon_right_fg': '10d 前景・右コーラルリボン',
+    '10e_fg_hibiscus_flower': '10e 前景・大輪ハイビスカス',
+    '10f_floating_petals': '10f 前景・舞う花びら群 (3D)',
+    '10g_iridescent_bubbles': '10g 前景・虹色シャボン玉 (3D)',
   },
 };
 
@@ -716,6 +897,13 @@ export function getLocalizedLayerLabel(id: string, fallback: string): string {
 }
 
 export function getLocalizedProjectName(slug: string, fallback: string): string {
+  if (slug === 'summer-siren') {
+    return currentLang === 'zh'
+      ? '蔚蓝汐影 · 夏日限定泳装 (44层透明底)'
+      : currentLang === 'ja'
+        ? '蒼穹の汐姫 · サマー水着 SSR (44層透過)'
+        : 'Azure Tide Siren · Summer SSR (44 Layers)';
+  }
   if (slug === 'astral-cantor-v2') {
     return DICT[currentLang].demoProjectName;
   }

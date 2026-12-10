@@ -1,5 +1,6 @@
 node_modules/
 dist/
+assets/
 covers/
 *.mp4
 *__frame.png
