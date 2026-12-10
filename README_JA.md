@@ -11,7 +11,7 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー
 
 [English](README.md) | [简体中文](README_CN.md) | **日本語**
 
-[![ライブデモ](https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%83%96%E3%83%87%E3%83%A2-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/QQ%20Group%202-679543950-12B7F5?logo=tencentqq&logoColor=white" alt="QQ Group 2 679543950" height="20"></a>
+[![ライブデモ](https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%83%96%E3%83%87%E3%83%A2-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20Group-1129352023-12B7F5?logo=tencentqq&logoColor=white" alt="QQ Group 1129352023" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-live2d)](https://github.com/jeffstudio-dev/Jeff-live2d/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -120,7 +120,11 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 
 <a href="https://buymeacoffee.com/jeff.studio"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
 
-支援は任意です。GitHub のスターや [Issue 報告](https://github.com/jeffstudio-dev/Jeff-live2d/issues)、SNS でのシェアも大きな励みになります。
+[Buy Me a Coffee](https://buymeacoffee.com/jeff.studio) または中国本土向けの Alipay（支付宝）QR コードからご支援いただけます：
+
+<img src="docs/support/alipay.png" alt="Alipay QR code" width="280">
+
+支援は任意です。GitHub のスターや [Issue 報告](https://github.com/jeffstudio-dev/Jeff-live2d/issues)、SNS でのシェアも大きな励みになります。支援によって本プロジェクトのライセンスが変更されることはありません。
 
 ## Star 推移
 
@@ -136,5 +140,11 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 
 ## 💬 コミュニティ
 
-- **QQ グループ 2 · Jeff Studio プラグイン ＆ AI ゲーム開発**：QQ で **`679543950`** を検索してください。
-- **Jeff Studio のその他のオープンソースツール**：[Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) / [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio)
+| WeChat · Jeff Studio ベータグループ | QQ グループ · Jeff Live 2d |
+|---|---|
+| WeChat で下の QR コードをスキャンして参加。 | 下の QR コードをスキャンするか、QQ で **`1129352023`** を検索してください。 |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, 1129352023" width="280"></a> |
+
+WeChat の QR コードは **2026-12-16** まで有効です（WeChat の表示に準じます）。期限切れの場合は QQ グループ（**`1129352023`**）から最新の案内をご確認ください。
+
+Jeff Studio のその他のオープンソースツール：[Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) · [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio) · [jeff-studio-scene](https://github.com/jeffstudio-dev/jeff-studio-scene)。

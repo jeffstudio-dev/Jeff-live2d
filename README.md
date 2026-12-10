@@ -11,7 +11,7 @@ No PSD, no Live2D Cubism, no closed-source runtime. Animate 20-layer SSR illustr
 
 **English** | [简体中文](README_CN.md) | [日本語](README_JA.md)
 
-[![Live Showcase](https://img.shields.io/badge/Live%20Studio-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/QQ%20group%202-679543950-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 2 679543950" height="20"></a>
+[![Live Showcase](https://img.shields.io/badge/Live%20Studio-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20group-1129352023-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 1129352023" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-live2d)](https://github.com/jeffstudio-dev/Jeff-live2d/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -122,7 +122,13 @@ If **Jeff Live 2d** helped your workflow or inspired your game project, you're w
 
 <a href="https://buymeacoffee.com/jeff.studio"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy the author a coffee on Buy Me a Coffee" height="40"></a>
 
-Sponsorship is entirely optional — a GitHub star, an [issue report](https://github.com/jeffstudio-dev/Jeff-live2d/issues), or sharing the live studio with fellow indie devs helps just as much.
+One-time tip on [Buy Me a Coffee](https://buymeacoffee.com/jeff.studio). In mainland China? Use Alipay below:
+
+<img src="docs/support/alipay.png" alt="Alipay sponsorship QR code" width="280">
+
+Scan with Alipay; any amount is appreciated. On a phone, save the image and pick it from your album in Alipay's Scan.
+
+Sponsorship is entirely optional — a GitHub star, an [issue report](https://github.com/jeffstudio-dev/Jeff-live2d/issues), or sharing the live studio with fellow indie devs helps just as much. Sponsorship does not change this project's license.
 
 ## Star History
 
@@ -138,5 +144,11 @@ Sponsorship is entirely optional — a GitHub star, an [issue report](https://gi
 
 ## 💬 Community
 
-- **QQ Group 2 · Jeff Studio Plugins & AI Gamedev**: Search **`679543950`** in QQ (Group 1 is full).
-- **More Open-Source Tools by Jeff Studio**: Check out [Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) and [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio).
+| WeChat · Jeff Studio beta group | QQ group · Jeff Live 2d |
+|---|---|
+| Scan the QR code below with WeChat. | Scan the QR code below, or search for **`1129352023`** in QQ. |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, group 1129352023" width="280"></a> |
+
+The WeChat QR code is valid before **2026-12-16** (subject to WeChat's notice). If it has expired, join the QQ group (**`1129352023`**) for the latest way in.
+
+More open-source tools by Jeff Studio: [Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) · [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio) · [jeff-studio-scene](https://github.com/jeffstudio-dev/jeff-studio-scene).

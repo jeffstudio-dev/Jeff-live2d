@@ -11,7 +11,7 @@
 
 [English](README.md) | **简体中文** | [日本語](README_JA.md)
 
-[![在线演示](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/QQ%202%E7%BE%A4-679543950-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 2群 679543950" height="20"></a>
+[![在线演示](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-60fps%20WebGL2-d9f45f)](https://jeffstudio-dev.github.io/Jeff-live2d/) <a href="#community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?logo=wechat&logoColor=white" alt="微信群" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1129352023-12B7F5?logo=tencentqq&logoColor=white" alt="QQ群 1129352023" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-live2d)](https://github.com/jeffstudio-dev/Jeff-live2d/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -122,7 +122,13 @@ npm run build
 
 <a href="https://buymeacoffee.com/jeff.studio"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
 
-赞助完全自愿——点一个 Star、提交 [Issue 反馈](https://github.com/jeffstudio-dev/Jeff-live2d/issues)，或把在线演示分享给更多独立游戏开发者，同样是巨大的鼓励。
+海外朋友可通过 [Buy Me a Coffee](https://buymeacoffee.com/jeff.studio) 赞助；中国大陆朋友可直接扫描下方支付宝收款码：
+
+<img src="docs/support/alipay.png" alt="支付宝赞助二维码" width="280">
+
+使用支付宝扫码，金额随意，感谢支持！手机端可保存图片后在支付宝“扫一扫”中选择相册识别。
+
+赞助完全自愿——点一个 Star、提交 [Issue 反馈](https://github.com/jeffstudio-dev/Jeff-live2d/issues)，或把在线演示分享给更多独立游戏开发者，同样是巨大的鼓励。赞助不影响本项目的开源协议。
 
 ## Star 趋势
 
@@ -138,5 +144,11 @@ npm run build
 
 ## 💬 交流社区
 
-- **QQ 2 群 · Jeff Studio 插件与 AI 游戏开发**：QQ 搜索群号 **`679543950`**（1 群已满）。
-- **Jeff Studio 更多开源工具**：欢迎关注 [Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) 与 [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio)。
+| 微信群 · Jeff Studio 内测群 | QQ 群 · Jeff Live 2d |
+|---|---|
+| 使用微信扫描下方二维码入群。 | 扫描下方二维码，或在 QQ 中搜索群号 **`1129352023`** 入群。 |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ 群二维码，群号 1129352023" width="280"></a> |
+
+微信二维码 **2026-12-16** 前有效（以微信提示为准）；若过期，请先加入 QQ 群（**`1129352023`**）获取最新入群方式。
+
+Jeff Studio 更多开源工具：[Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) · [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio) · [jeff-studio-scene](https://github.com/jeffstudio-dev/jeff-studio-scene)。
