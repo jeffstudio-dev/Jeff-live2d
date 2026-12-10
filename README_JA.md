@@ -17,7 +17,7 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![WebGL2 Zero-SDK](https://img.shields.io/badge/WebGL2-%E3%82%BC%E3%83%ADSDK-38bdf8)](#主な機能)
 [![TypeScript ~25kB gzip](https://img.shields.io/badge/TypeScript-~25kB%20gzip-3178c6?logo=typescript&logoColor=white)](src/engine/webglEngine.ts)
-[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-gacha--live2d--still-a855f7)](.agents/skills/gacha-live2d-still/SKILL.md)
+[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
 
 <br>
 
@@ -48,7 +48,7 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。20 レイヤー
 | **精密まばたき ＆ 胸部ローカル呼吸** | 両目のみを局所パッチで分離し、眉や頬の歪みゼロで自然なまばたきを実現。2D ガウス関数による胸部呼吸・弾性揺れは胸元リボンと同期。 |
 | **4 層プロシージャル GPU エフェクト** | 大聖堂ゴッドレイ、暖色ゴールドボケ、浮遊する星屑、杖グレア掃光に加え、ガチャ風の **SSR 登場演出** を内蔵。 |
 | **60fps シームレス出力 ＆ 品質検証** | 整数周期設計による完全ループ 6 秒 `.webm` 動画録画、高解像度 PNG 保存、`project.json` 入出力、**レイヤー分解**・**静止比較 (`C`)**・**白背景アルファ確認** を完備。 |
-| **再利用可能な Antigravity Skill** | `.agents/skills/gacha-live2d-still/` を同梱。1 枚の静止イラストからパーツ分解・品質チェック・`project.json` 生成まで自動化できます。 |
+| **再利用可能な Antigravity Skill** | `.agents/skills/jeff-live2d-skill/` を同梱。1 枚の静止イラストからパーツ分解・品質チェック・`project.json` 生成まで自動化できます。 |
 
 ## クイックスタート
 
@@ -81,7 +81,7 @@ npm run build
 
 ## 同梱 Antigravity Skill について
 
-Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`gacha-live2d-still`](.agents/skills/gacha-live2d-still/SKILL.md)** Skill をそのまま利用できます。静止画イラストを Antigravity に渡して `gacha-live2d-still` を実行すると、`public/projects/<slug>/` 配下に新しいプロジェクトを自動生成し、`?project=<slug>` で即座にプレビューできます。
+Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Skill をそのまま利用できます。静止画イラストを Antigravity に渡して `jeff-live2d-skill` を実行すると、`public/projects/<slug>/` 配下に新しいプロジェクトを自動生成し、`?project=<slug>` で即座にプレビューできます。
 
 ## 動作要件
 
@@ -103,7 +103,7 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 | `src/i18n.ts` | `EN` / `中文` / `日本語` 3 言語ローカライズ定義 |
 | `src/main.ts` | スタジオ UI コントローラー、インスペクター、レイヤー分解デモ |
 | `public/projects/astral-cantor-v2/` | 完成品 20 レイヤー SSR デモプロジェクト（*星律大聖堂 · 銀髪の星詠み*） |
-| `.agents/skills/gacha-live2d-still/` | 再利用可能な Antigravity Skill・プロンプト集・QA チェックリスト・Python 処理スクリプト |
+| `.agents/skills/jeff-live2d-skill/` | 再利用可能な Antigravity Skill・プロンプト集・QA チェックリスト・Python 処理スクリプト |
 | `.github/workflows/deploy-pages.yml` | GitHub Pages 自動ビルド ＆ デプロイワークフロー |
 
 </details>

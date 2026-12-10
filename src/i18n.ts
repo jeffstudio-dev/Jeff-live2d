@@ -290,7 +290,7 @@ const EN: Translations = {
   exportWebmBtn: '🎬 Record 60fps Loop Video (.webm)',
   exportPngBtn: '📷 Export Current Frame (.png)',
   skillTipHtml:
-    '<b>Reusable Antigravity Skill:</b><br/>Drop any static anime illustration into Antigravity and invoke <code>gacha-live2d-still</code> to automatically split transparent layers, run QA gates, and generate a ready-to-play <code>project.json</code>.',
+    '<b>Reusable Antigravity Skill:</b><br/>Drop any static anime illustration into Antigravity and invoke <code>jeff-live2d-skill</code> to automatically split transparent layers, run QA gates, and generate a ready-to-play <code>project.json</code>.',
   errProjectNotFound: (p) => `Project file not found: ${p}/project.json`,
   errLoadFailed: (m) => `Failed to load project: ${m}`,
   presets: {
@@ -464,7 +464,7 @@ const ZH: Translations = {
   exportWebmBtn: '🎬 录制导出 60fps 无缝循环视频 (.webm)',
   exportPngBtn: '📷 导出当前帧高清 PNG',
   skillTipHtml:
-    '<b>复用 Skill 换新角色：</b><br/>只需在对话中给 Antigravity 发一张新的静态立绘，调用 <code>gacha-live2d-still</code>，Agent 就会自动完成透明拆件、去绿边校验并生成新的 <code>project.json</code>。',
+    '<b>复用 Skill 换新角色：</b><br/>只需在对话中给 Antigravity 发一张新的静态立绘，调用 <code>jeff-live2d-skill</code>，Agent 就会自动完成透明拆件、去绿边校验并生成新的 <code>project.json</code>。',
   errProjectNotFound: (p) => `找不到工程文件：${p}/project.json`,
   errLoadFailed: (m) => `加载工程失败：${m}`,
   presets: {
@@ -638,7 +638,7 @@ const JA: Translations = {
   exportWebmBtn: '🎬 60fps ループ動画を書き出す (.webm)',
   exportPngBtn: '📷 現在フレームを PNG 出力',
   skillTipHtml:
-    '<b>再利用可能な Antigravity Skill：</b><br/>新しい静止画イラストを Antigravity に渡して <code>gacha-live2d-still</code> を呼び出すだけで、透過パーツ分解から <code>project.json</code> 生成まで自動化できます。',
+    '<b>再利用可能な Antigravity Skill：</b><br/>新しい静止画イラストを Antigravity に渡して <code>jeff-live2d-skill</code> を呼び出すだけで、透過パーツ分解から <code>project.json</code> 生成まで自動化できます。',
   errProjectNotFound: (p) => `プロジェクトが見つかりません：${p}/project.json`,
   errLoadFailed: (m) => `読み込みに失敗しました：${m}`,
   presets: {

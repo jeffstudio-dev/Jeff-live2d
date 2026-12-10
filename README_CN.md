@@ -17,7 +17,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![WebGL2 Zero-SDK](https://img.shields.io/badge/WebGL2-%E9%9B%B6SDK-38bdf8)](#核心特性)
 [![TypeScript ~25kB gzip](https://img.shields.io/badge/TypeScript-~25kB%20gzip-3178c6?logo=typescript&logoColor=white)](src/engine/webglEngine.ts)
-[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-gacha--live2d--still-a855f7)](.agents/skills/gacha-live2d-still/SKILL.md)
+[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
 
 <br>
 
@@ -48,7 +48,7 @@
 | **双眸隔离眨眼 & 局部胸部呼吸** | 手术级眼眶椭圆隔离眨眼，眉毛脸颊纹丝不动；局部 2D 高斯胸部呼吸与弹性微抖，并与胸前蝴蝶结挂点联动。 |
 | **4 层程序化 GPU 电影光效** | 丁达尔圣光束、暖金景深光斑、漂浮星尘粒子、法杖金属扫光，内置 **SSR 登场演出**。 |
 | **60fps 无缝循环导出与质检工具** | 整数倍循环周期确保导出 6 秒完美首尾无缝 `.webm` 视频、高清 `.png` 静帧、保存/载入 `project.json`，附带 **逐层验图**、**长按对比 (`C`)** 与 **纯白背景边缘质检**。 |
-| **内置可复用 Antigravity Skill** | 仓库完整收录 `.agents/skills/gacha-live2d-still/`，把任意一张静态二游原画自动化制作成可播放、可导出的动态立绘工程。 |
+| **内置可复用 Antigravity Skill** | 仓库完整收录 `.agents/skills/jeff-live2d-skill/`，把任意一张静态二游原画自动化制作成可播放、可导出的动态立绘工程。 |
 
 ## 快速启动
 
@@ -81,9 +81,9 @@ npm run build
 
 ## 复用内置 Antigravity Skill 制作新角色
 
-仓库内置了完整的 **[`gacha-live2d-still`](.agents/skills/gacha-live2d-still/SKILL.md)** Agent Skill（含拆件 Prompt 模板、绿幕与半透明薄纱去溢色算法、9 条视觉防翻车质检红线与 `project.json` 生成流程）。
+仓库内置了完整的 **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Agent Skill（含拆件 Prompt 模板、绿幕与半透明薄纱去溢色算法、9 条视觉防翻车质检红线与 `project.json` 生成流程）。
 
-只需在 Antigravity 对话中发送一张静态立绘并调用 `gacha-live2d-still`，即可自动产出新工程到 `public/projects/<你的工程名>/`，在浏览器打开 `?project=<你的工程名>` 即可预览与导出。
+只需在 Antigravity 对话中发送一张静态立绘并调用 `jeff-live2d-skill`，即可自动产出新工程到 `public/projects/<你的工程名>/`，在浏览器打开 `?project=<你的工程名>` 即可预览与导出。
 
 ## 运行环境要求
 
@@ -105,7 +105,7 @@ npm run build
 | `src/i18n.ts` | 内置 `EN` / `中文` / `日本語` 三语国际化模块 |
 | `src/main.ts` | 主界面控制器、检查器面板、逐层验图与快捷键绑定 |
 | `public/projects/astral-cantor-v2/` | 最终成品 20 层 SSR 动态立绘演示工程（*星律圣堂 · 银发星律使*） |
-| `.agents/skills/gacha-live2d-still/` | 可复用 Antigravity Skill、拆件提示词、质检红线与 Python 抠像补缝管线 |
+| `.agents/skills/jeff-live2d-skill/` | 可复用 Antigravity Skill、拆件提示词、质检红线与 Python 抠像补缝管线 |
 | `.github/workflows/deploy-pages.yml` | GitHub Pages 自动构建与部署工作流 |
 
 </details>

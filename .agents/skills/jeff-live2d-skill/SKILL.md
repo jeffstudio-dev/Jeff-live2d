@@ -1,5 +1,5 @@
 ---
-name: gacha-live2d-still
+name: jeff-live2d-skill
 description: >-
   End-to-end AI-native workflow for turning a single static anime illustration (or text concept, with NO PSD required) into a Zero-SDK WebGL2 gacha-game-style animated Live2D still in Jeff Live 2d. Includes mandatory visual QA gates for blink isolation, inextensible hair physics, natural strand splitting, arm/weapon Z-order, veil seam patching, and grounded posture. Use whenever the user asks to create or refine a gacha Live2D still, 动态立绘, or animated splash art.
 ---
@@ -45,7 +45,7 @@ Use the exact prompt templates in [layer_prompts.md](./references/layer_prompts.
 1. Write `recipe.json` with calibrated `pin`, `zDepth`, `sway`, `motion`, `blink`, `chestBounce`, and `fx`.
 2. Run [layer_pipeline.py](./scripts/layer_pipeline.py):
    ```powershell
-   python ".agents\skills\gacha-live2d-still\scripts\layer_pipeline.py" `
+   python ".agents\skills\jeff-live2d-skill\scripts\layer_pipeline.py" `
      --raw-dir "live 2d项目\assets\raw_<slug>" `
      --out-dir "live 2d项目\public\projects\<slug>\layers" `
      --config "live 2d项目\assets\raw_<slug>\recipe.json"

@@ -17,7 +17,7 @@ No PSD, no Live2D Cubism, no closed-source runtime. Animate 20-layer SSR illustr
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![WebGL2 Zero-SDK](https://img.shields.io/badge/WebGL2-Zero--SDK-38bdf8)](#core-features)
 [![TypeScript ~25kB gzip](https://img.shields.io/badge/TypeScript-~25kB%20gzip-3178c6?logo=typescript&logoColor=white)](src/engine/webglEngine.ts)
-[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-gacha--live2d--still-a855f7)](.agents/skills/gacha-live2d-still/SKILL.md)
+[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
 
 <br>
 
@@ -48,7 +48,7 @@ Open the interactive WebGL2 showcase directly in any modern browser — no insta
 | **Surgical Eye Blink & Chest Breath** | Isolated dual-eye blink patching with zero brow/cheek distortion, plus localized 2D Gaussian chest breath & elastic jiggle synced with foreground ribbons. |
 | **4 Procedural GPU Shader FX** | Cathedral godrays, warm depth-of-field bokeh, floating stardust particles, sweeping specular weapon glint, plus a gacha **SSR Entrance** light burst. |
 | **60fps Loop Export & QA Tools** | Integer loop-period math guarantees seamless 6s WebM video recording, HD PNG snapshots, `project.json` save/load, **Layer Peel**, **Hold Compare (`C`)**, and **White BG Alpha QA**. |
-| **Reusable Antigravity Skill** | Ships with `.agents/skills/gacha-live2d-still/` — turn any single static anime illustration into a layered, QA-verified Live2D still project automatically. |
+| **Reusable Antigravity Skill** | Ships with `.agents/skills/jeff-live2d-skill/` — turn any single static anime illustration into a layered, QA-verified Live2D still project automatically. |
 
 ## Quick Start
 
@@ -83,7 +83,7 @@ The production bundle is written to `dist/` with relative asset paths (`base: '.
 
 Want to animate your own static anime character without Photoshop or Live2D Cubism?
 
-This repository includes the full **[`gacha-live2d-still`](.agents/skills/gacha-live2d-still/SKILL.md)** Agent Skill (layer-splitting prompts, chroma-key & translucent veil recovery pipeline, 9-point visual QA checklist, and `project.json` generator). Drop a static illustration into Antigravity and invoke `gacha-live2d-still` to generate a new playable project under `public/projects/<your-slug>/`, then open `?project=<your-slug>`.
+This repository includes the full **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Agent Skill (layer-splitting prompts, chroma-key & translucent veil recovery pipeline, 9-point visual QA checklist, and `project.json` generator). Drop a static illustration into Antigravity and invoke `jeff-live2d-skill` to generate a new playable project under `public/projects/<your-slug>/`, then open `?project=<your-slug>`.
 
 ## Requirements
 
@@ -105,7 +105,7 @@ This repository includes the full **[`gacha-live2d-still`](.agents/skills/gacha-
 | `src/i18n.ts` | Built-in `EN` / `中文` / `日本語` studio localization |
 | `src/main.ts` | Studio controller, inspector UI, Layer Peel demo & shortcuts |
 | `public/projects/astral-cantor-v2/` | Final 20-layer SSR demo project (*Astral Cathedral · Silver Cantatrix*) |
-| `.agents/skills/gacha-live2d-still/` | Reusable Antigravity Skill, prompt templates, QA checklist & Python alpha/seam pipeline |
+| `.agents/skills/jeff-live2d-skill/` | Reusable Antigravity Skill, prompt templates, QA checklist & Python alpha/seam pipeline |
 | `.github/workflows/deploy-pages.yml` | Automatic GitHub Pages build & deployment workflow |
 
 </details>
