@@ -1,0 +1,8 @@
+node_modules/
+dist/
+covers/
+*.mp4
+*__frame.png
+.DS_Store
+Thumbs.db
+*.log

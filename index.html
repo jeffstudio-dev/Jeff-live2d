@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeff Live 2d — Zero-SDK WebGL2 Anime Live2D Still Engine</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Transport & Toolbar -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-title">Jeff Live 2d</span>
+          <div class="lang-switch" id="lang-switch" title="Switch UI Language (EN / 中文 / 日本語)">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="zh">中文</button>
+            <button class="lang-btn" data-lang="ja">日本語</button>
+          </div>
+          <span id="fps-badge" class="fps-badge">60 FPS</span>
+        </div>
+
+        <div class="transport">
+          <button id="btn-play" class="btn btn-icon btn-primary" title="Play / Pause (Space)">⏸</button>
+          <div class="scrubber-wrap">
+            <input id="phase-slider" type="range" min="0" max="1000" value="0" />
+            <div id="phase-readout" class="phase-readout">Phase 0.0% · F 0/360 · 6.0s</div>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="btn-compare" class="btn btn-ghost" title="Hold to compare with original static artwork (Hold C)">Hold Compare</button>
+          <button id="btn-peel" class="btn btn-ghost" title="Sequentially peel layers to inspect transparent separation">Layer Peel</button>
+          <button id="btn-entrance" class="btn btn-accent" title="Play Gacha SSR Entrance Animation">✨ SSR Entrance</button>
+          <span class="divider"></span>
+          <button id="btn-gizmo" class="btn btn-toggle active" title="Toggle Pin Gizmo Overlay (G)">Gizmo</button>
+          <button id="btn-mesh" class="btn btn-toggle" title="Toggle 2D Spine Triangle Mesh (M)">Mesh</button>
+          <button id="btn-parallax" class="btn btn-toggle" title="Toggle Mouse 2.5D Parallax">Parallax</button>
+          <button id="btn-reset-params" class="btn btn-ghost" title="Reset all sliders, Pin anchors, and painted weights to defaults">↺ Reset</button>
+          <button id="btn-export-quick" class="btn btn-export">Export Video</button>
+        </div>
+      </header>
+
+      <!-- Main 3-Column Studio Workspace -->
+      <main class="workspace">
+        <!-- Left Sidebar: Layer & FX Stack -->
+        <aside class="sidebar sidebar-left">
+          <div class="panel-header">
+            <span><span id="layer-stack-label">Layers</span> <small id="layer-count">(20)</small></span>
+            <label id="lbl-add-png" class="btn btn-mini btn-ghost upload-label" title="Import a transparent PNG layer">
+              <span id="add-png-text">+ Add PNG</span>
+              <input id="input-add-png" type="file" accept="image/png,image/webp" hidden />
+            </label>
+          </div>
+          <div id="layer-list" class="layer-list"></div>
+
+          <div class="panel-header sub-header">
+            <span id="gpu-fx-title">Procedural GPU FX</span>
+          </div>
+          <div id="fx-quick-list" class="fx-quick-list"></div>
+
+          <div class="sidebar-bottom-bar">
+            <button id="btn-white-bg" class="btn btn-block btn-white-bg" title="Replace background with pure white for edge alpha QA">
+              ⬜ White BG Check (Hide Scene)
+            </button>
+          </div>
+        </aside>
+
+        <!-- Center Stage: WebGL2 Canvas + Interactive Gizmo/Weight Overlay -->
+        <section class="stage-wrap" id="stage-wrap">
+          <div class="stage-inner" id="stage-inner">
+            <canvas id="gl-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+
+            <!-- HUD Banners -->
+            <div id="weight-banner" class="stage-banner hidden">
+              <span class="pulse-green"></span>
+              <span id="weight-banner-text">Weight Painting · Left-drag to Paint (More Sway) / Right-drag to Erase (Pin)</span>
+              <button id="btn-exit-weight" class="btn btn-mini btn-primary">Done</button>
+            </div>
+            <div id="peel-hud" class="peel-hud hidden">
+              <div id="peel-step" class="peel-step">STEP · LAYER PEEL INSPECTION</div>
+              <div id="peel-counter" class="peel-counter">LAYERS 20 / 20</div>
+              <div id="peel-current" class="peel-current">All layers visible</div>
+            </div>
+            <div id="compare-hud" class="compare-hud hidden">Original Static Artwork (00_master.png)</div>
+            <div id="export-hud" class="export-hud hidden">
+              <span class="spinner"></span>
+              <span id="export-status">Preparing 60fps WebM export...</span>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span id="stage-footer-text">Tips: Drag the <b>Orange Pin</b> to adjust sway root &amp; direction · <b>Hold C</b> Static Compare · <b>Space</b> Play/Pause · <b>W</b> Weight Brush</span>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Inspector -->
+        <aside class="sidebar sidebar-right">
+          <div class="tabs">
+            <button id="tab-btn-rig" class="tab-btn active" data-tab="rig">Rig</button>
+            <button id="tab-btn-fx" class="tab-btn" data-tab="fx">FX &amp; Cam</button>
+            <button id="tab-btn-project" class="tab-btn" data-tab="project">Export</button>
+          </div>
+
+          <div id="tab-rig" class="tab-pane active"></div>
+          <div id="tab-fx" class="tab-pane"></div>
+          <div id="tab-project" class="tab-pane"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
