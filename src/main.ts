@@ -301,8 +301,10 @@ function refreshAllUI(): void {
 // =========================================================================
 elToggleAllLayers?.addEventListener('click', () => {
   if (!project) return;
-  const show = !project.layers.every((l) => l.visible);
-  project.layers.forEach((l) => (l.visible = show));
+  // 背景层的显隐由背景选项控制，不参与一键显隐
+  const toggleable = project.layers.filter((l) => l.role !== 'background');
+  const show = !toggleable.every((l) => l.visible);
+  toggleable.forEach((l) => (l.visible = show));
   renderLayerList();
   renderMinimalControls();
 });
@@ -312,7 +314,7 @@ function renderLayerList(): void {
   const tr = t();
   elLayerCount.textContent = `(${project.layers.length})`;
   if (elToggleAllLayers) {
-    const allVisible = project.layers.every((l) => l.visible);
+    const allVisible = project.layers.filter((l) => l.role !== 'background').every((l) => l.visible);
     elToggleAllLayers.textContent = allVisible ? tr.hideAllLayersBtn : tr.showAllLayersBtn;
     elToggleAllLayers.title = tr.toggleAllLayersTitle;
   }
