@@ -66,29 +66,31 @@
             <label for="char-select" class="char-select-label" id="char-switcher-label">Character</label>
             <div class="select-wrap">
               <select id="char-select" class="char-select" aria-label="Character Selector">
-                <option value="azure-valkyrie">Sky Valkyrie (41L)</option>
-                <option value="astral-cantor-v2">Astral Cantatrix (20L)</option>
+                <option value="starlit-reaper">Selena · Starlit Reaper (25L)</option>
+                <option value="astral-cantor-v2">Lucia · Astral Cantatrix (20L)</option>
               </select>
             </div>
           </div>
 
           <div class="panel-header">
             <span><span id="layer-stack-label">Layers</span> <small id="layer-count">(41)</small></span>
-            <label id="lbl-add-png" class="btn btn-mini btn-ghost upload-label" title="Import a transparent PNG layer">
-              <span id="add-png-text">+ PNG</span>
-              <input id="input-add-png" type="file" accept="image/png,image/webp" hidden />
-            </label>
+            <div class="panel-header-actions">
+              <button id="btn-toggle-all-layers" class="btn btn-mini btn-ghost" type="button" title="Show / hide all layers">Hide all</button>
+              <label id="lbl-add-png" class="btn btn-mini btn-ghost upload-label" title="Import a transparent PNG layer">
+                <span id="add-png-text">+ PNG</span>
+                <input id="input-add-png" type="file" accept="image/png,image/webp" hidden />
+              </label>
+            </div>
           </div>
           <div id="layer-list" class="layer-list"></div>
 
           <div class="sidebar-bottom-bar">
             <div class="bg-bar-title" id="bg-bar-title">Backdrop</div>
             <div class="bg-grid" id="bg-switch">
+              <button class="bg-chip" data-bg="scene" hidden>Signature</button>
               <button class="bg-chip active" data-bg="checker">Transparent</button>
-              <button class="bg-chip" data-bg="ocean">Ocean</button>
-              <button class="bg-chip" data-bg="sunset">Sunset</button>
-              <button class="bg-chip" data-bg="dark">Dark</button>
               <button class="bg-chip" data-bg="white">White</button>
+              <button class="bg-chip" data-bg="black">Black</button>
               <label class="bg-chip bg-upload" id="lbl-custom-bg" title="Upload custom background image">
                 <span id="bg-custom-text">+ Image</span>
                 <input id="input-custom-bg" type="file" accept="image/*" hidden />

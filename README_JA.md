@@ -5,7 +5,7 @@
 # Jeff Live 2d
 
 **素の TypeScript で構築したゼロ SDK・WebGL2 立ち絵アニメーションエンジン。**<br>
-PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。41 レイヤー構成の透過 SSR 立ち絵をブラウザ上で 60 FPS リアルタイム駆動し、C∞ 滑らかシルク流場変形、精密まばたき、ミニマル・ズームビューポート、背景切替対応 60fps シームレス動画出力、さらに 14 の品質チェック指針＆5 ゲート自動監査付き Antigravity Skill まで同梱しています。
+PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。多レイヤー（20〜25 層）構成の SSR 立ち絵をブラウザ上で 60 FPS リアルタイム駆動し、C∞ 滑らかシルク流場変形、精密まばたき、ミニマル・ズームビューポート、背景切替対応 60fps シームレス動画出力、さらに Nano Banana 3 透過レイヤー生成・物理ベースの補完描画・3 ラウンド自動 QA を備えたクロスプラットフォーム Agent Skill まで同梱しています。
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E4%BD%9C%E8%80%85%E3%82%92%E5%BF%9C%E6%8F%B4-d9f45f?style=for-the-badge" alt="☕ 作者を応援" height="32"></a>
 
@@ -17,12 +17,12 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。41 レイヤー
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![WebGL2 Zero-SDK](https://img.shields.io/badge/WebGL2-%E3%82%BC%E3%83%ADSDK-38bdf8)](#主な機能)
 [![TypeScript ~25kB gzip](https://img.shields.io/badge/TypeScript-~25kB%20gzip-3178c6?logo=typescript&logoColor=white)](src/engine/webglEngine.ts)
-[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
 
 <br>
 
 <a href="https://jeffstudio-dev.github.io/Jeff-live2d/">
-  <img src="./docs/preview.png" alt="Jeff Live 2d ライブプレビュー — 蒼穹の槍騎士 41層透過 SSR 立ち絵" width="100%">
+  <img src="./docs/preview.png" alt="Jeff Live 2d ライブプレビュー — セレナ · 星夜の鎌姫 25 層 SSR 立ち絵" width="100%">
 </a>
 
 </div>
@@ -37,9 +37,9 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。41 レイヤー
 
 - ブラウザ言語を自動検出し、左上の **`EN` | `中文` | `日本語`** からいつでも即座に切り替え可能です（`?lang=ja` で日本語直リンクも可能）。
 - 左上のキャラクター切替ドロップダウンから 2 体の完成品 SSR キャラクターを体験できます：
-  - **⚡ 蒼穹の槍騎士 (`azure-valkyrie`, 41 層透過)** — 継ぎ目ゼロの一体ツインテール＆リボン、槍と腕の連動スイング、曲げ脚の自然なスイング、魔導ルーン脈動発光を備えた背景透過 SSR。
-  - **✨ 星律大聖堂 (`astral-cantor-v2`, 20 層フルシーン)** — 大聖堂背景・透過ベール・多層前髪・天球儀の杖を備えた SSR。
-- マウスホイールでカーソル中心に **50%〜400% ズーム**、拡大時ドラッグ移動、**`F`** キーで没入フルスクリーン表示、背景（透過/海空/夕暮れ/ダーク/白/カスタム画像）の即時切替、**レイヤー分解** によるパーツ確認が可能です。
+  - **🌙 セレナ · 星夜の鎌姫 (`starlit-reaper`, 25 層・専用の星夜の海辺背景付き)** — Flow で 24 パーツを一括分割、脚を分離し曲げ脚がゆっくり揺れる、鎌と両手が一体で振れる、武器全体のグリント、自然なまばたき。
+  - **✨ ルシア · 星律の聖詠 (`astral-cantor-v2`, 20 層フルシーン)** — 大聖堂背景・透過ベール・多層前髪・天球儀の杖を備えた SSR。
+- マウスホイールでカーソル中心に **50%〜400% ズーム**、拡大時ドラッグ移動、**`F`** キーで没入フルスクリーン表示、背景（専用背景/透過/白/黒/カスタム画像）の即時切替（専用背景を持つキャラは専用背景、それ以外は透過チェッカーで開始）、**レイヤー分解** によるパーツ確認が可能です。
 
 ## 主な機能
 
@@ -51,7 +51,7 @@ PSD 不要、Live2D Cubism 不要、クローズド SDK 不要。41 レイヤー
 | **精密まばたき ＆ 隔離胸部呼吸** | 両目のみを局所パッチで分離し眉や頬の歪みゼロを実現。胸部呼吸の 2D ガウス核を肩から完全隔離（肩変位 `0.0000px`）し、風力・速度・呼吸幅をリアルタイム調整可能。 |
 | **プロシージャル GPU エフェクト ＆ 脈動発光** | ゴッドレイ、ボケ、浮遊星屑、武器色適応グレア掃光（氷青／暖金）に加え、ルーン・宝石・瞳ハイライトの脈動発光レイヤーを搭載。 |
 | **ミニマルビューポート ＆ 見たまま出力** | 50%〜400% ホイールズーム＆パン、没入モード（`F`）、背景自由切替、表示中の背景（または透過）そのままの 60fps `.webm` ループ録画・高解像度 PNG 保存に対応。 |
-| **再利用可能な Antigravity Skill ＋ 5 ゲート監査** | `.agents/skills/jeff-live2d-skill/` を同梱。**14 項目の失敗回避ガイド** と **5 ゲート自動モーション監査 (`qa_motion_auditor.py`)** により、1 枚の静止イラストから高品質な立ち絵プロジェクトを生成できます。 |
+| **再利用可能な Agent Skill ＋ 3 ラウンド QA** | `.agents/skills/jeff-live2d-skill/` を同梱。全レイヤーを Nano Banana 3 が透過背景で直接生成（クロマキー不要）し、AI はレイヤー計画・物理・検収を担当。メッシュ反転、ループ、まばたき、ゴースト、ひび割れ、呼吸隔離、**レイヤー完全性**（黒芯ピクセル、切り口の残り縁、露出帯の補完）を自動チェックし、**18 項目の失敗回避ガイド** を収録。 |
 
 ## クイックスタート
 
@@ -83,14 +83,17 @@ npm run build
 | `ダブルクリック` | ズームを `100%` にリセット |
 | `F` / `Esc` | 没入プレビューモード切替 / 終了 |
 
-## 同梱 Antigravity Skill について
+## 同梱 Agent Skill について
 
-Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Skill をそのまま利用できます：
-- レイヤー分解プロンプト＆透過処理パイプライン（`layer_pipeline.py`）
-- **[14 項目のビジュアル QA チェックリスト](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)**（U 字反転防止、3 層交差四肢深度、白ゴースト除去、肩の呼吸ひび割れ防止など）
-- **5 ゲート自動モーション監査スクリプト**（[`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py)）
+Photoshop や Live2D Cubism なしで新しいキャラクターを動かしたい場合、同梱の **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** を利用できます（`SKILL.md` を読める Agent、例えば Claude Code で動作）：
+- **Nano Banana 3 透過レイヤー**：パーツの分解と補完描画はすべて Nano Banana 3 が透過背景で直接出力。Gemini API（`banana_generate.py`）または Google Flow 用プロンプト一覧（`--flow`）に対応。クロマキー不要。
+- **キャラクターごとのレイヤー計画**：必要な数だけ分割し、生成前に物理の下書きを作って実際の変位から補完量を決定。
+- **3 ラウンド検収**：静的レイヤー検収、モーション＆物理検収、美術最終チェック。毎ラウンド自動ゲートを実行し、そのまま使える再生成コマンド（`fix_suggestions.md`）を出力。
+- **レイヤー完全性ゲート**（[`qa_layer_integrity.py`](.agents/skills/jeff-live2d-skill/scripts/qa_layer_integrity.py)）：黒芯ピクセル、孤立断片、直線マスク切り、露出帯内の残り縁・穴・重複線画。
+- **モーション監査**（[`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py)）：エンジンの変形を再現。
+- **[18 項目チェックリスト](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)**。
 
-静止画イラストを Antigravity に渡して `jeff-live2d-skill` を実行すると、`public/projects/<slug>/` 配下に新しいプロジェクトを自動生成し、`?project=<slug>` で即座にプレビューできます。
+静止画イラストを Agent に渡して `jeff-live2d-skill` を実行すると、`public/projects/<slug>/` に新規プロジェクトを生成し、`?project=<slug>` でローカルプレビューできます。公開するかどうかはご自身で判断してください。
 
 ## 動作要件
 
@@ -98,7 +101,7 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 |---|---|
 | WebGL2 対応のモダンブラウザ | ライブスタジオ表示 ＆ 60fps `.webm` 書き出し |
 | Node.js 20 以上 | ローカル開発 ＆ ビルド |
-| Python 3 + OpenCV / Pillow / NumPy *(任意)* | 新規イラスト向けに Skill の透過処理＆5 ゲート QA パイプラインを実行する場合のみ |
+| Python 3.9 以上、`pip install -r .agents/skills/jeff-live2d-skill/requirements.txt` *(任意)* | Skill で新キャラクターを制作する場合のみ（取り込み＆QA スクリプト、Windows / macOS / Linux 対応） |
 
 <details>
 <summary><b>リポジトリ構成</b></summary>
@@ -109,9 +112,9 @@ Photoshop や Live2D Cubism なしで新しいキャラクターを動かした�
 | `src/ui/exporter.ts` | 60fps 見たまま `.webm` 録画・高解像度 PNG スナップショット（透過／背景合成対応）・JSON 書き出し |
 | `src/i18n.ts` | `EN` / `中文` / `日本語` 3 言語ローカライズ定義（ブラウザ言語自動検出） |
 | `src/main.ts` | ミニマル UI コントローラー、キャラクター切替、ズーム＆パン、レイヤー分解デモ |
-| `public/projects/azure-valkyrie/` | 完成品 41 レイヤー透過 SSR プロジェクト（*蒼穹の槍騎士 · クリスタルランス*） |
-| `public/projects/astral-cantor-v2/` | 完成品 20 レイヤー SSR デモプロジェクト（*星律大聖堂 · 銀髪の星詠み*） |
-| `.agents/skills/jeff-live2d-skill/` | 再利用可能な Antigravity Skill・プロンプト集・14 項目 QA チェックリスト・Python 処理＆監査スクリプト |
+| `public/projects/starlit-reaper/` | 専用の海辺背景付き 25 レイヤー SSR プロジェクト（*セレナ · 星夜の鎌姫*） |
+| `public/projects/astral-cantor-v2/` | 完成品 20 レイヤー SSR デモプロジェクト（*ルシア · 星律の聖詠*） |
+| `.agents/skills/jeff-live2d-skill/` | 再利用可能な Agent Skill：Nano Banana 3 生成スクリプト、レイヤー取り込み、完全性＆モーション QA、18 項目チェックリスト |
 | `.github/workflows/deploy-pages.yml` | GitHub Pages 自動ビルド ＆ デプロイワークフロー |
 
 </details>

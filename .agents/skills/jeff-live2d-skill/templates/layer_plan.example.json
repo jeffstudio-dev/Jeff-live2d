@@ -1,0 +1,171 @@
+{
+  "slug": "example-cantor",
+  "name": "Example Cantor · Starlight Staff (SSR)",
+  "version": "r1",
+  "loopDuration": 6.0,
+  "fps": 60,
+  "art": {
+    "focus": "face and eyes",
+    "motionBrief": "Calm idle: steady body and head, slow chest breathing, back hair and cape sway in a soft wind from the left, bangs and side locks follow with a delay, staff gem pulses.",
+    "windDirectionDeg": 0,
+    "styleLock": "clean thin dark-navy line art, soft cel shading with airbrushed highlights, cool silver hair with lavender shadows, warm golden rim light from the upper left"
+  },
+  "banana": { "model": "gemini-nano-banana-3", "imageSize": "2K", "aspectRatio": "16:9" },
+  "qa": { "maxCompositeMAE": 12.0, "maxLayerMAE": 18.0, "maxAutoShiftPx": 24, "edgeBleedPx": 6 },
+  "layers": [
+    {
+      "id": "01_bg_scene", "label": "01 Background", "role": "background", "kind": "background",
+      "part": "the cathedral interior background"
+    },
+    {
+      "id": "02a_cape_back", "label": "02a Sheer star cape (back)", "role": "veil",
+      "part": "the sheer starry cape flowing behind her body and to the left",
+      "remove": ["hair", "skirt", "arms", "staff"],
+      "fillUnder": ["the part of the cape hidden behind her waist and skirt"],
+      "underlapPx": 96, "translucent": true,
+      "physics": { "zDepth": -0.10, "pin": { "x0": 0.45, "y0": 0.42, "x1": 0.22, "y1": 0.92 },
+        "sway": { "mode": "strand_flow", "amplitude": 0.012, "waveFreq": 1.0, "irregularity": 0.3, "strandSpread": 1.4,
+                  "fixedRadius": 0.06, "influenceRadius": 0.30, "phaseOffset": 0.10, "periodMult": 1 } }
+    },
+    {
+      "id": "03a_hair_back_left", "label": "03a Back hair (left wing)", "role": "hair_back",
+      "part": "the long back hair on the left side of her body, from behind the shoulder down to the tips",
+      "remove": ["face", "front bangs", "side locks", "body", "arms", "cape"],
+      "fillUnder": ["the hair hidden behind her neck, shoulder and arm, continuing the strands"],
+      "underlapPx": 36,
+      "physics": { "zDepth": -0.02, "pin": { "x0": 0.47, "y0": 0.22, "x1": 0.36, "y1": 0.80 },
+        "sway": { "mode": "strand_flow", "amplitude": 0.009, "waveFreq": 1.1, "irregularity": 0.25, "strandSpread": 1.4,
+                  "fixedRadius": 0.08, "influenceRadius": 0.28, "phaseOffset": 0.16, "periodMult": 1 } }
+    },
+    {
+      "id": "03b_hair_back_right", "label": "03b Back hair (right wing)", "role": "hair_back",
+      "part": "the long back hair on the right side of her body, from behind the shoulder down to the tips",
+      "remove": ["face", "front bangs", "side locks", "body", "arms", "cape"],
+      "fillUnder": ["the hair hidden behind her neck, shoulder and arm, continuing the strands"],
+      "underlapPx": 36, "references": ["03a_hair_back_left"],
+      "physics": { "zDepth": -0.02, "pin": { "x0": 0.53, "y0": 0.22, "x1": 0.64, "y1": 0.80 },
+        "sway": { "mode": "strand_flow", "amplitude": 0.009, "waveFreq": 1.1, "irregularity": 0.25, "strandSpread": 1.4,
+                  "fixedRadius": 0.08, "influenceRadius": 0.28, "phaseOffset": 0.36, "periodMult": 1 } }
+    },
+    {
+      "id": "05a_torso", "label": "05a Torso, arms and bodice", "role": "body",
+      "part": "her neck, shoulders, torso, bodice, sleeves and both arms down to the wrists",
+      "remove": ["head", "hair", "cape", "lower skirt", "chest bow", "staff", "hands"],
+      "fillUnder": ["the bodice behind the chest bow and the staff", "the top of the neck under the chin"],
+      "underlapPx": 24,
+      "physics": { "zDepth": 0.08, "pin": { "x0": 0.50, "y0": 0.30, "x1": 0.50, "y1": 0.62 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0 },
+        "chestBounce": { "enabled": true, "cx": 0.50, "cy": 0.44, "rx": 0.036, "ry": 0.034,
+                         "breathLift": 0.0075, "breathSwell": 0.0, "jiggleAmp": 0.0055, "periodMult": 1 } }
+    },
+    {
+      "id": "05b_skirt", "label": "05b Layered skirt", "role": "skirt",
+      "part": "her layered skirt from the waist belt down to the hem",
+      "remove": ["torso", "legs below the hem", "hands", "staff", "cape"],
+      "fillUnder": ["the fabric hidden behind her hand and the staff", "the waistband under the bodice edge"],
+      "underlapPx": 28,
+      "physics": { "zDepth": 0.12, "pin": { "x0": 0.42, "y0": 0.62, "x1": 0.58, "y1": 0.62 },
+        "sway": { "mode": "linear", "amplitude": 0.004, "waveFreq": 1.6, "irregularity": 0.2,
+                  "fixedRadius": 0.04, "influenceRadius": 0.22, "phaseOffset": 0.30, "periodMult": 1 } }
+    },
+    {
+      "id": "06a_chest_bow", "label": "06a Chest bow", "role": "ribbon",
+      "part": "the navy chest bow with its gem, without its hanging tails",
+      "remove": ["bodice", "hair", "hands"],
+      "physics": { "zDepth": 0.24, "pin": { "x0": 0.50, "y0": 0.40, "x1": 0.50, "y1": 0.46 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0 },
+        "chestBounce": { "enabled": true, "cx": 0.50, "cy": 0.44, "rx": 0.036, "ry": 0.034,
+                         "breathLift": 0.0075, "breathSwell": 0.0, "jiggleAmp": 0.0055, "periodMult": 1 } }
+    },
+    {
+      "id": "07a_head_face", "label": "07a Head and face (eyes open)", "role": "head",
+      "part": "her head and face with open eyes, eyebrows, nose, mouth, ears and earrings, with the scalp contour under the bangs",
+      "remove": ["front bangs", "side locks", "back hair", "hair accessories", "body"],
+      "fillUnder": ["the forehead and scalp under the bangs and side locks"],
+      "underlapPx": 20,
+      "physics": { "zDepth": 0.16, "meshDivX": 12, "meshDivY": 12,
+        "pin": { "x0": 0.50, "y0": 0.33, "x1": 0.50, "y1": 0.16 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 } }
+    },
+    {
+      "id": "07b_blink_closed", "label": "07b Blink (eyes closed)", "role": "blink", "kind": "blink",
+      "part": "both eyes closed",
+      "blink": { "alignToLayer": "07a_head_face", "eyeEllipses": [[0.476, 0.262, 0.018, 0.011], [0.524, 0.262, 0.018, 0.011]] },
+      "physics": { "zDepth": 0.16, "meshDivX": 12, "meshDivY": 12,
+        "pin": { "x0": 0.50, "y0": 0.33, "x1": 0.50, "y1": 0.16 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 },
+        "blink": { "enabled": true, "blinksPerLoop": 2, "blinkDurationSec": 0.16, "doubleBlink": false } }
+    },
+    {
+      "id": "07c_eye_sparkle", "label": "07c Eye sparkle (glow)", "role": "custom", "kind": "glow",
+      "part": "the bright catch-light highlights in both irises",
+      "physics": { "zDepth": 0.16, "pin": { "x0": 0.50, "y0": 0.33, "x1": 0.50, "y1": 0.16 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 },
+        "pulse": { "enabled": true, "minOpacity": 0.2, "maxOpacity": 0.7, "periodMult": 2, "phaseOffset": 0.15 } }
+    },
+    {
+      "id": "08a_hair_crown", "label": "08a Hair crown + crescent hairpin", "role": "hair_front",
+      "part": "the top of her hair on the scalp with the golden crescent hairpin",
+      "remove": ["forehead bangs", "side locks", "face", "back hair"],
+      "fillUnder": ["the hair roots continuing a little downward under the bangs"],
+      "underlapPx": 18,
+      "physics": { "zDepth": 0.18, "pin": { "x0": 0.50, "y0": 0.33, "x1": 0.50, "y1": 0.16 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 } }
+    },
+    {
+      "id": "08b_bang_left", "label": "08b Bang lock (left)", "role": "hair_front",
+      "part": "the left forehead bang lock, from the hairline to its tip above the left eye",
+      "remove": ["other bang locks", "side locks", "hair crown", "face"],
+      "references": ["08a_hair_crown"],
+      "physics": { "zDepth": 0.18, "pin": { "x0": 0.475, "y0": 0.19, "x1": 0.47, "y1": 0.25 },
+        "sway": { "mode": "linear", "amplitude": 0.004, "waveFreq": 1.4, "irregularity": 0.2, "directionDeg": 0,
+                  "fixedRadius": 0.012, "influenceRadius": 0.06, "phaseOffset": 0.04, "periodMult": 1,
+                  "parentPivot": { "x": 0.50, "y": 0.33, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 } } }
+    },
+    {
+      "id": "08c_bang_center", "label": "08c Bang lock (center)", "role": "hair_front",
+      "part": "the center forehead bang lock between the eyebrows, from the hairline to its tip",
+      "remove": ["other bang locks", "side locks", "hair crown", "face"],
+      "references": ["08a_hair_crown", "08b_bang_left"],
+      "physics": { "zDepth": 0.18, "pin": { "x0": 0.50, "y0": 0.19, "x1": 0.50, "y1": 0.25 },
+        "sway": { "mode": "linear", "amplitude": 0.004, "waveFreq": 1.4, "irregularity": 0.2, "directionDeg": 0,
+                  "fixedRadius": 0.012, "influenceRadius": 0.06, "phaseOffset": 0.28, "periodMult": 1,
+                  "parentPivot": { "x": 0.50, "y": 0.33, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 } } }
+    },
+    {
+      "id": "08d_side_lock_left", "label": "08d Side lock (left)", "role": "hair_front",
+      "part": "the long hair lock framing the left cheek, from the temple down to its tip",
+      "remove": ["bangs", "hair crown", "face", "back hair"],
+      "fillUnder": ["the lock's root hidden under the hair crown"],
+      "underlapPx": 16,
+      "physics": { "zDepth": 0.18, "pin": { "x0": 0.455, "y0": 0.21, "x1": 0.45, "y1": 0.40 },
+        "sway": { "mode": "linear", "amplitude": 0.008, "waveFreq": 1.2, "irregularity": 0.25, "directionDeg": 0,
+                  "fixedRadius": 0.02, "influenceRadius": 0.16, "phaseOffset": 0.22, "periodMult": 1,
+                  "parentPivot": { "x": 0.50, "y": 0.33, "pendulumDeg": 0.9, "phaseOffset": 0.12, "periodMult": 1 } } }
+    },
+    {
+      "id": "09a_staff", "label": "09a Starlight staff", "role": "weapon",
+      "part": "the golden staff with the armillary sphere head",
+      "remove": ["hands", "skirt", "torso", "loose sparkles"],
+      "fillUnder": ["the part of the staff shaft hidden behind her gripping hand"],
+      "underlapPx": 20,
+      "physics": { "zDepth": 0.30, "pin": { "x0": 0.60, "y0": 0.60, "x1": 0.80, "y1": 0.80 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0 } }
+    },
+    {
+      "id": "09b_staff_gem_glow", "label": "09b Staff gem (glow)", "role": "custom", "kind": "glow",
+      "part": "the glowing gem inside the armillary sphere",
+      "physics": { "zDepth": 0.30, "pin": { "x0": 0.60, "y0": 0.60, "x1": 0.80, "y1": 0.80 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0 },
+        "pulse": { "enabled": true, "minOpacity": 0.25, "maxOpacity": 1.0, "periodMult": 3, "phaseOffset": 0.35 } }
+    },
+    {
+      "id": "09c_fg_hand", "label": "09c Gripping hand (foreground)", "role": "weapon",
+      "part": "her right hand gripping the staff, cut cleanly at the wrist cuff",
+      "remove": ["staff", "sleeve", "skirt"],
+      "references": ["09a_staff"],
+      "physics": { "zDepth": 0.32, "pin": { "x0": 0.60, "y0": 0.60, "x1": 0.80, "y1": 0.80 },
+        "sway": { "mode": "rigid", "amplitude": 0, "pendulumDeg": 0 } }
+    }
+  ]
+}

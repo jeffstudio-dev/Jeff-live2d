@@ -48,6 +48,7 @@ const elFps = document.getElementById('fps-badge') as HTMLElement;
 const elCharSelect = document.getElementById('char-select') as HTMLSelectElement;
 const elLayerList = document.getElementById('layer-list') as HTMLElement;
 const elLayerCount = document.getElementById('layer-count') as HTMLElement;
+const elToggleAllLayers = document.getElementById('btn-toggle-all-layers') as HTMLButtonElement | null;
 const elTabControls = document.getElementById('tab-controls') as HTMLElement;
 const elTabExport = document.getElementById('tab-export') as HTMLElement;
 
@@ -68,15 +69,15 @@ const btnZoomIn = document.getElementById('btn-zoom-in') as HTMLButtonElement;
 const btnZoomReset = document.getElementById('btn-zoom-reset') as HTMLButtonElement;
 const btnImmersive = document.getElementById('btn-immersive') as HTMLButtonElement;
 
-type BackdropMode = 'checker' | 'ocean' | 'sunset' | 'dark' | 'white' | 'custom';
-let currentBackdrop: BackdropMode = 'ocean';
+type BackdropMode = 'scene' | 'checker' | 'white' | 'black' | 'custom';
+let currentBackdrop: BackdropMode = 'checker';
 let customBackdropUrl: string | null = null;
 let customBackdropImg: HTMLImageElement | null = null;
 let isImmersive = false;
 
 // Completed showcase roster
-const CHARACTER_ROSTER = ['azure-valkyrie', 'astral-cantor-v2'] as const;
-const DEFAULT_PROJECT_SLUG = 'azure-valkyrie';
+const CHARACTER_ROSTER = ['starlit-reaper', 'astral-cantor-v2'] as const;
+const DEFAULT_PROJECT_SLUG = 'starlit-reaper';
 let currentProjectSlug = DEFAULT_PROJECT_SLUG;
 let currentBasePath = `./projects/${DEFAULT_PROJECT_SLUG}`;
 
@@ -237,7 +238,7 @@ function applyStaticTranslations(): void {
   for (const slug of CHARACTER_ROSTER) {
     const opt = document.createElement('option');
     opt.value = slug;
-    opt.textContent = slug === 'azure-valkyrie' ? tr.charValkyrieBtn : tr.charCantatrixBtn;
+    opt.textContent = slug === 'starlit-reaper' ? tr.charReaperBtn : tr.charCantatrixBtn;
     elCharSelect.appendChild(opt);
   }
   if (CHARACTER_ROSTER.includes(currentProjectSlug as (typeof CHARACTER_ROSTER)[number])) {
@@ -256,10 +257,11 @@ function applyStaticTranslations(): void {
   if (bgTitle) bgTitle.textContent = tr.bgBarTitle;
   document.querySelectorAll<HTMLButtonElement>('#bg-switch .bg-chip[data-bg]').forEach((btn) => {
     const bg = btn.dataset.bg as BackdropMode;
-    if (bg === 'checker') btn.textContent = hasBuiltInBg ? tr.bgScene : tr.bgChecker;
-    else if (bg === 'ocean') btn.textContent = tr.bgOcean;
-    else if (bg === 'sunset') btn.textContent = tr.bgSunset;
-    else if (bg === 'dark') btn.textContent = tr.bgDark;
+    if (bg === 'scene') {
+      btn.textContent = tr.bgScene;
+      btn.hidden = !hasBuiltInBg;
+    } else if (bg === 'checker') btn.textContent = tr.bgChecker;
+    else if (bg === 'black') btn.textContent = tr.bgBlack;
     else if (bg === 'white') btn.textContent = tr.bgWhite;
     btn.classList.toggle('active', bg === currentBackdrop);
   });
@@ -297,10 +299,25 @@ function refreshAllUI(): void {
 // =========================================================================
 // Clean Layer List (Left Sidebar)
 // =========================================================================
+elToggleAllLayers?.addEventListener('click', () => {
+  if (!project) return;
+  // 背景层的显隐由背景选项控制，不参与一键显隐
+  const toggleable = project.layers.filter((l) => l.role !== 'background');
+  const show = !toggleable.every((l) => l.visible);
+  toggleable.forEach((l) => (l.visible = show));
+  renderLayerList();
+  renderMinimalControls();
+});
+
 function renderLayerList(): void {
   if (!project) return;
   const tr = t();
   elLayerCount.textContent = `(${project.layers.length})`;
+  if (elToggleAllLayers) {
+    const allVisible = project.layers.filter((l) => l.role !== 'background').every((l) => l.visible);
+    elToggleAllLayers.textContent = allVisible ? tr.hideAllLayersBtn : tr.showAllLayersBtn;
+    elToggleAllLayers.title = tr.toggleAllLayersTitle;
+  }
   elLayerList.innerHTML = '';
 
   const layers = [...project.layers].reverse();
@@ -740,6 +757,7 @@ function toggleLayerPeelDemo(): void {
 // Backdrop Switcher & Project Loader
 // =========================================================================
 function applyBackdrop(mode: BackdropMode, customUrl?: string): void {
+  if (mode === 'scene' && !project?.layers.some((l) => l.role === 'background')) mode = 'checker';
   currentBackdrop = mode;
   if (customUrl) {
     if (customBackdropUrl) URL.revokeObjectURL(customBackdropUrl);
@@ -750,7 +768,7 @@ function applyBackdrop(mode: BackdropMode, customUrl?: string): void {
   }
 
   const hasBuiltInBg = !!project?.layers.some((l) => l.role === 'background');
-  stageInner.classList.remove('bg-checker', 'bg-ocean', 'bg-sunset', 'bg-dark', 'bg-white', 'bg-custom');
+  stageInner.classList.remove('bg-scene', 'bg-checker', 'bg-white', 'bg-black', 'bg-custom');
   stageInner.style.backgroundImage = '';
 
   if (mode === 'custom' && customBackdropUrl) {
@@ -760,7 +778,7 @@ function applyBackdrop(mode: BackdropMode, customUrl?: string): void {
     stageInner.classList.add(`bg-${mode === 'custom' ? 'checker' : mode}`);
   }
 
-  const showBuiltInScene = hasBuiltInBg && mode === 'checker';
+  const showBuiltInScene = hasBuiltInBg && mode === 'scene';
   engine.whiteBackground = mode === 'white';
   engine.transparentCanvas = !showBuiltInScene && mode !== 'white';
 
@@ -777,8 +795,8 @@ function applyBackdrop(mode: BackdropMode, customUrl?: string): void {
 
 async function loadStillProject(proj: StillProject, basePath: string): Promise<void> {
   project = proj;
-  engine.windScale = 1.0;
-  engine.chestScale = 1.0;
+  engine.windScale = proj.defaults?.windScale ?? 1.0;
+  engine.chestScale = proj.defaults?.chestScale ?? 1.0;
   engine.parallaxInteractive = false;
   playbackSpeed = 1.0;
   await engine.loadProject(proj, basePath);
@@ -797,7 +815,8 @@ async function loadProjectBySlug(slug: string): Promise<void> {
   const proj = (await res.json()) as StillProject;
   await loadStillProject(proj, currentBasePath);
   const hasBuiltInBg = proj.layers.some((l) => l.role === 'background');
-  applyBackdrop(hasBuiltInBg ? 'checker' : 'ocean');
+  // 默认：有专属背景用专属背景，没有就用透明棋盘
+  applyBackdrop(hasBuiltInBg ? 'scene' : 'checker');
 }
 
 // =========================================================================

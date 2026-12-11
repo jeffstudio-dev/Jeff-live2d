@@ -177,6 +177,12 @@ export interface FxConfig {
     enabled: boolean;
     opacity: number;
     periodMult: number;
+    /** 0..1: also sweep dark metal (e.g. a dark weapon shaft); 0 = only bright highlights */
+    darkBoost?: number;
+    /** Optional explicit layer ids to sweep; default = every 'weapon' / 'ribbon' layer */
+    layers?: string[];
+    /** Screen direction the glint band travels, degrees (0 = left→right, -90 = upward). Default: classic diagonal */
+    angleDeg?: number;
   };
 }
 
@@ -192,6 +198,11 @@ export interface StillProject {
   entrance: EntranceConfig;
   fx: FxConfig;
   layers: LayerConfig[];
+  /** Per-character starting values for the global sliders (1 = 100%) */
+  defaults?: {
+    windScale?: number;
+    chestScale?: number;
+  };
 }
 
 export interface WeightBrushState {

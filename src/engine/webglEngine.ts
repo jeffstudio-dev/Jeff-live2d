@@ -34,6 +34,9 @@ uniform float uOpacity;
 uniform float uShowWeightOverlay;
 uniform float uGlintStrength;
 uniform float uGlintPhase;
+uniform float uGlintDark;
+uniform vec2 uGlintDir;
+uniform vec2 uGlintSweep;
 
 out vec4 outColor;
 
@@ -46,11 +49,11 @@ void main() {
 
   // Optional sweeping metallic/crystal specular glint on weapon/accessories
   if (uGlintStrength > 0.001) {
-    float diag = vUv.x * 0.85 + vUv.y * 0.55;
-    float sweep = fract(uGlintPhase) * 2.2 - 0.6;
+    float diag = dot(vUv, uGlintDir);
+    float sweep = uGlintSweep.x + fract(uGlintPhase) * uGlintSweep.y;
     float band = exp(-pow((diag - sweep) * 14.0, 2.0));
     float luma = dot(col, vec3(0.299, 0.587, 0.114));
-    float hi = smoothstep(0.45, 0.92, luma);
+    float hi = max(smoothstep(0.45, 0.92, luma), uGlintDark * smoothstep(0.04, 0.30, luma));
     float coolRatio = smoothstep(-0.04, 0.14, col.b - col.r);
     vec3 glintTint = mix(vec3(1.0, 0.93, 0.72), vec3(0.76, 0.97, 1.0), coolRatio);
     col += glintTint * band * hi * uGlintStrength * 1.35;
@@ -920,6 +923,19 @@ export class LuminaStillEngine {
     const uWLoc = gl.getUniformLocation(this.layerProg, 'uShowWeightOverlay');
     const uGlintLoc = gl.getUniformLocation(this.layerProg, 'uGlintStrength');
     const uGlintPhLoc = gl.getUniformLocation(this.layerProg, 'uGlintPhase');
+    const uGlintDarkLoc = gl.getUniformLocation(this.layerProg, 'uGlintDark');
+    const glintIds = project.fx.glint.layers;
+    const uGlintDirLoc = gl.getUniformLocation(this.layerProg, 'uGlintDir');
+    const uGlintSweepLoc = gl.getUniformLocation(this.layerProg, 'uGlintSweep');
+    let gDir: [number, number] = [0.85, 0.55];
+    let gSweep: [number, number] = [-0.6, 2.2];
+    if (typeof project.fx.glint.angleDeg === 'number') {
+      const a = (project.fx.glint.angleDeg * Math.PI) / 180;
+      gDir = [Math.cos(a), Math.sin(a) / (project.width / project.height)];
+      const lo = Math.min(0, gDir[0]) + Math.min(0, gDir[1]) - 0.15;
+      const hi = Math.max(0, gDir[0]) + Math.max(0, gDir[1]) + 0.15;
+      gSweep = [lo, hi - lo];
+    }
     const uCamOffLoc = gl.getUniformLocation(this.layerProg, 'uCamOffset');
     const uCamZoomLoc = gl.getUniformLocation(this.layerProg, 'uCamZoom');
 
@@ -966,9 +982,14 @@ export class LuminaStillEngine {
       gl.uniform1f(uOpLoc, effectiveOpacity);
       gl.uniform1f(uWLoc, this.showWeightForLayerId === layer.id ? 1.0 : 0.0);
 
-      const isGlintTarget = project.fx.glint.enabled && (layer.role === 'weapon' || layer.role === 'ribbon');
+      const isGlintTarget =
+        project.fx.glint.enabled &&
+        (glintIds && glintIds.length ? glintIds.includes(layer.id) : layer.role === 'weapon' || layer.role === 'ribbon');
+      gl.uniform1f(uGlintDarkLoc, isGlintTarget ? Math.max(0, Math.min(1, project.fx.glint.darkBoost ?? 0)) : 0.0);
       gl.uniform1f(uGlintLoc, isGlintTarget ? project.fx.glint.opacity : 0.0);
       gl.uniform1f(uGlintPhLoc, phase * Math.max(1, Math.round(project.fx.glint.periodMult)));
+      gl.uniform2f(uGlintDirLoc, gDir[0], gDir[1]);
+      gl.uniform2f(uGlintSweepLoc, gSweep[0], gSweep[1]);
 
       gl.uniform2f(uCamOffLoc, offX, offY);
       gl.uniform1f(uCamZoomLoc, layerZoom);

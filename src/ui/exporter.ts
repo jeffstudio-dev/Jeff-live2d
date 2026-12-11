@@ -1,6 +1,6 @@
 import { LuminaStillEngine } from '../engine/webglEngine';
 
-export type ExportBackdropMode = 'checker' | 'ocean' | 'sunset' | 'dark' | 'white' | 'custom';
+export type ExportBackdropMode = 'scene' | 'checker' | 'white' | 'black' | 'custom';
 
 export interface ExportBackdropOptions {
   mode: ExportBackdropMode;
@@ -14,7 +14,7 @@ function drawBackdropTo2d(
   backdrop?: ExportBackdropOptions,
   transparentAllowed = false
 ): void {
-  const mode = backdrop?.mode ?? 'dark';
+  const mode = backdrop?.mode ?? 'black';
   ctx.clearRect(0, 0, w, h);
 
   if (mode === 'checker') {
@@ -34,48 +34,14 @@ function drawBackdropTo2d(
     return;
   }
 
-  if (mode === 'dark') {
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, Math.max(w, h) * 0.65);
-    grad.addColorStop(0, '#15223b');
-    grad.addColorStop(1, '#070a14');
-    ctx.fillStyle = grad;
+  if (mode === 'black') {
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     return;
   }
 
-  if (mode === 'ocean') {
-    const lin = ctx.createLinearGradient(0, 0, 0, h);
-    lin.addColorStop(0, '#38bdf8');
-    lin.addColorStop(0.38, '#0ea5e9');
-    lin.addColorStop(0.68, '#0284c7');
-    lin.addColorStop(1, '#0c4a6e');
-    ctx.fillStyle = lin;
-    ctx.fillRect(0, 0, w, h);
-
-    const sun = ctx.createRadialGradient(w * 0.76, h * 0.18, 0, w * 0.76, h * 0.18, Math.max(w, h) * 0.42);
-    sun.addColorStop(0, 'rgba(255, 250, 205, 0.45)');
-    sun.addColorStop(1, 'rgba(56, 189, 248, 0)');
-    ctx.fillStyle = sun;
-    ctx.fillRect(0, 0, w, h);
-    return;
-  }
-
-  if (mode === 'sunset') {
-    const lin = ctx.createLinearGradient(0, 0, 0, h);
-    lin.addColorStop(0, '#312e81');
-    lin.addColorStop(0.38, '#9d174d');
-    lin.addColorStop(0.72, '#fb7185');
-    lin.addColorStop(1, '#fdba74');
-    ctx.fillStyle = lin;
-    ctx.fillRect(0, 0, w, h);
-
-    const sun = ctx.createRadialGradient(w * 0.26, h * 0.24, 0, w * 0.26, h * 0.24, Math.max(w, h) * 0.46);
-    sun.addColorStop(0, 'rgba(255, 224, 148, 0.55)');
-    sun.addColorStop(1, 'rgba(251, 113, 133, 0)');
-    ctx.fillStyle = sun;
-    ctx.fillRect(0, 0, w, h);
-    return;
-  }
+  // 'scene': the character's own background layer is rendered by the engine itself
+  if (mode === 'scene') return;
 
   if (mode === 'custom' && backdrop?.customImage && backdrop.customImage.complete) {
     const img = backdrop.customImage;

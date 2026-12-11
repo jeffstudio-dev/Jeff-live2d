@@ -30,6 +30,9 @@ export interface Translations {
   addPngBtn: string;
   addPngTitle: string;
   toggleLayerTitle: string;
+  showAllLayersBtn: string;
+  hideAllLayersBtn: string;
+  toggleAllLayersTitle: string;
   moveLayerUpTitle: string;
   moveLayerDownTitle: string;
   metaBlink: string;
@@ -46,14 +49,12 @@ export interface Translations {
   whiteBgRestore: string;
   whiteBgTitle: string;
   charSwitcherLabel: string;
-  charValkyrieBtn: string;
   charCantatrixBtn: string;
+  charReaperBtn: string;
   bgBarTitle: string;
   bgChecker: string;
   bgScene: string;
-  bgOcean: string;
-  bgSunset: string;
-  bgDark: string;
+  bgBlack: string;
   bgWhite: string;
   bgCustom: string;
   bgCustomTitle: string;
@@ -210,6 +211,9 @@ const EN: Translations = {
   addPngBtn: '+ Add PNG',
   addPngTitle: 'Import a transparent PNG layer',
   toggleLayerTitle: 'Show / Hide Layer',
+  showAllLayersBtn: '👁 Show all',
+  hideAllLayersBtn: '🚫 Hide all',
+  toggleAllLayersTitle: 'Show or hide every layer at once',
   moveLayerUpTitle: 'Move Layer Forward',
   moveLayerDownTitle: 'Move Layer Backward',
   metaBlink: 'Blink',
@@ -226,14 +230,12 @@ const EN: Translations = {
   whiteBgRestore: '🌙 Restore Scene Background',
   whiteBgTitle: 'Replace background with pure white for edge alpha QA',
   charSwitcherLabel: 'Character Showcase',
-  charValkyrieBtn: '⚡ Sky Valkyrie (41L)',
-  charCantatrixBtn: '✨ Astral Cantatrix (20L)',
+  charCantatrixBtn: '✨ Lucia · Astral Cantatrix (20L)',
+  charReaperBtn: '🌙 Selena · Starlit Reaper (25L)',
   bgBarTitle: 'Backdrop (Switch Anytime)',
   bgChecker: 'Transparent',
-  bgScene: 'Scene BG',
-  bgOcean: 'Ocean',
-  bgSunset: 'Sunset',
-  bgDark: 'Dark',
+  bgScene: 'Signature BG',
+  bgBlack: 'Black',
   bgWhite: 'White',
   bgCustom: '+ Image',
   bgCustomTitle: 'Upload any image as live backdrop',
@@ -359,7 +361,7 @@ const EN: Translations = {
     weapon_float: 'Weapon / Staff Float',
     static_bg: 'Static BG (Parallax)',
   },
-  demoProjectName: 'Astral Cathedral · Silver Cantatrix (20L)',
+  demoProjectName: 'Lucia · Astral Cantatrix · Starlight Cathedral (20L)',
   layerLabels: {
     // Astral Cathedral (20L)
     '01_bg_cathedral': '01 Cathedral Rose Window BG',
@@ -382,69 +384,6 @@ const EN: Translations = {
     '10_staff_hands': '10 Astrolabe Staff & Hands',
     '11_arms_over_staff': '11 Right Forearm & Cuff (Over Staff)',
     '09_bow_ribbons': '12 Chest Bow & Ribbons (Foreground)',
-    // Azure Sky Valkyrie (41L)
-    '07a_head_face': '07a Head & Face',
-    '04a_ribbon_back_r_upper': '04a Back Ribbon · Upper Right',
-    '04b_ribbon_back_r_wide': '04b Back Ribbon · Sweeping Right Wing',
-    '04c_belt_strap_right': '04c Waist Strap · Metallic Buckle',
-    '04f_jacket_back_inner': '04f Windbreaker · Back Inner Lining',
-    '04g_back_arm_hand': '04g Extended Rear Hand & Fingers',
-    '04h_jacket_r_sleeve': '04h Windbreaker · Right Sleeve & Cuff',
-    '01a_twintail_left_full': '01a Left Twintail · 6-Bone S-Curve',
-    '02a_twintail_right_full': '02a Right Twintail · 6-Bone S-Curve',
-    '04d_ribbon_left_full': '04d Left Blue Ribbon · 6-Bone S-Wave',
-    '08b_side_lock_left': '08b Left Cheek · Flowing Lock',
-    '08c_side_lock_right': '08c Right Cheek · Flowing Lock',
-    '08d_forehead_bangs': '08d Forehead Bangs · Multi-Wave',
-    '01a_twintail_l_far_arc': '01a Left Twintail · Outer Halo Arc',
-    '01b_twintail_l_top_whisp_r': '01b Left Twintail · Top Feather Wisps',
-    '01c_twintail_l_back_crest': '01c Left Twintail · Soaring S-Crest',
-    '01d_twintail_l_lower_ribbon': '01d Left Twintail · Trailing Lower Loop',
-    '01e_twintail_l_main_body': '01e Left Twintail · Core Pearl Wave',
-    '02a_twintail_r_upper_whip': '02a Right Twintail · High Airy Whip',
-    '02b_twintail_r_inner_curls': '02b Right Twintail · Inner Cyan Curls',
-    '02c_twintail_r_outer_cascade': '02c Right Twintail · Sweeping Cascade',
-    '02d_twintail_r_lower_ribbon': '02d Right Twintail · Trailing Lower Loop',
-    '02e_twintail_r_main_body': '02e Right Twintail · Core Pearl Wave',
-    '02f_twintail_r_star_ribbon': '02f Right Star Clip · Fluttering Ribbon',
-    '03a_hair_neck_left': '03a Behind-Neck Hair · Left Tips',
-    '03b_hair_neck_right': '03b Behind-Neck Hair · Right Tips',
-    '05a_leg_right_long': '05a Extended Lower Leg & Sandal',
-    '05b_leg_left_bent': '05b Foreground Bent Knee & Sandal',
-    '05c_thigh_garter': '05c Tactical Thigh Garter Strap',
-    '05d_torso_swimsuit': '05d Torso & Swimsuit (Chest Breath)',
-    '05e_chest_star_harness': '05e Chest Star Clasp & X-Harness',
-    '05f_waist_bow_r': '05f Right Hip Bow · Fluttering Ties',
-    '05h_waist_bow_l_tails': '05h Left Hip Bow · Twin Ribbon Tails',
-    '05g_waist_bow_l_knot': '05g Left Hip Bow · Knot',
-    '06a_jacket_r_front_flap': '06a Windbreaker · Right Iridescent Flap',
-    '06b_jacket_l_bottom_hem': '06b Windbreaker · Left Pocket & Hem',
-    '04e_ribbon_left_tail': '04e Left Blue Ribbon · Twisting V-Tail',
-    '04d_ribbon_left_upper': '04d Left Blue Ribbon · Sweeping Arc',
-    '06c_jacket_l_sleeve': '06c Windbreaker · Left FG Sleeve',
-    '06d_jacket_l_collar_lapel': '06d Windbreaker · Left Collar & Lapel',
-    '06e_jacket_zipper_charm': '06e Dangling Silver Zipper Pull',
-    '07b_eye_sparkle': '07b Living Azure Eye Sparkle (Pulse)',
-    '07c_blink_closed': '07c Surgical Dual-Eye Blink',
-    '08a_hair_crown_top': '08a Front Hair · Scalp Crown',
-    '08b_side_lock_l_outer': '08b Left Cheek · Outer Wispy Lock',
-    '08c_side_lock_l_inner': '08c Left Cheek · Long Cyan Lock',
-    '08d_side_lock_r_inner': '08d Right Cheek · Long Cyan Lock',
-    '08e_side_lock_r_outer': '08e Right Cheek · Flared Outer Wisps',
-    '08f0_bang_root_base': '08f0 Forehead · Visor Root Seal',
-    '08f1_bang_left': '08f1 Forehead · Left Brow Bang',
-    '08f2_bang_mid_l': '08f2 Forehead · Mid-Left Taper Bang',
-    '08f3_bang_mid_r': '08f3 Forehead · Mid-Right M-Bang',
-    '08f4_bang_right': '08f4 Forehead · Right Sweeping Bang',
-    '08g_holographic_visor': '08g Holographic Sun Visor',
-    '01f_twintail_l_star_clip': '01f Left Crystal Star Hairclip',
-    '02g_twintail_r_star_clip': '02g Right Crystal Star Hairclip',
-    '09a_lance_shaft_rear': '09a Crystal Lance · Rear Shaft',
-    '09c_lance_core_sapphire': '09c Crystal Lance · Sapphire Core',
-    '09b_lance_blade_outer': '09b Crystal Lance · Ice Blade & Guard',
-    '09d_lance_runes_glow': '09d Crystal Lance · Arcane Runes (Pulse)',
-    '09e_lance_gems_glow': '09e Crystal Lance · Diamond Glow (Pulse)',
-    '09f_fg_gripping_hand': '09f FG Gripping Hand (Over Shaft)',
   },
 };
 
@@ -476,6 +415,9 @@ const ZH: Translations = {
   addPngBtn: '+ 添加PNG',
   addPngTitle: '导入新的透明 PNG 图层',
   toggleLayerTitle: '显示 / 隐藏图层',
+  showAllLayersBtn: '👁 全部显示',
+  hideAllLayersBtn: '🚫 全部隐藏',
+  toggleAllLayersTitle: '一键显示或隐藏所有图层',
   moveLayerUpTitle: '上移一层（更靠前）',
   moveLayerDownTitle: '下移一层（更靠后）',
   metaBlink: '眨眼',
@@ -492,15 +434,13 @@ const ZH: Translations = {
   whiteBgRestore: '🌙 恢复原场景背景',
   whiteBgTitle: '隐藏原背景并替换为纯白背景，方便检查边缘透明度',
   charSwitcherLabel: '角色成品切换',
-  charValkyrieBtn: '⚡ 苍穹枪骑 (41层)',
-  charCantatrixBtn: '✨ 星律圣堂 (20层)',
+  charCantatrixBtn: '✨ 露希娅 · 星律圣咏 (20层)',
+  charReaperBtn: '🌙 塞琳娜 · 星夜镰姬 (25层)',
   bgBarTitle: '自由切换背景（透明底）',
   bgChecker: '透明棋盘',
-  bgScene: '原场景',
-  bgOcean: '夏日海天',
-  bgSunset: '海滨日落',
-  bgDark: '深空暗场',
-  bgWhite: '纯白质检',
+  bgScene: '专属背景',
+  bgBlack: '纯黑',
+  bgWhite: '纯白',
   bgCustom: '+ 自定义',
   bgCustomTitle: '上传任意本地图片作为实时背景',
   weightBannerText: '权重涂抹中 · 左键涂绿(增大摆动) / 右键擦除(固定)',
@@ -625,7 +565,7 @@ const ZH: Translations = {
     weapon_float: '法杖 / 武器微浮游',
     static_bg: '静止背景（仅视差）',
   },
-  demoProjectName: '星律圣堂 · 银发星律使 (20层)',
+  demoProjectName: '露希娅 · 星律圣咏 · 星律圣堂 (20层)',
   layerLabels: {
     '01_bg_cathedral': '01 教堂玫瑰窗背景',
     '02_veil_back': '02 星空薄纱披风',
@@ -647,69 +587,6 @@ const ZH: Translations = {
     '10_staff_hands': '10 星盘法杖与双手',
     '11_arms_over_staff': '11 右手臂与袖口 (压武器)',
     '09_bow_ribbons': '12 胸前蝴蝶结与飘带 (前景)',
-    // 苍穹枪骑 · 蔚蓝星海 (41层)
-    '07a_head_face': '07a 头部与甜美面容',
-    '04a_ribbon_back_r_upper': '04a 后景飘带·右上飞扬蓝带',
-    '04b_ribbon_back_r_wide': '04b 后景飘带·右侧宽幅蓝丝带',
-    '04c_belt_strap_right': '04c 腰侧灰蓝吊带与三角金属扣',
-    '04f_jacket_back_inner': '04f 防晒外套·腰后透明内里',
-    '04g_back_arm_hand': '04g 后伸舒展左手与五指',
-    '04h_jacket_r_sleeve': '04h 防晒外套·右侧泡袖与蓝袖口',
-    '01a_twintail_left_full': '01a 左双马尾·整束6骨S曲线飘动',
-    '02a_twintail_right_full': '02a 右双马尾·整束6骨S曲线飘动',
-    '04d_ribbon_left_full': '04d 左侧蓝飘带·整条6骨S波浪',
-    '08b_side_lock_left': '08b 左鬓角·整束柔顺飘动',
-    '08c_side_lock_right': '08c 右鬓角·整束柔顺飘动',
-    '08d_forehead_bangs': '08d 前额刘海·整束多相位波纹',
-    '01a_twintail_l_far_arc': '01a 左双马尾·最外侧青色光环丝',
-    '01b_twintail_l_top_whisp_r': '01b 左双马尾·顶右飞散冰青发梢',
-    '01c_twintail_l_back_crest': '01c 左双马尾·凌空S波浪冰青发冠',
-    '01d_twintail_l_lower_ribbon': '01d 左双马尾·底部环绕银青发束',
-    '01e_twintail_l_main_body': '01e 左双马尾·主束珍珠白大波浪',
-    '02a_twintail_r_upper_whip': '02a 右双马尾·顶部轻盈高抛发丝',
-    '02b_twintail_r_inner_curls': '02b 右双马尾·内侧卷曲冰青发尾',
-    '02c_twintail_r_outer_cascade': '02c 右双马尾·外侧瀑布大浪冰青尾',
-    '02d_twintail_r_lower_ribbon': '02d 右双马尾·底部回旋银青长束',
-    '02e_twintail_r_main_body': '02e 右双马尾·主束珍珠白大波浪',
-    '02f_twintail_r_star_ribbon': '02f 右星发卡·星形小飘带',
-    '03a_hair_neck_left': '03a 颈后碎发·左耳下冰青影束',
-    '03b_hair_neck_right': '03b 颈后碎发·右颌后冰青影束',
-    '05a_leg_right_long': '05a 舒展修长右腿与凉鞋',
-    '05b_leg_left_bent': '05b 前景屈膝左腿与凉鞋',
-    '05c_thigh_garter': '05c 战术大腿环带',
-    '05d_torso_swimsuit': '05d 躯干与竞速泳衣 (胸部呼吸)',
-    '05e_chest_star_harness': '05e 胸前蓝星菱钻与X绑带',
-    '05f_waist_bow_r': '05f 右腰白色蝴蝶结飘带',
-    '05h_waist_bow_l_tails': '05h 左腰双股飘逸白丝带尾',
-    '05g_waist_bow_l_knot': '05g 左腰蝴蝶结绳结',
-    '06a_jacket_r_front_flap': '06a 防晒外套·右侧镭射敞开衣襟',
-    '06b_jacket_l_bottom_hem': '06b 防晒外套·左下口袋与拉链角',
-    '04e_ribbon_left_tail': '04e 左侧蓝飘带·翻飞燕尾',
-    '04d_ribbon_left_upper': '04d 左侧蓝飘带·前景回旋弧段',
-    '06c_jacket_l_sleeve': '06c 防晒外套·前景持枪左衣袖',
-    '06d_jacket_l_collar_lapel': '06d 防晒外套·左肩镭射翻领',
-    '06e_jacket_zipper_charm': '06e 垂挂银色拉链吊坠',
-    '07b_eye_sparkle': '07b 湛蓝眸光星闪层 (呼吸光)',
-    '07c_blink_closed': '07c 手术级双眸眨眼层 (0漂移)',
-    '08a_hair_crown_top': '08a 前发·帽顶银发冠',
-    '08b_side_lock_l_outer': '08b 左鬓角·外侧轻盈碎发',
-    '08c_side_lock_l_inner': '08c 左鬓角·修颜青尖长鬓',
-    '08d_side_lock_r_inner': '08d 右鬓角·修颜青尖长鬓',
-    '08e_side_lock_r_outer': '08e 右鬓角·外扬灵动发束',
-    '08f0_bang_root_base': '08f0 前额刘海·帽檐发根无缝托底',
-    '08f1_bang_left': '08f1 前额刘海·左眉斜束',
-    '08f2_bang_mid_l': '08f2 前额刘海·中左尖锐主束',
-    '08f3_bang_mid_r': '08f3 前额刘海·中右M字主束',
-    '08f4_bang_right': '08f4 前额刘海·右眉轻拂束',
-    '08g_holographic_visor': '08g 透明全息镭射遮阳帽',
-    '01f_twintail_l_star_clip': '01f 左侧冰晶星形发卡',
-    '02g_twintail_r_star_clip': '02g 右侧冰晶星形发卡',
-    '09a_lance_shaft_rear': '09a 水晶圣枪·深蓝金属枪尾杆',
-    '09c_lance_core_sapphire': '09c 水晶圣枪·深海蓝宝石刃心',
-    '09b_lance_blade_outer': '09b 水晶圣枪·冰晶外刃与银翼护手',
-    '09d_lance_runes_glow': '09d 水晶圣枪·奥术符文脉冲发光',
-    '09e_lance_gems_glow': '09e 水晶圣枪·三枚菱晶脉冲高光',
-    '09f_fg_gripping_hand': '09f 极前景·紧握枪杆右手五指',
   },
 };
 
@@ -741,6 +618,9 @@ const JA: Translations = {
   addPngBtn: '+ PNG追加',
   addPngTitle: '透過 PNG レイヤーを読み込む',
   toggleLayerTitle: '表示 / 非表示',
+  showAllLayersBtn: '👁 すべて表示',
+  hideAllLayersBtn: '🚫 すべて非表示',
+  toggleAllLayersTitle: 'すべてのレイヤーを一括で表示 / 非表示',
   moveLayerUpTitle: '前面へ移動',
   moveLayerDownTitle: '背面へ移動',
   metaBlink: 'まばたき',
@@ -757,14 +637,12 @@ const JA: Translations = {
   whiteBgRestore: '🌙 元の背景に戻す',
   whiteBgTitle: '境界アルファ確認のため背景を白に切り替え',
   charSwitcherLabel: 'キャラクター切替',
-  charValkyrieBtn: '⚡ 蒼穹の槍騎士 (41層)',
-  charCantatrixBtn: '✨ 星律大聖堂 (20層)',
+  charCantatrixBtn: '✨ ルシア · 星律の聖詠 (20層)',
+  charReaperBtn: '🌙 セレナ · 星夜の鎌姫 (25層)',
   bgBarTitle: '背景切替（透過対応）',
   bgChecker: '透過',
-  bgScene: '元背景',
-  bgOcean: 'サマー海',
-  bgSunset: 'サンセット',
-  bgDark: 'ダーク',
+  bgScene: '専用背景',
+  bgBlack: '黒背景',
   bgWhite: '白背景',
   bgCustom: '+ 画像',
   bgCustomTitle: '任意の画像を背景として読み込み',
@@ -890,7 +768,7 @@ const JA: Translations = {
     weapon_float: '杖・武器の微浮遊',
     static_bg: '静止背景（視差のみ）',
   },
-  demoProjectName: '星律大聖堂 · 銀髪の星詠み (20層)',
+  demoProjectName: 'ルシア · 星律の聖詠 · 星律大聖堂 (20層)',
   layerLabels: {
     '01_bg_cathedral': '01 大聖堂ローズウィンドウ背景',
     '02_veil_back': '02 星空ベールマント',
@@ -912,69 +790,6 @@ const JA: Translations = {
     '10_staff_hands': '10 天球儀の杖＆両手',
     '11_arms_over_staff': '11 右前腕＆袖口（杖より前面）',
     '09_bow_ribbons': '12 胸元リボン＆帯（最前面）',
-    // 蒼穹の槍騎士 (41層)
-    '07a_head_face': '07a 頭部＆笑顔の顔',
-    '04a_ribbon_back_r_upper': '04a 背面リボン・右上なびき',
-    '04b_ribbon_back_r_wide': '04b 背面リボン・右ワイド帯',
-    '04c_belt_strap_right': '04c 腰ベルトストラップ＆バックル',
-    '04f_jacket_back_inner': '04f 透過ジャケット・背面裏地',
-    '04g_back_arm_hand': '04g 後ろに伸ばした左手',
-    '04h_jacket_r_sleeve': '04h 透過ジャケット・右袖',
-    '01a_twintail_left_full': '01a 左ツインテ・6ボーンS字曲線',
-    '02a_twintail_right_full': '02a 右ツインテ・6ボーンS字曲線',
-    '04d_ribbon_left_full': '04d 左ブルーリボン・6ボーン波打',
-    '08b_side_lock_left': '08b 左サイド髪・一体ウェーブ',
-    '08c_side_lock_right': '08c 右サイド髪・一体ウェーブ',
-    '08d_forehead_bangs': '08d 前髪・一体マルチウェーブ',
-    '01a_twintail_l_far_arc': '01a 左ツインテ・最外周アーク',
-    '01b_twintail_l_top_whisp_r': '01b 左ツインテ・上部フェザー束',
-    '01c_twintail_l_back_crest': '01c 左ツインテ・S字クレスト波',
-    '01d_twintail_l_lower_ribbon': '01d 左ツインテ・下部ループ束',
-    '01e_twintail_l_main_body': '01e 左ツインテ・メイン白銀ウェーブ',
-    '02a_twintail_r_upper_whip': '02a 右ツインテ・上部ウィップ束',
-    '02b_twintail_r_inner_curls': '02b 右ツインテ・内側シアンカール',
-    '02c_twintail_r_outer_cascade': '02c 右ツインテ・外側カスケード',
-    '02d_twintail_r_lower_ribbon': '02d 右ツインテ・下部ロングループ',
-    '02e_twintail_r_main_body': '02e 右ツインテ・メイン白銀ウェーブ',
-    '02f_twintail_r_star_ribbon': '02f 右星ヘアピン・ミニリボン',
-    '03a_hair_neck_left': '03a 襟足髪・左シャドウ束',
-    '03b_hair_neck_right': '03b 襟足髪・右シャドウ束',
-    '05a_leg_right_long': '05a 伸ばした右脚＆サンダル',
-    '05b_leg_left_bent': '05b 手前曲げ膝左脚＆サンダル',
-    '05c_thigh_garter': '05c 太ももタクティカルストラップ',
-    '05d_torso_swimsuit': '05d 胴体＆競泳水着（胸部呼吸）',
-    '05e_chest_star_harness': '05e 胸元スター菱晶＆Xハーネス',
-    '05f_waist_bow_r': '05f 右腰ホワイトリボン',
-    '05h_waist_bow_l_tails': '05h 左腰ホワイトリボン垂れ',
-    '05g_waist_bow_l_knot': '05g 左腰リボン結び目',
-    '06a_jacket_r_front_flap': '06a 透過ジャケット・右フロント',
-    '06b_jacket_l_bottom_hem': '06b 透過ジャケット・左下ポケット',
-    '04e_ribbon_left_tail': '04e 左ブルーリボン・燕尾先端',
-    '04d_ribbon_left_upper': '04d 左ブルーリボン・前景アーク',
-    '06c_jacket_l_sleeve': '06c 透過ジャケット・前景左袖',
-    '06d_jacket_l_collar_lapel': '06d 透過ジャケット・左襟ラペル',
-    '06e_jacket_zipper_charm': '06e シルバーチャームジッパー',
-    '07b_eye_sparkle': '07b 蒼瞳ハイライト輝き（脈動）',
-    '07c_blink_closed': '07c 精密まばたき差分',
-    '08a_hair_crown_top': '08a 前髪・頭頂クラウン',
-    '08b_side_lock_l_outer': '08b 左サイド・外側フェザー束',
-    '08c_side_lock_l_inner': '08c 左サイド・ロングシアン毛先',
-    '08d_side_lock_r_inner': '08d 右サイド・ロングシアン毛先',
-    '08e_side_lock_r_outer': '08e 右サイド・外ハネ束',
-    '08f0_bang_root_base': '08f0 前髪・バイザー下ベース',
-    '08f1_bang_left': '08f1 前髪・左束',
-    '08f2_bang_mid_l': '08f2 前髪・中央左メイン',
-    '08f3_bang_mid_r': '08f3 前髪・中央右M字束',
-    '08f4_bang_right': '08f4 前髪・右束',
-    '08g_holographic_visor': '08g ホログラム透過サンバイザー',
-    '01f_twintail_l_star_clip': '01f 左クリスタル星ヘアピン',
-    '02g_twintail_r_star_clip': '02g 右クリスタル星ヘアピン',
-    '09a_lance_shaft_rear': '09a 聖槍・メタリック後部シャフト',
-    '09c_lance_core_sapphire': '09c 聖槍・サファイアコア刃心',
-    '09b_lance_blade_outer': '09b 聖槍・氷晶ブレード＆銀翼鍔',
-    '09d_lance_runes_glow': '09d 聖槍・発光ルーン紋様（脈動）',
-    '09e_lance_gems_glow': '09e 聖槍・菱形クリスタル輝き',
-    '09f_fg_gripping_hand': '09f 最前景・槍を握る右手',
   },
 };
 
@@ -1022,15 +837,15 @@ export function getLocalizedLayerLabel(id: string, fallback: string): string {
 }
 
 export function getLocalizedProjectName(slug: string, fallback: string): string {
-  if (slug === 'azure-valkyrie') {
-    return currentLang === 'zh'
-      ? '苍穹枪骑 · 蔚蓝星海 (41层零裂缝版)'
-      : currentLang === 'ja'
-        ? '蒼穹の槍騎士 · クリスタルランス SSR (41層透過)'
-        : 'Azure Sky Valkyrie · Crystal Lance SSR (41 Layers)';
-  }
   if (slug === 'astral-cantor-v2') {
     return DICT[currentLang].demoProjectName;
+  }
+  if (slug === 'starlit-reaper') {
+    return currentLang === 'zh'
+      ? '塞琳娜 · 星夜镰姬 · 月镰 (25层)'
+      : currentLang === 'ja'
+        ? 'セレナ · 星夜の鎌姫 · ムーンサイス (25層)'
+        : 'Selena · Starlit Reaper · Moon Scythe (25 Layers)';
   }
   return fallback;
 }

@@ -13,3 +13,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# 本机 AI 助手配置（预览端口、个人偏好），不随仓库分发
+.claude/
