@@ -5,7 +5,7 @@
 # Jeff Live 2d
 
 **纯 TypeScript 手搓的零 SDK WebGL2 二游动态立绘引擎。**<br>
-无需 PSD、无需 Live2D Cubism、无需闭源 SDK。在浏览器中以 60 FPS 实时驱动 41 层透明底二游 SSR 动态立绘，内置 C∞ 平滑丝带流场、手术级隔离眨眼、极简缩放工作台、多背景即时切换、60 帧所见即所得无缝循环视频直出，并附带含 14 条避坑指南与 5 门控自动化质检的可复用 Antigravity Skill。
+无需 PSD、无需 Live2D Cubism、无需闭源 SDK。在浏览器中以 60 FPS 实时驱动多层（20–25 层）二游 SSR 动态立绘，内置 C∞ 平滑丝带流场、手术级隔离眨眼、极简缩放工作台、多背景即时切换、60 帧所见即所得无缝循环视频直出，并附带跨平台的可复用 Agent Skill：Nano Banana 3 直出透明图层、按物理位移补画、3 轮自动质检。
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E8%B5%9E%E5%8A%A9%E4%BD%9C%E8%80%85-d9f45f?style=for-the-badge" alt="☕ 赞助作者" height="32"></a>
 
@@ -17,12 +17,12 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![WebGL2 Zero-SDK](https://img.shields.io/badge/WebGL2-%E9%9B%B6SDK-38bdf8)](#核心特性)
 [![TypeScript ~25kB gzip](https://img.shields.io/badge/TypeScript-~25kB%20gzip-3178c6?logo=typescript&logoColor=white)](src/engine/webglEngine.ts)
-[![Antigravity Skill](https://img.shields.io/badge/Antigravity%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-jeff--live2d--skill-a855f7)](.agents/skills/jeff-live2d-skill/SKILL.md)
 
 <br>
 
 <a href="https://jeffstudio-dev.github.io/Jeff-live2d/">
-  <img src="./docs/preview.png" alt="Jeff Live 2d 在线成品演示 — 苍穹枪骑 41 层透明底 SSR 动态立绘" width="100%">
+  <img src="./docs/preview.png" alt="Jeff Live 2d 在线成品演示 — 塞琳娜 · 星夜镰姬 25 层 SSR 动态立绘" width="100%">
 </a>
 
 </div>
@@ -37,8 +37,8 @@
 
 - 自动识别浏览器语言，左上角支持 **`EN` | `中文` | `日本語`** 一键实时切换（也支持 URL 参数 `?lang=zh` 直达中文版）。
 - 左上角下拉框内置两套完整精修成品角色：
-  - **⚡ 苍穹枪骑 · 蔚蓝星海 (`azure-valkyrie`, 41 层透明底)** — 零剪断整束双马尾、长丝带、武器与持枪手臂联动、弯腿髋关节自然摆动、水晶圣枪符文呼吸脉动光效，支持自由切换海天/日落/暗场/纯白/自定义背景。
-  - **✨ 星律圣堂 (`astral-cantor-v2`, 20 层全场景)** — 彩绘教堂背景、半透明星纱披风、多束前额刘海与金色星盘法杖扫光。
+  - **🌙 塞琳娜 · 星夜镰姬 (`starlit-reaper`, 25 层，含专属海边星夜背景)** — Flow 一次拆出 24 个部件，双腿分开、弯腿慢摆，镰刀与双手一起轻挥，整把武器扫光，自然眨眼。
+  - **✨ 露希娅 · 星律圣咏 (`astral-cantor-v2`, 20 层全场景)** — 彩绘教堂背景、半透明星纱披风、多束前额刘海与金色星盘法杖扫光。
 - 支持鼠标滚轮以光标为中心 **50%–400% 无级缩放**、放大后按住拖拽平移、按 **`F`** 一键沉浸全屏预览、底部进度条逐帧拖拽，以及 **逐层验图** 与 **长按 `C` 静止原画对比**。
 
 ## 核心特性
@@ -50,8 +50,8 @@
 | **多模态物理驱动引擎** | 支持 **平滑曲线流场 (`spline_flow`)**、**不可拉伸发丝行波 (`strand_flow`)**、**线性布料 (`linear`)** 与 **刚性枢轴 (`rigid`)**，实现头脸零畸变与武器/手臂同步摆动。 |
 | **手术级眨眼 & 高斯隔离胸部呼吸** | 眼眶椭圆精准隔离眨眼，眉毛脸颊纹丝不动；胸部呼吸严格收束高斯核（裸肩位移 `0.0000px` 零裂缝），支持全局风力、速度与呼吸幅度实时联调。 |
 | **程序化 GPU 光效 & 呼吸脉冲发光** | 内置丁达尔光束、景深光斑、漂浮星尘、武器自适应扫光（冰蓝水晶冷光 / 暖金圣光），以及符文、菱晶与眸光的独立呼吸脉冲叠加层。 |
-| **极简缩放工作台 & 所见即所得导出** | 滚轮缩放（50%–400%）+ 拖拽平移 + 沉浸预览（`F`），透明棋盘/海天/日落/纯白/自定义图背景一键切换；60fps 无缝循环 `.webm` 视频与高清 `.png` 静帧直接按当前背景所见即所得导出。 |
-| **内置 Antigravity Skill + 5 门控质检** | 完整收录 `.agents/skills/jeff-live2d-skill/`，沉淀 **14 条防翻车实战避坑红线** 与 **5 门控自动化动态审计脚本 (`qa_motion_auditor.py`)**，自动把单张静态立绘做成商业级动态工程。 |
+| **极简缩放工作台 & 所见即所得导出** | 滚轮缩放（50%–400%）+ 拖拽平移 + 沉浸预览（`F`），专属背景/透明棋盘/纯白/纯黑/自定义图背景一键切换（有专属背景的角色默认显示专属背景，否则默认透明棋盘）；60fps 无缝循环 `.webm` 视频与高清 `.png` 静帧直接按当前背景所见即所得导出。 |
+| **内置 Agent Skill + 3 轮质检** | 完整收录 `.agents/skills/jeff-live2d-skill/`：所有图层由 Nano Banana 3 直接输出透明背景（不抠像），AI 负责拆件规划、物理动效和验收。自动门控检查网格翻折、循环、眨眼锁定、重影、裂缝、呼吸隔离和**图层完整性**（黑芯像素、切口残边、检测带补画），并附 **18 条实战避坑红线**。 |
 
 ## 快速启动
 
@@ -83,14 +83,17 @@ npm run build
 | `双击画布` | 一键复位至 `100%` 视图 |
 | `F` / `Esc` | 进入 / 退出沉浸全屏预览模式 |
 
-## 复用内置 Antigravity Skill 制作新角色
+## 复用内置 Agent Skill 制作新角色
 
-仓库内置了完整的 **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)** Agent Skill：
-- 拆件策略、抠像去溢色与半透明补缝管线（`layer_pipeline.py`）
-- **[14 条视觉防翻车避坑手册](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)**（涵盖 U 型弯折返破面、透明叠缝 Alpha-Dip 裂缝、三层交叠肢体深度顺序、静止白影残留排查、呼气谷底裸肩裂缝隔离等实战红线）
-- **5 门控自动化动态质检脚本**（[`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py)）
+想不用 Photoshop 和 Live2D Cubism 就让自己的静态立绘动起来？仓库内置了完整的 **[`jeff-live2d-skill`](.agents/skills/jeff-live2d-skill/SKILL.md)**，任何能读取 `SKILL.md` 的 Agent（比如 Claude Code）都能使用：
+- **Nano Banana 3 直出透明图层**：所有部件的拆分和补画都由 Nano Banana 3 完成，直接输出透明背景，不抠像。可以走 Gemini API（`banana_generate.py`），也可以生成提示词清单到 Google Flow 手动出图（`--flow`）。
+- **按角色拆件**：需要多少层就拆多少层。出图前先写好物理草案，按真实位移决定每层要补画多少。
+- **3 轮验收**：拆件静态验收、物理动效验收、美术终审。每轮都跑自动门控，并生成可直接执行的返修命令（`fix_suggestions.md`）。
+- **图层完整性门控**（[`qa_layer_integrity.py`](.agents/skills/jeff-live2d-skill/scripts/qa_layer_integrity.py)）：黑芯像素、孤立碎片、矩形直线切口，以及每个部件检测带内的切口残边、空洞和重复轮廓。
+- **动态质检**（[`qa_motion_auditor.py`](.agents/skills/jeff-live2d-skill/scripts/qa_motion_auditor.py)）：逐项模拟引擎的网格变形。
+- **[18 条避坑清单](.agents/skills/jeff-live2d-skill/references/pitfalls_and_qa_checklist.md)**。
 
-只需在 Antigravity 对话中发送一张静态立绘并调用 `jeff-live2d-skill`，即可自动产出新工程到 `public/projects/<你的工程名>/`，在浏览器打开 `?project=<你的工程名>` 即可预览与导出。
+把一张静态立绘交给 Agent 并调用 `jeff-live2d-skill`，就会在 `public/projects/<你的工程名>/` 生成新工程，用 `?project=<你的工程名>` 在本地预览。是否发布由你自己决定。
 
 ## 运行环境要求
 
@@ -98,7 +101,7 @@ npm run build
 |---|---|
 | 支持 WebGL2 的现代浏览器 | 60fps 实时交互与 `.webm` 视频录制 |
 | Node.js 20+ | 本地开发与生产构建 |
-| Python 3 + OpenCV / Pillow / NumPy *（可选）* | 仅在使用 Skill 自动拆图与运行 5 门控质检脚本制作新角色时需要 |
+| Python 3.9+，执行 `pip install -r .agents/skills/jeff-live2d-skill/requirements.txt` *（可选）* | 仅在用 Skill 制作新角色时需要（导入与质检脚本，支持 Windows / macOS / Linux） |
 
 <details>
 <summary><b>仓库目录结构</b></summary>
@@ -109,9 +112,9 @@ npm run build
 | `src/ui/exporter.ts` | 60fps 所见即所得无缝循环 `.webm` 视频录制、高清 `.png` 静帧（支持透明底或当前背景合成）与 JSON 导出器 |
 | `src/i18n.ts` | 内置 `EN` / `中文` / `日本語` 三语国际化模块（自动识别浏览器语言） |
 | `src/main.ts` | 极简工作台主控制器、角色下拉切换、滚轮缩放平移、逐层验图与实时参数滑块 |
-| `public/projects/azure-valkyrie/` | 41 层透明底 SSR 动态立绘成品工程（*苍穹枪骑 · 蔚蓝星海*） |
-| `public/projects/astral-cantor-v2/` | 20 层全场景 SSR 动态立绘成品工程（*星律圣堂 · 银发星律使*） |
-| `.agents/skills/jeff-live2d-skill/` | 可复用 Antigravity Skill、拆件提示词、14 条质检避坑手册与 Python 抠像/质检脚本 |
+| `public/projects/starlit-reaper/` | 25 层 SSR 动态立绘成品工程，含专属海边背景（*塞琳娜 · 星夜镰姬*） |
+| `public/projects/astral-cantor-v2/` | 20 层全场景 SSR 动态立绘成品工程（*露希娅 · 星律圣咏*） |
+| `.agents/skills/jeff-live2d-skill/` | 可复用 Agent Skill：Nano Banana 3 出图脚本、图层导入、完整性与动态质检脚本、18 条避坑清单 |
 | `.github/workflows/deploy-pages.yml` | GitHub Pages 自动构建与部署工作流 |
 
 </details>

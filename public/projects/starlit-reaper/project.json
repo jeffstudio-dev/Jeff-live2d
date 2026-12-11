@@ -1,0 +1,1393 @@
+{
+  "name": "Selena · Starlit Reaper",
+  "version": "r5",
+  "width": 2720,
+  "height": 1530,
+  "loopDuration": 6.0,
+  "fps": 60,
+  "masterImage": "layers/00_master.png",
+  "camera": {
+    "enabled": false,
+    "panX": 0,
+    "panY": 0,
+    "zoom": 0.0,
+    "periodMult": 1,
+    "parallax": 0.9
+  },
+  "entrance": {
+    "enabled": true,
+    "duration": 2.0,
+    "zoomFrom": 1.12,
+    "fadeFrom": "#0b0818",
+    "flashStrength": 0.5
+  },
+  "fx": {
+    "godrays": {
+      "enabled": true,
+      "opacity": 0.12,
+      "angle": -26,
+      "speed": 0.6
+    },
+    "bokeh": {
+      "enabled": true,
+      "opacity": 0.35,
+      "count": 18,
+      "color": "#c9a8ff"
+    },
+    "particles": {
+      "enabled": true,
+      "opacity": 0.6,
+      "count": 46,
+      "color": "#e9dcff"
+    },
+    "glint": {
+      "enabled": true,
+      "opacity": 0.5,
+      "periodMult": 2,
+      "darkBoost": 0.8,
+      "layers": [
+        "08a_scythe"
+      ],
+      "angleDeg": -35
+    }
+  },
+  "layers": [
+    {
+      "id": "00_bg_seaside",
+      "label": "00 Starlit seaside BG",
+      "role": "background",
+      "image": "layers/00_bg_seaside.jpg",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": -0.35,
+      "meshDivX": 4,
+      "meshDivY": 4,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "pin": {
+        "x0": 0.5,
+        "y0": 0.5,
+        "x1": 0.5,
+        "y1": 0.6
+      },
+      "sway": {
+        "enabled": false,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1,
+        "irregularity": 0,
+        "directionDeg": 0,
+        "fixedRadius": 0.5,
+        "influenceRadius": 0.5,
+        "phaseOffset": 0,
+        "periodMult": 1,
+        "pendulumDeg": 0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0,
+        "breathLiftY": 0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0,
+        "floatAmpY": 0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0
+      }
+    },
+    {
+      "id": "01a_twintail_left",
+      "label": "01a Twin tail (left, long)",
+      "role": "hair_back",
+      "image": "layers/01a_twintail_left.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": -0.04,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.2265,
+        0.1327,
+        0.4625,
+        0.4255
+      ],
+      "pin": {
+        "x0": 0.425,
+        "y0": 0.2,
+        "x1": 0.24,
+        "y1": 0.4
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "spline_flow",
+        "amplitude": 0.009,
+        "waveFreq": 0.9,
+        "irregularity": 0.3,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.3,
+        "phaseOffset": 0.18,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "01b_twintail_right",
+      "label": "01b Twin tail (right, long)",
+      "role": "hair_back",
+      "image": "layers/01b_twintail_right.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": -0.04,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.5004,
+        0.1242,
+        0.7037,
+        0.3908
+      ],
+      "pin": {
+        "x0": 0.535,
+        "y0": 0.125,
+        "x1": 0.69,
+        "y1": 0.36
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "spline_flow",
+        "amplitude": 0.008,
+        "waveFreq": 0.9,
+        "irregularity": 0.3,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.3,
+        "phaseOffset": 0.42,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "02a_ribbon_left",
+      "label": "02a Violet ribbon (left bow + tails)",
+      "role": "ribbon",
+      "image": "layers/02a_ribbon_left.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.02,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.3327,
+        0.1882,
+        0.4408,
+        0.3386
+      ],
+      "pin": {
+        "x0": 0.425,
+        "y0": 0.198,
+        "x1": 0.34,
+        "y1": 0.22
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.005,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.012,
+        "influenceRadius": 0.12,
+        "phaseOffset": 0.3,
+        "periodMult": 2,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "02b_ribbon_right",
+      "label": "02b Violet ribbon (right bow + tail)",
+      "role": "ribbon",
+      "image": "layers/02b_ribbon_right.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.02,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.5206,
+        0.1222,
+        0.6375,
+        0.3471
+      ],
+      "pin": {
+        "x0": 0.535,
+        "y0": 0.12,
+        "x1": 0.63,
+        "y1": 0.33
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.004,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.012,
+        "influenceRadius": 0.16,
+        "phaseOffset": 0.55,
+        "periodMult": 2,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "03a_sarong_flap",
+      "label": "03a Starry sarong (big right flap)",
+      "role": "veil",
+      "image": "layers/03a_sarong_flap.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": -0.06,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4754,
+        0.3771,
+        0.8213,
+        0.5941
+      ],
+      "pin": {
+        "x0": 0.57,
+        "y0": 0.42,
+        "x1": 0.78,
+        "y1": 0.52
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.007,
+        "waveFreq": 1.1,
+        "irregularity": 0.3,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.22,
+        "phaseOffset": 0.08,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "strandSpread": 1.4
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "03b_sarong_drape",
+      "label": "03b Starry sarong (left hanging drape)",
+      "role": "veil",
+      "image": "layers/03b_sarong_drape.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": -0.05,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.3938,
+        0.3993,
+        0.5735,
+        0.6654
+      ],
+      "pin": {
+        "x0": 0.47,
+        "y0": 0.45,
+        "x1": 0.42,
+        "y1": 0.64
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.004,
+        "waveFreq": 1.3,
+        "irregularity": 0.25,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.18,
+        "phaseOffset": 0.26,
+        "periodMult": 1,
+        "pendulumDeg": 0.0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "04a_hair_back_bob",
+      "label": "04a Back of the bob hair",
+      "role": "hair_back",
+      "image": "layers/04a_hair_back_bob.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.1,
+      "meshDivX": 12,
+      "meshDivY": 12,
+      "bbox": [
+        0.4191,
+        0.034,
+        0.5305,
+        0.2281
+      ],
+      "pin": {
+        "x0": 0.475,
+        "y0": 0.208,
+        "x1": 0.47,
+        "y1": 0.05
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.12,
+        "periodMult": 1,
+        "pendulumDeg": 0.6
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "04b_leg_extended",
+      "label": "04b Extended leg (back)",
+      "role": "body",
+      "image": "layers/04b_leg_extended.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.05,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.536,
+        0.4052,
+        0.7754,
+        0.9752
+      ],
+      "pin": {
+        "x0": 0.6,
+        "y0": 0.48,
+        "x1": 0.7,
+        "y1": 0.8
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0,
+        "periodMult": 1,
+        "pendulumDeg": 0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "04c_leg_bent",
+      "label": "04c Bent leg (front, slow swing)",
+      "role": "body",
+      "image": "layers/04c_leg_bent.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.07,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4783,
+        0.4542,
+        0.6173,
+        0.7373
+      ],
+      "pin": {
+        "x0": 0.555,
+        "y0": 0.47,
+        "x1": 0.6,
+        "y1": 0.65
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.3,
+        "periodMult": 1,
+        "pendulumDeg": 1.2
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "04d_ankle_ribbon",
+      "label": "04d Ankle ribbon tails",
+      "role": "ribbon",
+      "image": "layers/04d_ankle_ribbon.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.07,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.6625,
+        0.6771,
+        0.7375,
+        0.7523
+      ],
+      "pin": {
+        "x0": 0.7,
+        "y0": 0.69,
+        "x1": 0.73,
+        "y1": 0.73
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.003,
+        "waveFreq": 1.6,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.006,
+        "influenceRadius": 0.04,
+        "phaseOffset": 0.6,
+        "periodMult": 2,
+        "pendulumDeg": 0.0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "05a_torso_arms",
+      "label": "05a Torso, swimsuit, jacket and arms",
+      "role": "body",
+      "image": "layers/05a_torso_arms.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.08,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.3379,
+        0.119,
+        0.6456,
+        0.5163
+      ],
+      "pin": {
+        "x0": 0.49,
+        "y0": 0.22,
+        "x1": 0.49,
+        "y1": 0.4
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.0,
+        "periodMult": 1,
+        "pendulumDeg": 0.0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      },
+      "chestBounce": {
+        "enabled": true,
+        "cx": 0.497,
+        "cy": 0.278,
+        "rx": 0.03,
+        "ry": 0.022,
+        "breathLift": 0.0035,
+        "breathSwell": 0.0,
+        "jiggleAmp": 0.003,
+        "periodMult": 1
+      }
+    },
+    {
+      "id": "05b_sarong_front",
+      "label": "05b Sheer sarong front panel + knot",
+      "role": "skirt",
+      "image": "layers/05b_sarong_front.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.12,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.3938,
+        0.3771,
+        0.6518,
+        0.6654
+      ],
+      "pin": {
+        "x0": 0.56,
+        "y0": 0.42,
+        "x1": 0.5,
+        "y1": 0.58
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.0025,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.025,
+        "influenceRadius": 0.14,
+        "phaseOffset": 0.16,
+        "periodMult": 1,
+        "pendulumDeg": 0.0
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "06a_head_face",
+      "label": "06a Head and face (eyes open)",
+      "role": "head",
+      "image": "layers/06a_head_face.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.16,
+      "meshDivX": 12,
+      "meshDivY": 12,
+      "bbox": [
+        0.4379,
+        0.0595,
+        0.5125,
+        0.2137
+      ],
+      "pin": {
+        "x0": 0.475,
+        "y0": 0.208,
+        "x1": 0.47,
+        "y1": 0.05
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.12,
+        "periodMult": 1,
+        "pendulumDeg": 0.6
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "06c_eye_sparkle",
+      "label": "06c Eye sparkle (glow)",
+      "role": "custom",
+      "image": "layers/06c_eye_sparkle.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "add",
+      "zDepth": 0.16,
+      "meshDivX": 12,
+      "meshDivY": 12,
+      "bbox": [
+        0.457,
+        0.1444,
+        0.4908,
+        0.1647
+      ],
+      "pin": {
+        "x0": 0.475,
+        "y0": 0.208,
+        "x1": 0.47,
+        "y1": 0.05
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.12,
+        "periodMult": 1,
+        "pendulumDeg": 0.6
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      },
+      "pulse": {
+        "enabled": true,
+        "minOpacity": 0.2,
+        "maxOpacity": 0.7,
+        "periodMult": 2,
+        "phaseOffset": 0.15
+      }
+    },
+    {
+      "id": "06b_blink_closed",
+      "label": "06b Blink (eyes closed)",
+      "role": "blink",
+      "image": "layers/06b_blink_closed.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.16,
+      "meshDivX": 12,
+      "meshDivY": 12,
+      "bbox": [
+        0.4449,
+        0.1255,
+        0.5055,
+        0.1797
+      ],
+      "pin": {
+        "x0": 0.475,
+        "y0": 0.208,
+        "x1": 0.47,
+        "y1": 0.05
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.12,
+        "periodMult": 1,
+        "pendulumDeg": 0.6
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      },
+      "blink": {
+        "enabled": true,
+        "blinksPerLoop": 2,
+        "blinkDurationSec": 0.16,
+        "doubleBlink": false
+      }
+    },
+    {
+      "id": "07a_hair_crown",
+      "label": "07a Top of the bob hair",
+      "role": "hair_front",
+      "image": "layers/07a_hair_crown.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.18,
+      "meshDivX": 12,
+      "meshDivY": 12,
+      "bbox": [
+        0.4081,
+        0.034,
+        0.5305,
+        0.2281
+      ],
+      "pin": {
+        "x0": 0.475,
+        "y0": 0.208,
+        "x1": 0.47,
+        "y1": 0.05
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.12,
+        "periodMult": 1,
+        "pendulumDeg": 0.6
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "07b_side_lock_left",
+      "label": "07b Side lock (left)",
+      "role": "hair_front",
+      "image": "layers/07b_side_lock_left.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.18,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4305,
+        0.0556,
+        0.4684,
+        0.2275
+      ],
+      "pin": {
+        "x0": 0.44,
+        "y0": 0.09,
+        "x1": 0.435,
+        "y1": 0.23
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.003,
+        "waveFreq": 1.2,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.015,
+        "influenceRadius": 0.12,
+        "phaseOffset": 0.22,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "07c_side_lock_right",
+      "label": "07c Side lock (right)",
+      "role": "hair_front",
+      "image": "layers/07c_side_lock_right.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.18,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4621,
+        0.0471,
+        0.5191,
+        0.2137
+      ],
+      "pin": {
+        "x0": 0.51,
+        "y0": 0.08,
+        "x1": 0.515,
+        "y1": 0.21
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.003,
+        "waveFreq": 1.2,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.015,
+        "influenceRadius": 0.12,
+        "phaseOffset": 0.44,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "07d_bangs_left",
+      "label": "07d Bangs (left group)",
+      "role": "hair_front",
+      "image": "layers/07d_bangs_left.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.19,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4312,
+        0.0569,
+        0.4824,
+        0.2281
+      ],
+      "pin": {
+        "x0": 0.455,
+        "y0": 0.08,
+        "x1": 0.452,
+        "y1": 0.14
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.0015,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.01,
+        "influenceRadius": 0.06,
+        "phaseOffset": 0.04,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "07e_bangs_center",
+      "label": "07e Bangs (center group)",
+      "role": "hair_front",
+      "image": "layers/07e_bangs_center.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.19,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4548,
+        0.0647,
+        0.4824,
+        0.1608
+      ],
+      "pin": {
+        "x0": 0.472,
+        "y0": 0.07,
+        "x1": 0.472,
+        "y1": 0.15
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.0015,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.01,
+        "influenceRadius": 0.06,
+        "phaseOffset": 0.28,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "07f_bangs_right",
+      "label": "07f Bangs (right group)",
+      "role": "hair_front",
+      "image": "layers/07f_bangs_right.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.19,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.4544,
+        0.0477,
+        0.5191,
+        0.2144
+      ],
+      "pin": {
+        "x0": 0.492,
+        "y0": 0.07,
+        "x1": 0.495,
+        "y1": 0.13
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "linear",
+        "amplitude": 0.0015,
+        "waveFreq": 1.4,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.01,
+        "influenceRadius": 0.06,
+        "phaseOffset": 0.56,
+        "periodMult": 1,
+        "pendulumDeg": 0.0,
+        "parentPivot": {
+          "x": 0.475,
+          "y": 0.208,
+          "pendulumDeg": 0.6,
+          "phaseOffset": 0.12,
+          "periodMult": 1
+        }
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": false,
+        "floatAmpX": 0.0,
+        "floatAmpY": 0.0,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.0
+      }
+    },
+    {
+      "id": "08a_scythe",
+      "label": "08a Moon scythe (shaft, head and blade)",
+      "role": "weapon",
+      "image": "layers/08a_scythe.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.3,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.0574,
+        0.0928,
+        0.943,
+        0.9614
+      ],
+      "pin": {
+        "x0": 0.5342,
+        "y0": 0.2948,
+        "x1": 0.64,
+        "y1": 0.19
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.55,
+        "periodMult": 1,
+        "pendulumDeg": 1.2
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": true,
+        "floatAmpX": 0.0006,
+        "floatAmpY": 0.0012,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.55
+      }
+    },
+    {
+      "id": "08b_scythe_glow",
+      "label": "08b Scythe glow (moonstone blade + star gems)",
+      "role": "custom",
+      "image": "layers/08b_scythe_glow.png",
+      "visible": true,
+      "opacity": 0.8,
+      "blendMode": "add",
+      "zDepth": 0.3,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.0746,
+        0.3026,
+        0.943,
+        0.9614
+      ],
+      "pin": {
+        "x0": 0.5342,
+        "y0": 0.2948,
+        "x1": 0.64,
+        "y1": 0.19
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.55,
+        "periodMult": 1,
+        "pendulumDeg": 1.2
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": true,
+        "floatAmpX": 0.0006,
+        "floatAmpY": 0.0012,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.55
+      },
+      "pulse": {
+        "enabled": true,
+        "minOpacity": 0.2,
+        "maxOpacity": 0.8,
+        "periodMult": 2,
+        "phaseOffset": 0.4
+      }
+    },
+    {
+      "id": "08c_hands",
+      "label": "08c Both gripping gloved hands",
+      "role": "weapon",
+      "image": "layers/08c_hands.png",
+      "visible": true,
+      "opacity": 1.0,
+      "blendMode": "normal",
+      "zDepth": 0.32,
+      "meshDivX": 16,
+      "meshDivY": 16,
+      "bbox": [
+        0.3243,
+        0.1549,
+        0.6566,
+        0.5536
+      ],
+      "pin": {
+        "x0": 0.5342,
+        "y0": 0.2948,
+        "x1": 0.64,
+        "y1": 0.19
+      },
+      "sway": {
+        "enabled": true,
+        "mode": "rigid",
+        "amplitude": 0,
+        "waveFreq": 1.0,
+        "irregularity": 0.2,
+        "directionDeg": 0,
+        "fixedRadius": 0.03,
+        "influenceRadius": 0.25,
+        "phaseOffset": 0.55,
+        "periodMult": 1,
+        "pendulumDeg": 1.2
+      },
+      "motion": {
+        "breathEnabled": false,
+        "breathScale": 0.0,
+        "breathLiftY": 0.0,
+        "breathPeriodMult": 1,
+        "floatEnabled": true,
+        "floatAmpX": 0.0006,
+        "floatAmpY": 0.0012,
+        "floatPeriodMult": 1,
+        "floatPhaseOffset": 0.55
+      }
+    }
+  ],
+  "qa": {
+    "maxCompositeMAE": 12.0,
+    "maxLayerMAE": 18.0,
+    "maxAutoShiftPx": 24,
+    "edgeBleedPx": 6,
+    "zones": [
+      {
+        "title": "Bent leg over extended thigh",
+        "box": [
+          0.5,
+          0.45,
+          0.7,
+          0.75
+        ],
+        "phase": 0.25
+      },
+      {
+        "title": "Bent leg (opposite swing)",
+        "box": [
+          0.5,
+          0.45,
+          0.7,
+          0.75
+        ],
+        "phase": 0.75
+      }
+    ],
+    "protectedPoints": [
+      [
+        0.42,
+        0.245
+      ],
+      [
+        0.548,
+        0.21
+      ]
+    ]
+  },
+  "defaults": {
+    "windScale": 1.45,
+    "chestScale": 1.6
+  }
+}

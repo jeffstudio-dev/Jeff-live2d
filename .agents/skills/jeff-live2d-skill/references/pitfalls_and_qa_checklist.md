@@ -1,159 +1,146 @@
-# Gacha Live2D Still — High-Frequency Pitfalls & Mandatory QA Checklist
+# 18 条实战避坑红线
 
-This checklist documents every real-world failure mode discovered during live production in `Jeff Live 2d`. **Treat every item below as a blocking QA gate** before delivering any character to the user.
+这些都是真实制作中翻过的车。**每一条都是阻断项**，交付前逐条核对。
 
----
-
-## Pitfall 1: Green-Spill on Translucent Veils & Magenta Fringe on Silver Hair
-- **Symptom**: Standard chroma-key extraction turns sheer silk veils/capes mint-green, while aggressive green clamping turns silver/white hair strand tips pinkish-magenta.
-- **Root Cause**: Sheer pixels blend foreground pigment with `#00FF00` background; dividing R/B by tiny alpha while crushing G below `min(R, B)` creates magenta edges.
-- **Mandatory Fix**:
-  - Use `extractMode: "translucent_green"` for sheer veils/wings (estimates opacity from green bleed and neutralizes green into target silver-blue/gold).
-  - Keep neutral-preserving despill (`G >= 0.96 * avg(R, B)` on neutral edge highlights) for opaque hair/cloth.
-- **QA Gate**: Inspect `qa_composite.png` AND inspect the character over **纯白背景 (`#btn-white-bg`)** to confirm zero green cast and zero magenta hair fringe.
+“修复”一栏遵循分工原则：素材问题让 Nano Banana 3 带返修意见重出（`banana_generate.py --only <id> --fix "..."`），物理问题改 `project.json`。不使用抠像，也不用代码补画。
 
 ---
 
-## Pitfall 2: Entire Face Shifts / Flickers During Eye Blinks (CRITICAL!)
-- **Symptom**: When the character blinks, eyebrows shift, bangs flicker, cheeks change brightness, or the face looks like it is morphing.
-- **Root Cause**:
-  1. Using a broad diff mask between `00_master` and `07_blink_closed` captures subtle diffusion noise on eyebrows, bangs, nose, and cheeks.
-  2. Giving `06_head_face` and `07_blink_closed` non-rigid mesh weights or different `bbox` interpolation causes sub-pixel drift during motion.
-- **Mandatory Fix**:
-  - Use `extractMode: "blink_diff"` with `alignToLayer: "06_head_face"` and **tight dual `eyeEllipses`** positioned strictly BELOW the eyebrows and tightly enclosing each open upper eyelash + closed lash.
-  - Strip cool silver bangs leaked onto the closed eyelid and color-match eyelid skin to `06_head_face`'s surrounding skin ring.
-  - Set BOTH `06_head_face` and `07_blink_closed` to `sway.mode: "rigid"`, `amplitude: 0`, identical `pin`, identical `motion`, and snappy `blinkDurationSec: 0.16`.
-- **QA Gate**:
-  - Generate `qa_blink_verify.png` (`open | closed | 4x diff`): everything outside the two eye ovals MUST be **100% pitch black** in the diff panel, and zero open upper eyelash may peek above the closed eyelid.
-  - In browser, scrub `#phase-slider` to the exact blink peak (e.g. `175` for 2 blinks/loop) with Gizmo OFF and visually verify.
+## 1. 半透明材质发绿/发灰，银发边缘发紫
+
+- **现象**：薄纱、披风带上了背景色，或者发梢边缘出现杂色。
+- **原因**：以前的绿幕抠像会把背景色混进半透明像素。现在改用原生透明输出，主要风险变成模型把半透明材质画成了不透明，或者带上了背景色。
+- **修复**：拆件表里标 `translucent: true`。仍有问题就返修：“保留材质本身的透明度，不要带上背后的颜色”。
+- **检查**：第 1 轮质检总图的“纯白背景合成”格；浏览器纯白背景下播放一圈。
+
+## 2. 眨眼时整张脸闪动或位移（严重）
+
+- **现象**：眨眼瞬间眉毛移动、刘海闪烁、脸颊明暗变化。
+- **原因**：闭眼层改动了眼睛以外的像素；或者头和闭眼层的变形参数不一致。
+- **修复**：
+  - 闭眼层参照睁眼头脸层生成，只改眼睛；
+  - 填写 `blink.eyeEllipses`，两个椭圆紧贴眼睛和上睫毛，并且在眉毛下方，导入时会限制在椭圆内；
+  - 头和闭眼层同为 `rigid`，`amplitude: 0`，锚点、摆角、相位、`motion` 完全一致；`blinkDurationSec` 约 0.16。
+- **检查**：门控 C；浏览器里拖到眨眼峰值帧，关掉 Gizmo 看。
+
+## 3. 人物整体晃动，像在船上
+
+- **原因**：镜头摇移、视差交互、整体漂浮、头部摆动叠加在一起。
+- **修复**：`camera.enabled: false`，所有身体、头部、武器层 `floatEnabled: false`；头部 `pendulumDeg` 不超过 1.5°。
+- **检查**：门控 G 的提示；浏览器不碰鼠标播放两圈，肩膀、头部轮廓、武器必须稳住。
+
+## 4. 头发像橡皮筋或硬纸板
+
+- **原因**：横向展开的发束用了 `linear`，摆动时沿发丝方向被拉伸。
+- **修复**：宽大后发和披纱用 `strand_flow`；只有垂直下垂的部件才用 `linear`。
+- **检查**：门控 A 的拉伸比；网格显示（`M`）下看顶点是否垂直于发丝方向波动。
+
+## 5. 后发分层处开裂、发束断开
+
+- **原因**：分割线横切了一束完整的亮发；或者上下两层之间没有补画重叠，加上相位差太大。
+- **修复**：
+  - 拆件表只沿真实的发缝和阴影谷分割，`fillUnder` 写明“下层往上层底下延伸 36–40px，顺着发丝方向，并去掉旧的边缘线”；
+  - 相邻两层的相位差保持温和（比如 0.16 和 0.36），不要 180° 反向。
+- **检查**：门控 S4（残边和空洞）、门控 E 和 `motion_cracks.png`。
+
+## 6. 刘海僵硬，或者带动发卡一起晃
+
+- **修复**：
+  - 发冠和发卡单独一层，设为刚性，并补出向下的发根；
+  - 刘海拆成 3–5 缕，每缕有自己的头皮锚点，`phaseOffset` 依次取 0.04 / 0.28 / 0.56 / 0.82；
+  - 鬓角左右各一层。
+- **检查**：第 1 轮逐层缩略图；第 2 轮局部放大图里发卡保持静止。
+
+## 7. 披纱和裙摆之间露缝
+
+- **修复**：披纱层 `fillUnder` 写“往腰部和裙子后面延伸 90–100px，透明度逐渐收尾”，`underlapPx` 设为 96。
+- **检查**：浏览器纯白背景下播放一圈，交界处不能露白；门控 E。
+
+## 8. 手臂、武器、丝带的前后顺序错误，腰部出现多余蕾丝
+
+- **修复**：
+  - 对照原画，把压在武器前面的前臂和袖口单独拆层，放在武器之上、胸前丝带之下；
+  - 身体层的 `remove` 里写明“腰部重复的裙边和蕾丝、多余的手”，有残留就返修。
+- **检查**：长按 `C` 对比原画；第 1 轮差异热图。
+
+## 9. 胸部像气球一样鼓胀
+
+- **修复**：`breathSwell: 0`，只保留 `breathLift`（约 0.0075）和 `jiggleAmp`（约 0.0055）；高斯中心对准胸部。
+- **检查**：门控 G。
+
+## 10. 弯曲的头发或飘带折叠、破面
+
+- **原因**：分段投影在 U 形弯处会发生跳变，导致三角形翻转。
+- **修复**：U 形弯部件用 `spline_flow`（从单一根部锚点出发的平滑波场），满足 `amplitude × 2π × waveFreq < 0.30`。
+- **检查**：门控 A，12 个相位下 0 个翻转三角形，拉伸在 0.65–1.35 倍之间。
+
+## 11. 肩膀或髋部开裂，发卡出现重影
+
+- **修复**：
+  - 不要横切裸露的皮肤：外套沿布料边界拆开，摆动腿沿泳衣腿口的深色包边拆开，大腿皮肤往衣服底下补 28px，腿只做髋部转动，不加平移；
+  - 发卡底下的头发补干净：`fillUnder` 写“发卡底下补成头发本色，不留任何发卡颜色”，并在 `qa.ghostPairs` 里登记。
+- **检查**：门控 D、E、S4、S6；`motion_zones.png` 里峰值相位的透明棋盘图和纯白背景图。
+
+## 12. 交叠肢体前后顺序反了，膝盖冒出一块皮肤
+
+- **修复**：用“三明治”顺序：后腿（最底）< 摆动腿 < 前景衣物和躯干。后腿补到摆动腿的膝盖后面；摆动腿只往髋部（衣服底下）延伸，膝盖外轮廓保持干净。
+- **检查**：门控 S4（站立腿在膝盖处的检测带不能有残边或空洞）；在 `qa.zones` 里登记膝盖区域，在 0.25 和 0.75 两个相位下检查。
+
+## 13. 袖子、胸部、丝带后面出现白影
+
+- **原因**：衬里或背景层残留了会动的部件的完整轮廓，部件一动就露出来。
+- **修复**：衬里层只保留真正能看到的那一小块；返修时写“去掉某部件留下的轮廓”。
+- **检查**：门控 S4 的“重复轮廓”项；浏览器逐层验图，依次隐藏会动的部件；局部放大图。
+
+## 14. 呼气最低点时肩膀出现裂缝
+
+- **原因**：`chestBounce` 半径太大，呼吸位移扩散到了肩膀和锁骨。
+- **修复**：`rx` ≤ 0.040，`ry` ≤ 0.038；在 `qa.protectedPoints` 里写上两侧肩膀的坐标。
+- **检查**：门控 F（肩膀位移小于 0.2px）；在 phase 0.75（呼气最低点）检查局部放大图。
 
 ---
 
-## Pitfall 3: Whole Character Wobbles / "Seasick" Floating Feel
-- **Symptom**: The character looks unsteady or floats around like standing on a boat instead of feeling grounded like a high-budget gacha splash illustration.
-- **Root Cause**: Enabling `camera` Pan/Zoom + `parallaxInteractive` + `floatEnabled` + head `pendulumDeg` simultaneously stacks 4 global movements on the whole silhouette.
-- **Mandatory Fix**:
-  - Default `camera.enabled: false` (`panX: 0, panY: 0, zoom: 0`), `parallaxInteractive: false`.
-  - Default `floatEnabled: false` on all body, head, skirt, veil, and weapon layers.
-  - Keep head, torso silhouette, and weapon-gripping hands rock-steady; concentrate motion in **eyes, chest micro-breathing, hair strands, ribbons, veil, and skirt hem**.
-- **QA Gate**: Watch 2 full loops in browser without touching the mouse; the character's shoulders, head silhouette, and weapon must stay firmly anchored.
+以下 4 条来自对实际项目中裂缝、白色重影和腿部重叠问题的复盘。
 
----
+## 15. 黑芯像素：静止时就有黑线，动起来像裂缝
 
-## Pitfall 4: Hair Looks Like Stretching Rubber / Cardboard
-- **Symptom**: Long back hair stretches lengthwise like elastic gum when swaying, or moves as one stiff slab.
-- **Root Cause**: Applying horizontal `linear` sway to hair locks that extend horizontally stretches/compresses them along their strand axis.
-- **Mandatory Fix**:
-  - Use `sway.mode: "strand_flow"` for wide back hair and flowing veils (bends strictly **perpendicular** to each strand vector `T = (-R_y, R_x)` with inextensible arc-length pull-back and `strandSpread` phase staggering).
-  - Reserve `sway.mode: "linear"` for vertically hanging elements (ribbons, forehead bangs, cheek side locks, skirts) where horizontal displacement IS perpendicular to the hang direction.
-- **QA Gate**: Toggle `网格 (M)` and observe back hair vertices: strands must ripple smoothly perpendicular to their length with zero accordion stretching.
+- **现象**：拉链、肩口、腰侧、发梢附近有黑色短线。缩小显示时更明显，转动时看起来像裂缝。
+- **原因**：后期处理（比如压缩、擦除、蒙版）只把 RGB 清零了，alpha 却保留着，于是得到 `[0,0,0,89]`、`[0,0,0,253]` 这样的像素。一个 22 层的实际项目里曾查出 1280 个这样的像素。
+- **修复**：任何后期处理都要把 RGB 和 alpha 一起处理，只能在 alpha = 0 的地方清零 RGB。已有的黑芯像素让 Banana 返修，`fix_suggestions.md` 会给出具体坐标。
+- **检查**：门控 S1 必须为 0；`integrity_overlay.png` 中的红色标记。
 
----
+## 16. 沿上层轮廓切下层：白色重影线和透底裂缝
 
-## Pitfall 5: Back Hair Splits / Tears Mid-Strand (`03b` vs `03c`)
-- **Symptom**: After splitting back hair into sub-layers, a visible crack/gap opens in the middle of a hair lock during animation, or a cut strand detaches mid-air.
-- **Root Cause**: Slicing across bright continuous hair strands with a naive straight line, OR splitting two touching hair layers with zero overlap backing underneath and large opposite phase offsets.
-- **Mandatory Fix**:
-  1. Generate a **3x zoom coordinate grid** of `03_hair_back.png` BEFORE writing any split coordinates.
-  2. Split ONLY behind the opaque torso (`left / center / right`) and along **real transparent black gaps + bright-vs-shadow hair valleys** — NEVER cut through the middle of a bright flowing lock.
-  3. **Upward-inpaint backing**: Extend the lower hair layer `+36–40px` underneath the upper overlapping wing (starting `6–7px` inside the boundary to erase the old edge outline, softly blurred), staying strictly inside the outer hair silhouette.
-  4. Use harmonious wind phase lag (e.g. `0.16` vs `0.36`) instead of violent 180° opposite ripping.
-- **QA Gate**: Run an automated **18px Motion Stress Test** (shift upper wing `+10px` up and lower curls `-8px` down) and inspect the resulting PNG via `read_file` — MUST show zero holes, zero seam lines, and zero floating specks.
+- **现象**：飘带摆动时，旁边出现一道白线（截图 1）；袖子转动时肩口出现缝隙（截图 2）；摆动腿的膝盖处出现双重轮廓或缺口（截图 3）。
+- **原因**：下层不是画成完整物件，而是沿上层部件的轮廓切出来的，切口处留下了一圈半透明残边，有时直接是一个空洞。上层一动，残边就露出来：浅色是白色重影，深色或空洞就是裂缝。一个实际项目里曾有 18 个部件存在这个问题，常见位置是飘带底下的外套、摆动腿底下的站立腿、袖子底下的躯干。
+- **修复**：
+  - 拆件表中，下层统一要求“整件画全，不沿上层轮廓切”（脚本已把这句写进每层提示词）；
+  - `underlapPx` 按位移预算计算；
+  - 返修时直接用 `fix_suggestions.md` 里的命令。
+- **检查**：门控 S4（残边、空洞、重复轮廓），检测带宽度 = 相对位移 × 1.5 + 2px；`integrity_overlay.png` 中的黄色、青色、绿色标记。
 
----
+## 17. 会动部件的投影留在原地
 
-## Pitfall 6: Forehead Bangs Look Stiff or Freeze Hairpins
-- **Symptom**: Either the forehead bangs don't move at all (trapped inside `fixedRadius`), or moving them makes the golden hairpin/crown wobble, or all bangs move as one rigid triangle.
-- **Mandatory Fix**:
-  - Generate a **4x zoom grid** of the forehead bangs.
-  - Separate `08a_hair_crown_pin` (scalp + hairpins, strictly rigid, with subtle downward root overlap) from **3–4 individual forehead bang locks** (`08b1`–`08b4`) traced along actual dark lineart creases, plus separate `08c_hair_side_l` and `08d_hair_side_r`.
-  - Give each bang lock its own scalp-root Pin and staggered `phaseOffset` (`0.04 / 0.28 / 0.56 / 0.82`).
-- **QA Gate**: Inspect 2x zoomed `qa_v2_bangs_fix.png` to confirm every bang strand is crisp and hairpins stay 100% inside `08a`.
+- **现象**：飘带或刘海动了，它投下的阴影还留在下层原来的位置，看起来像一块脏影。
+- **修复**：按拆件规则 3.4，阴影要么画进会动部件自己的层跟着动，要么在下层用 `dropShadowsOf` 删掉。
+- **检查**：浏览器纯白背景下播放，并逐层隐藏会动的部件对比。
 
----
+## 18. 配饰不跟随宿主；用矩形蒙版硬切图层
 
-## Pitfall 7: Veil-to-Skirt Gap Opens During Sway
-- **Symptom**: A background sliver peeks through between the billowing back veil/cape and the skirt edge when either layer sways.
-- **Root Cause**: AI isolation cuts the veil right along the visible skirt silhouette with zero tucked-in margin.
-- **Mandatory Fix**: Programmatically extend the veil's occluded inner edge `+90–100px` behind the waist/skirt using mirrored interior fabric samples with smooth alpha taper.
-- **QA Gate**: Toggle **纯白背景 (`#btn-white-bg`)** in the live studio and watch a full loop — zero white gap may appear along the veil-skirt junction.
+- **现象**：袜带、发卡、扣件在宿主表面滑动；或者某处出现一条笔直的接缝。
+- **原因**：配饰用了和宿主不同的绑定参数；或者图层被矩形或套索蒙版硬切过。拉链、扣件附近出现的直角残边多半是这样来的。
+- **修复**：配饰改用和宿主完全相同的绑定参数（Pin 根部、`pendulumDeg`、`phaseOffset`、`periodMult` 或 `parentPivot`）；直线切口让 Banana 返修成部件的自然轮廓。
+- **检查**：门控 S6（提示）、S3（直线切口）。
 
----
+## 透明原画的质检
 
-## Pitfall 8: Arm / Weapon / Ribbon Z-Order Errors & Stray Lace Artifacts
-- **Symptom**: A weapon shaft slices across the front of a forearm that should be in front of it; or stray duplicate skirt ruffles / hanging white lace ribbons appear at the waist.
-- **Root Cause**:
-  1. Putting `10_staff_hands` unconditionally on top ignores forearms that pass in front of the weapon shaft in `00_master.png`.
-  2. AI-isolated `04_body_base` often retains waist skirt ruffles or partial lace that duplicate `05_skirt_lower`.
-- **Mandatory Fix**:
-  - Generate a side-by-side 2x crop comparing `00_master.png` vs current composite around both arms, waist, and weapon crossings.
-  - Extract foreground forearms & wrist cuffs into `11_arms_over_staff` placed **ABOVE `10_staff_hands`** and **BELOW foreground chest ribbons (`09_bow_ribbons`)**.
-  - Erase duplicate skirt ruffles and stray waist lace on `04_body_base`. When erasing redundant hands on `04_body_base`, filter by **warm skin color** so dark corsets and white wrist ruffles are NEVER clipped!
-- **QA Gate**: Compare `00_master` vs `NEW V2 COMPOSITE` side by side in `qa_v2_arm_fix.png` — arm/weapon/ribbon crossings and waist contour must match 1:1.
+- 透明原画的 alpha=0 区域下面常藏着纹理颜色。`layer_ingest.py` 已改为先把透明像素清零、再与重建图一样合成到黑底比较；旧版本会把整片背景算成色差（合成 MAE 虚高到 100 以上），对齐也会被隐藏像素带偏。
+- 门控 E 对**卷曲成 S 形或环形的长发束**会误报：发束围出的区域被当成内部，发束一摆就算露洞。遇到时看 `motion_cracks.png` 的红点是否只在外轮廓上，并渲染四个相位的特写确认。
+- 胸部呼吸区域（`chestBounce` 的 cx/cy）要放在胸部本身，不要放在锁骨或领口；放高了会带着肩膀一起动（门控 F）。
 
----
 
-## Pitfall 9: Unnatural Balloon-Like Chest Swell
-- **Symptom**: Radial chest expansion (`breathSwell > 0`) inflates the bust outward like a balloon, looking artificial.
-- **Mandatory Fix**:
-  - Use localized 2D Gaussian `chestBounce` centered strictly on the bust (`rx/ry` isolated from shoulders, arms, and corset waist), synced to any chest bow/ornament layer.
-  - Set **`breathSwell: 0.0` by default**, keeping only clean vertical breath rise (`breathLift ~ 0.0075`) and soft phase-lagged elastic vertical bounce (`jiggleAmp ~ 0.0055`).
-- **QA Gate**: Confirm `胸腔膨胀度` displays `0%` by default and shoulders/arms show 0px movement during breathing.
+## 眨眼层
 
----
-
-## Pitfall 10: Mesh Folding / Jagged Shattering on Curved Hair & Ribbons (Piecewise Polyline Discontinuity)
-- **Symptom**: Curved twin-tails or U-turn ribbons tear into jagged staircase teeth or fold back over themselves during peak sway.
-- **Root Cause**: Projecting mesh vertices onto the nearest segment of a curved polyline (`projectOntoSplineAspect`) creates a **Voronoi jump discontinuity** inside U-turns: adjacent vertices 5px apart snap to opposite segments with opposite normals and fold triangles inside-out (`signedArea < 0`).
-- **Mandatory Fix**:
-  - NEVER use nearest-segment polyline projection on U-turns or loops.
-  - Use a **$C^\infty$ globally smooth cantilever wave field** (`smooth_flow`) based solely on smooth distance from a single root anchor `(x0, y0)` with gentle bounded spatial gradient ($A \cdot 2\pi \cdot f < 0.30$).
-- **QA Gate (Mathematical + Visual)**:
-  - Run `qa_motion_auditor.py` across 12 full animation phases and assert **0 flipped triangles (`minSignedArea > 0`)** and **max edge stretch ratio `< 1.35×`** across EVERY layer!
-
----
-
-## Pitfall 11: Shoulder / Hip Seam Cracks & Hairclip Ghosting During Limb/Jacket Motion
-- **Symptom**: Dark or semi-transparent crack lines appear across bare shoulders or upper thighs during animation; or crystal hairclips show double ghosted outlines when twin-tails sway.
-- **Root Cause**:
-  1. Cutting between static torso and moving jacket/leg directly across **bare skin** instead of along opaque clothing borders; or adding `floatAmpY` translation to a hip-pivoted leg (pulling it out of the hip socket!).
-  2. Leaving a 2–5px halo of a foreground accessory (star hairclip) on the underlying hair/ribbon layer, which then separates into a ghost copy during sway.
-- **Mandatory Fix**:
-  - **Never cut across bare skin**: keep bare shoulders & collarbones unbroken on `torso`; cut jacket flaps strictly along fabric boundaries (excluding skin); cut swinging legs strictly along the **opaque dark swimsuit leg-hole trim** and extend warm thigh skin `+28px` behind the swimsuit with **pure hip rotation (`floatEnabled: false`)**.
-  - **Zero accessory ghosting**: dilate foreground hairclip exclusion masks by `+4px` on all underlying hair/ribbon layers and fill behind clips strictly with clean interior hair color (zero blue clip pixels).
-- **QA Gate (Live Animated 2.5× Crop Inspection)**:
-  - Render actual deformed frames at **peak motion phases (`0.25` and `0.75`)** over **checkerboard AND pure white BG**; inspect **2.5× magnified crops** of (1) Left Twin-tail + Clip, (2) Right Twin-tail + Clip + Upper Ribbon, (3) Both Shoulders, (4) Left Jacket + Ribbon, (5) Both Hips + Bent Leg, (6) Face + Blink, PLUS a **Clip-Hidden Ghosting Audit** (`01f`/`02g` hidden -> zero blue clip residue!).
-
----
-
-## Pitfall 12: Overlapping-Limb Z-Order Inversion & Underlap "Skin Shard" Protrusion
-- **Symptom**: When a foreground bent leg swings over a background standing leg, a jagged skin shard protrudes past the knee outline or a double outline slices across the knee.
-- **Root Cause**:
-  1. Merging a **background limb** (standing calf) with a **foreground occluder** (swimsuit torso) onto one layer forces a **middle swinging limb** (bent leg) to sit *behind* the background calf!
-  2. Calling `extend_strictly_under` blindly across ALL adjacent occluders causes the swinging knee to grow an artificial `+30px` skin ear into the background calf's pixels.
-- **Mandatory Fix**:
-  - **Strict 3-Layer Sandwich Z-Order**: Separate `Back Limb (z=-0.04)` < `Middle Swinging Limb (z=-0.01)` < `Foreground Clothing/Torso (z=0.00)`.
-  - Extend the **Back Limb** cleanly behind the swinging knee, keep the **Swinging Knee's outer silhouette 100% razor-crisp (ZERO downward/sideways underlap)**, and extend the swinging limb **ONLY upward into its hidden hip socket** behind opaque clothing!
-- **QA Gate**: Inspect a 2.5× close-up crop of the overlapping knees at both opposite swing extremes (`phase = 0.25` and `0.75`) over dark checkerboard — zero protruding skin shards, zero double outlines.
-
----
-
-## Pitfall 13: Static Duplicate "White Ghosting" Behind Moving Sleeves, Chest & Ribbons
-- **Symptom**: White double-edges or horizontal ghost bands appear next to a rotating sleeve, under a breathing bust, or beside a swaying ribbon.
-- **Root Cause**:
-  1. A catch-all background/lining layer (e.g. `jacket_back_inner`) forgot to exclude foreground moving parts (chest, sleeves, ribbons), leaving a **static full duplicate copy** behind them that peeks out as white ghosting whenever the foreground part moves!
-  2. Extending a static jacket/collar layer into a moving sleeve's silhouette leaves frozen white sleeve outlines right behind the rotating sleeve.
-- **Mandatory Fix**:
-  - Restrict inner lining layers strictly to their **small genuinely visible interior regions** — NEVER allow them to cover areas behind the breathing chest, rotating sleeves, or swaying ribbons.
-  - Strictly enforce **zero duplicate silhouette**: when a moving sleeve or ribbon shifts away from rest, NOTHING of its original outline may remain on any layer beneath it!
-- **QA Gate**: Run a **Layer-Hidden Ghost Audit** (hide moving sleeve, chest, and ribbons one by one and confirm zero duplicate outlines remain behind them) + inspect 2.5× deformed crops at `phase = 0.25` and `0.75`.
-
----
-
-## Pitfall 14: Chest Breathing Pulling Bare Shoulders Down & Opening Collar Cracks
-- **Symptom**: At the lowest exhale trough of the breathing cycle (`sin = -1`), a thin dark crack opens across the character's bare shoulder where it meets the jacket collar.
-- **Root Cause**: Setting `chestBounce` Gaussian radii too wide (e.g. `ry = 0.060` → `2.5 × ry` extends `113px` upward!) leaks downward breathing displacement all the way up into the bare shoulders and collarbones, pulling them away from the static collar.
-- **Mandatory Fix**:
-  - Keep `chestBounce` Gaussian radii tightly confined to the bust (`rx <= 0.040`, `ry <= 0.038`), mathematically guaranteeing `< 0.15px` displacement at the bare shoulders and collarbones.
-  - Always audit `chestBounce` at the **exact exhale bottom (`phase = 0.75`)**, not just rest or inhale!
-- **QA Gate**: Assert `max_shoulder_disp_px < 0.20` in `qa_motion_auditor.py` AND visually inspect a 2.5× crop of both bare shoulders + bust at `phase = 0.75`!
+- Flow 出的闭眼层常常只是两块羽化的肤色补丁，位置和大小不一定对准睁开的眼睛。入库后必须把“头脸层 + 闭眼层（满不透明度）”合成后放大检查，看两只眼的虹膜、睫毛有没有露出来。`qa_motion_auditor.py` 渲染时会跳过闭眼层和叠加混合层，所以门控 C 通过不代表闭眼是对的；还要在浏览器里暂停到眨眼峰值帧（`(k + 0.35) / blinksPerLoop`）放大看。
+- 补丁对不上时，可以用周围肤色修补整只睁开的眼睛（OpenCV `inpaint`，范围限定在眼睛多边形内，眉毛等非肤色像素不参与取色），再只叠上闭眼线。
+- 眼眸高光这类叠加混合层要排在闭眼层**下面**，否则闭眼时高光还亮着，看起来是脸上的白点。
