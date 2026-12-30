@@ -156,8 +156,8 @@ npm run build
 | 微信群 · Jeff Studio 内测群 | QQ 群 · Jeff Live 2d |
 |---|---|
 | 使用微信扫描下方二维码入群。 | 扫描下方二维码，或在 QQ 中搜索群号 **`1129352023`** 入群。 |
-| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ 群二维码，群号 1129352023" width="280"></a> |
+| <a href="docs/community/wechat-group-20261229.png"><img src="docs/community/wechat-group-20261229.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ 群二维码，群号 1129352023" width="280"></a> |
 
-微信二维码 **2026-12-16** 前有效（以微信提示为准）；若过期，请先加入 QQ 群（**`1129352023`**）获取最新入群方式。
+微信二维码 **2027-01-05** 前有效（以微信提示为准）；若过期，请先加入 QQ 群（**`1129352023`**）获取最新入群方式。
 
 Jeff Studio 更多开源工具：[Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) · [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio) · [jeff-studio-scene](https://github.com/jeffstudio-dev/jeff-studio-scene)。

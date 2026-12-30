@@ -158,8 +158,8 @@ Sponsorship is entirely optional — a GitHub star, an [issue report](https://gi
 | WeChat · Jeff Studio beta group | QQ group · Jeff Live 2d |
 |---|---|
 | Scan the QR code below with WeChat. | Scan the QR code below, or search for **`1129352023`** in QQ. |
-| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, group 1129352023" width="280"></a> |
+| <a href="docs/community/wechat-group-20261229.png"><img src="docs/community/wechat-group-20261229.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-live2d.jpg"><img src="docs/community/qq-group-live2d.jpg" alt="Jeff Live 2d QQ group QR code, group 1129352023" width="280"></a> |
 
-The WeChat QR code is valid before **2026-12-16** (subject to WeChat's notice). If it has expired, join the QQ group (**`1129352023`**) for the latest way in.
+The WeChat QR code is valid before **2027-01-05** (subject to WeChat's notice). If it has expired, join the QQ group (**`1129352023`**) for the latest way in.
 
 More open-source tools by Jeff Studio: [Jeff-FX-forge](https://github.com/jeffstudio-dev/Jeff-FX-forge) · [jeff-map-studio](https://github.com/jeffstudio-dev/jeff-map-studio) · [jeff-studio-scene](https://github.com/jeffstudio-dev/jeff-studio-scene).
